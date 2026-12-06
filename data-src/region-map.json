@@ -1,5 +1,7 @@
 {
   "_readme": "Which structures go into which downloadable region. 'patterns' are regular expressions tested against the cleaned node names (lowercase, _l/_r for left/right). A node may belong to only ONE region. 'excludeNodePatterns' drops nodes from every build (licence safety).",
+    "liteExcludePatterns": ["_branches?_of_", "_(antebrachial|brachial)_cutaneous_nerve_", "digital_", "metacarpal_arteries", "collateral_artery", "recurrent_", "_interosseous_artery", "_division_of_", "venous_network", "palmar_carpal", "dorsal_carpal"],
+  "_liteNote": "Thin structures left out of the lightest download only. High and low downloads keep them.",
   "excludeNodePatterns": ["^kidney_[lr]$", "^renal_pelvis_[lr]$", "^intrarenal_", "^cochlea_[lr]$", "^vestibule_[lr]$", "semicircular_canal"],
   "_excludeNote": "Z-Anatomy says its kidney and inner-ear models are NON-COMMERCIAL (CC BY-NC). These patterns are my best guess from the names. Confirm against Z-Anatomy's attribution list before publishing anything commercial.",
   "regions": [

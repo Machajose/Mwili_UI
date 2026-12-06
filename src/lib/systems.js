@@ -26,3 +26,11 @@ export const SYSTEM_TINT = {
   Muscular: '#c9705f',
   Nervous: '#f0c63a',
 };
+
+/** The layer toggles shown in the left panel (same colours as the model). */
+export const LAYERS = [
+  { id: 'Skeletal', label: 'Bones and cartilage', color: SYSTEM_TINT.Skeletal },
+  { id: 'Muscular', label: 'Muscles', color: SYSTEM_TINT.Muscular },
+  { id: 'Nervous', label: 'Nerves', color: SYSTEM_TINT.Nervous },
+  { id: 'Cardiovascular', label: 'Arteries and veins', color: '#6f84ee' },
+];

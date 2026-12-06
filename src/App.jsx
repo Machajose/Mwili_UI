@@ -4,21 +4,23 @@ import StructureCard from './components/StructureCard.jsx';
 import Quiz from './components/Quiz.jsx';
 import About from './components/About.jsx';
 import { CONFIG } from './config.js';
-import { autoQuality, disposeGroup, fetchJson, formatBytes, loadRegionGroup } from './lib/atlas.js';
+import { QUALITY_LABEL, autoQuality, disposeGroup, fetchJson, formatBytes, loadRegionGroup, pickFile } from './lib/atlas.js';
 import { load, save } from './lib/storage.js';
 import { eligible } from './lib/quiz.js';
-import { SYSTEM_TINT, TINT_BY_SYSTEM } from './lib/systems.js';
+import { LAYERS, inferSystem } from './lib/systems.js';
 
 export default function App() {
   const [data, setData] = useState(null); // { regions, structures }
   const [loadError, setLoadError] = useState('');
-  const [quality, setQuality] = useState(() => load('quality', 'auto')); // auto | high | low
+  const [quality, setQuality] = useState(() => load('quality', 'auto')); // auto | high | low | lite
   const [status, setStatus] = useState({}); // regionId -> { state, progress, error }
   const [groups, setGroups] = useState([]); // [{ regionId, group }]
   const groupMap = useRef(new Map());
+  const controllers = useRef(new Map()); // regionId -> AbortController of a download in progress
   const [tab, setTab] = useState('explore'); // explore | quiz | about
   const [selectedId, setSelectedId] = useState(null);
   const [hiddenIds, setHiddenIds] = useState(() => new Set());
+  const [hiddenLayers, setHiddenLayers] = useState(() => new Set()); // body systems switched off
   const [focus, setFocus] = useState(false);
   const [slice, setSlice] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
@@ -69,9 +71,9 @@ export default function App() {
   const anyPlaceholder = (data?.regions ?? []).some((r) => r.placeholder);
   const loadedNodes = useMemo(() => {
     const set = new Set();
-    for (const { regionId } of groups) regionById.get(regionId)?.nodes.forEach((n) => set.add(n));
+    for (const { ids } of groups) ids.forEach((n) => set.add(n)); // only structures really present in the loaded file
     return set;
-  }, [groups, regionById]);
+  }, [groups]);
   const visibleStructures = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (data?.structures ?? [])
@@ -84,26 +86,73 @@ export default function App() {
     return CONFIG.quizOnlyReviewed ? pool.filter((s) => s.status === 'reviewed') : pool;
   }, [data, loadedNodes]);
 
+  const layerOf = (s) => inferSystem(s.id) || s.system;
+  const layerCounts = useMemo(() => {
+    const c = {};
+    for (const s of data?.structures ?? []) {
+      if (!loadedNodes.has(s.id)) continue;
+      const k = layerOf(s);
+      if (k) c[k] = (c[k] || 0) + 1;
+    }
+    return c;
+  }, [data, loadedNodes]);
+  const effectiveHidden = useMemo(() => {
+    if (hiddenLayers.size === 0) return hiddenIds;
+    const set = new Set(hiddenIds);
+    for (const s of data?.structures ?? []) if (hiddenLayers.has(layerOf(s))) set.add(s.id);
+    return set;
+  }, [hiddenIds, hiddenLayers, data]);
+
   const loadRegion = useCallback(
-    async (region) => {
-      const st = status[region.id]?.state;
-      if (st === 'loading' || st === 'ready') return;
-      const file = region.files[effectiveQuality] || region.files.high;
-      setStatus((s) => ({ ...s, [region.id]: { state: 'loading', progress: 0 } }));
+    async (region, forced) => {
+      if (controllers.current.has(region.id) || groupMap.current.has(region.id)) return;
+      const q = forced || effectiveQuality;
+      const file = pickFile(region, q);
+      const controller = new AbortController();
+      controllers.current.set(region.id, controller);
+      const startedAt = performance.now();
+      setStatus((s) => ({ ...s, [region.id]: { state: 'loading', loaded: 0, total: file.bytes, kbps: 0, secs: 0, quality: q } }));
       try {
-        const group = await loadRegionGroup(file.path, (p) => setStatus((s) => ({ ...s, [region.id]: { state: 'loading', progress: p } })));
+        const group = await loadRegionGroup(file.path, {
+          signal: controller.signal,
+          totalBytes: file.bytes,
+          onProgress: ({ loaded, total }) => {
+            const secs = Math.max(0.5, (performance.now() - startedAt) / 1000);
+            setStatus((s) => (s[region.id]?.state === 'loading' ? { ...s, [region.id]: { state: 'loading', loaded, total, kbps: loaded / 1024 / secs, secs, quality: q } } : s));
+          },
+        });
+        if (controllers.current.get(region.id) !== controller) {
+          disposeGroup(group); // cancelled while it was being prepared
+          return;
+        }
+        controllers.current.delete(region.id);
+        const nodeSet = new Set(region.nodes);
+        const ids = new Set();
+        group.traverse((o) => {
+          if (o.name && nodeSet.has(o.name)) ids.add(o.name);
+        });
         groupMap.current.set(region.id, group);
-        setGroups((g) => [...g, { regionId: region.id, group }].sort((a, b) => regionById.get(a.regionId).order - regionById.get(b.regionId).order));
-        setStatus((s) => ({ ...s, [region.id]: { state: 'ready', progress: 1 } }));
+        setGroups((g) => [...g, { regionId: region.id, group, ids }].sort((a, b) => regionById.get(a.regionId).order - regionById.get(b.regionId).order));
+        setStatus((s) => ({ ...s, [region.id]: { state: 'ready', quality: q } }));
       } catch (e) {
+        if (controllers.current.get(region.id) !== controller) return; // cancelled on purpose: cancelRegion already reset the row
+        controllers.current.delete(region.id);
         setStatus((s) => ({
           ...s,
-          [region.id]: { state: 'error', progress: 0, error: online ? 'Download failed. Check your connection and try again.' : 'You are offline and this region was not saved on this device yet.' },
+          [region.id]: { state: 'error', error: online ? 'Download failed. Check your connection and try again.' : 'You are offline and this region was not saved on this device yet.' },
         }));
       }
     },
-    [status, effectiveQuality, regionById, online]
+    [effectiveQuality, regionById, online]
   );
+
+  const cancelRegion = useCallback((region) => {
+    const c = controllers.current.get(region.id);
+    if (!c) return;
+    controllers.current.delete(region.id); // delete first so the aborted download knows it was cancelled on purpose
+    c.abort();
+    setStatus((s) => ({ ...s, [region.id]: { state: 'idle' } }));
+  }, []);
 
   const unloadRegion = useCallback(
     (region) => {
@@ -113,7 +162,7 @@ export default function App() {
         groupMap.current.delete(region.id);
       }
       setGroups((list) => list.filter((x) => x.regionId !== region.id));
-      setStatus((s) => ({ ...s, [region.id]: { state: 'idle', progress: 0 } }));
+      setStatus((s) => ({ ...s, [region.id]: { state: 'idle' } }));
       if (selectedId && region.nodes.includes(selectedId)) setSelectedId(null);
       setHiddenIds((h) => new Set([...h].filter((id) => !region.nodes.includes(id))));
     },
@@ -136,12 +185,21 @@ export default function App() {
   const groupObjects = useMemo(() => groups.map((g) => g.group), [groups]);
   const selected = selectedId ? structuresById.get(selectedId) : null;
   const selectedRegion = selectedId ? (data?.regions ?? []).find((r) => r.nodes.includes(selectedId)) : null;
-  const lowPower = effectiveQuality === 'low';
+  const lowPower = effectiveQuality !== 'high';
+  const sheetOpen = tab === 'explore' && !!selectedId;
   const quizFocus = tab === 'quiz' && !!highlightId;
 
   function setQualityPref(q) {
     setQuality(q);
     save('quality', q);
+  }
+
+  function toggleLayer(id) {
+    setHiddenLayers((h) => {
+      const n = new Set(h);
+      n.has(id) ? n.delete(id) : n.add(id);
+      return n;
+    });
   }
 
   function toggleHidden(id) {
@@ -167,7 +225,13 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>{CONFIG.appName}</h1>
+        <h1 className="brand">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <path d="M14 3v22" />
+            <path d="M14 8c-4 0-7 1.5-9 4M14 8c4 0 7 1.5 9 4M14 13c-3.5 0-6 1.2-7.5 3.5M14 13c3.5 0 6 1.2 7.5 3.5M14 18c-2.5 0-4.5.9-5.5 2.6M14 18c2.5 0 4.5.9 5.5 2.6" />
+          </svg>
+          <span>{CONFIG.appName}</span>
+        </h1>
         <nav aria-label="Sections">
           {['explore', 'quiz', 'about'].map((t) => (
             <button key={t} className={tab === t ? 'tab active' : 'tab'} aria-pressed={tab === t} onClick={() => setTab(t)}>
@@ -188,30 +252,66 @@ export default function App() {
         </div>
       )}
 
-      <main className="layout">
+      <main className={sheetOpen ? 'layout sheet-open' : 'layout'}>
         <aside className="side" aria-label="Regions and structures">
           <h2>Regions</h2>
           <ul className="regions">
             {data.regions.map((r) => {
-              const st = status[r.id]?.state || 'idle';
-              const file = r.files[effectiveQuality] || r.files.high;
+              const stat = status[r.id] || {};
+              const st = stat.state || 'idle';
+              const file = pickFile(r, effectiveQuality);
+              const pct = stat.total ? Math.min(99, Math.round((stat.loaded / stat.total) * 100)) : 0;
+              const slow = st === 'loading' && stat.secs > 6 && stat.kbps < 30 && stat.quality !== 'lite' && !!r.files.lite;
               return (
                 <li key={r.id}>
                   <div className="region-row">
-                    <span>{r.label}</span>
+                    <span className="region-name">
+                      {r.label}
+                      <span className="muted small region-meta">
+                        {r.nodes.length} structures · {formatBytes(file.bytes)}
+                      </span>
+                    </span>
                     {st === 'ready' ? (
                       <button onClick={() => unloadRegion(r)} aria-label={`Unload ${r.label}`}>
                         Unload
                       </button>
                     ) : st === 'loading' ? (
-                      <span className="muted small">Loading {Math.round((status[r.id]?.progress || 0) * 100) || '…'}%</span>
+                      <button onClick={() => cancelRegion(r)} aria-label={`Cancel loading ${r.label}`}>
+                        Cancel
+                      </button>
                     ) : (
                       <button className="primary" onClick={() => loadRegion(r)} aria-label={`Load ${r.label}, ${formatBytes(file.bytes)}`}>
-                        Load ({formatBytes(file.bytes)})
+                        Load
                       </button>
                     )}
                   </div>
-                  {st === 'error' && <p className="bad-text small">{status[r.id].error}</p>}
+                  {st === 'loading' && (
+                    <>
+                      <div className="bar" role="progressbar" aria-label={`Downloading ${r.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+                        <span style={{ width: `${pct}%` }} />
+                      </div>
+                      <p className="small muted bar-text">
+                        {pct >= 99 ? 'Preparing the model…' : `${formatBytes(stat.loaded || 0)} of ${formatBytes(stat.total || file.bytes)}`}
+                        {stat.kbps > 0 && pct < 99 ? ` · ${Math.round(stat.kbps)} KB/s` : ''}
+                      </p>
+                      {slow && (
+                        <p className="small hint">
+                          Your connection looks slow.{' '}
+                          <button
+                            className="link"
+                            onClick={() => {
+                              cancelRegion(r);
+                              setQualityPref('lite');
+                              loadRegion(r, 'lite');
+                            }}
+                          >
+                            Switch to the lightest version
+                          </button>
+                        </p>
+                      )}
+                    </>
+                  )}
+                  {st === 'error' && <p className="bad-text small">{stat.error}</p>}
                 </li>
               );
             })}
@@ -219,31 +319,31 @@ export default function App() {
           <label className="small">
             Download quality{' '}
             <select value={quality} onChange={(e) => setQualityPref(e.target.value)}>
-              <option value="auto">Auto ({autoQuality()})</option>
-              <option value="high">High detail (bigger)</option>
+              <option value="auto">Auto ({QUALITY_LABEL[autoQuality()]})</option>
+              <option value="high">High detail (biggest)</option>
               <option value="low">Data saver (smaller)</option>
+              <option value="lite">Lightest (smallest, fewer fine structures)</option>
             </select>
           </label>
           <p className="small muted">Applies to regions you load next. Loaded regions are saved on this device for offline use.</p>
-                    {TINT_BY_SYSTEM && (
-            <div className="small" aria-label="Colour key">
-              <strong>Colour key</strong>
-              <ul style={{ listStyle: 'none', padding: 0, margin: '6px 0 12px', display: 'grid', gap: 4 }}>
-                {[
-                  ['Bones and cartilage', SYSTEM_TINT.Skeletal],
-                  ['Muscles', SYSTEM_TINT.Muscular],
-                  ['Nerves', SYSTEM_TINT.Nervous],
-                  ['Arteries', '#d9534f'],
-                  ['Veins', '#5b6fe0'],
-                ].map(([label, color]) => (
-                  <li key={label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 3, background: color, display: 'inline-block' }} />
-                    {label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+
+          <h2>Layers</h2>
+          <ul className="layers">
+            {LAYERS.map((l) => {
+              const off = hiddenLayers.has(l.id);
+              const n = layerCounts[l.id] || 0;
+              return (
+                <li key={l.id}>
+                  <button className={off ? 'layer off' : 'layer'} onClick={() => toggleLayer(l.id)} aria-pressed={!off} disabled={n === 0} aria-label={`${off ? 'Show' : 'Hide'} ${l.label}`}>
+                    <span className="swatch" style={{ background: l.color }} aria-hidden="true" />
+                    <span className="layer-name">{l.label}</span>
+                    <span className="muted small">{n}</span>
+                    <span aria-hidden="true">{off ? '○' : '●'}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
 
           <h2>Structures</h2>
           <input type="search" placeholder="Search name or system" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search structures" />
@@ -279,7 +379,7 @@ export default function App() {
             knownIds={knownIds}
             selectedId={tab === 'quiz' ? null : selectedId}
             highlightId={tab === 'quiz' ? highlightId : null}
-            hiddenIds={hiddenIds}
+            hiddenIds={effectiveHidden}
             focus={tab === 'quiz' ? quizFocus : focus}
             slice={slice}
             resetSignal={resetSignal}
@@ -295,7 +395,7 @@ export default function App() {
           <p className="small muted slice-note">The slice only hides parts above a level. It is not real cross-sectional imaging.</p>
         </section>
 
-        <aside className="detail" aria-label="Details">
+        <aside className={sheetOpen ? 'detail open' : 'detail'} aria-label="Details">
           {tab === 'explore' && !selectedId && (
             <section className="card">
               <h2>How to use</h2>

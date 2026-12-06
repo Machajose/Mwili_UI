@@ -25,10 +25,13 @@ export function validateContent({ root = '.', release = false, allowPlaceholder 
   const slugRe = /^[a-z0-9_]+$/;
   const allNodes = new Map(); // node -> region id
   for (const r of regions.regions) {
-    for (const q of ['high', 'low']) {
+        for (const q of ['high', 'low', 'lite']) {
       const f = r.files?.[q];
-      if (!f) errors.push(`Region ${r.id}: missing ${q} file entry`);
-      else if (!existsSync(join(root, 'public', f.path))) errors.push(`Region ${r.id}: file not found: public/${f.path}`);
+      if (!f) {
+        if (q !== 'lite') errors.push(`Region ${r.id}: missing ${q} file entry`); // the lightest tier is optional
+      } else if (!existsSync(join(root, 'public', f.path))) {
+        errors.push(`Region ${r.id}: file not found: public/${f.path}`);
+      }
     }
     for (const n of r.nodes) {
       if (!slugRe.test(n)) errors.push(`Node name "${n}" is not a safe slug (a-z, 0-9, underscore only)`);

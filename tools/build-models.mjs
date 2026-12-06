@@ -24,6 +24,7 @@ const input = args.input;
 const mapPath = args.map || 'data-src/region-map.json';
 const outRoot = args.out || 'public';
 const lowRatio = Number(args['low-ratio'] ?? 0.35);
+const liteRatio = Number(args['lite-ratio'] ?? 0.12); // the lightest tier: much coarser
 const keepMaterials = !!args['keep-materials']; // by default materials are flattened
 // --rotate "x,y,z" in degrees: fixes a body that exports facing the wrong way / lying down.
 // Target orientation: +Y up (head), +Z anterior (face/chest), +X = patient's LEFT.
@@ -54,6 +55,7 @@ const io = new NodeIO()
 
 const map = JSON.parse(readFileSync(mapPath, 'utf8'));
 const excludeRes = (map.excludeNodePatterns || []).map((p) => new RegExp(p));
+const liteRes = (map.liteExcludePatterns || []).map((p) => new RegExp(p)); // thin structures left out of the lightest tier only
 const regionDefs = [...map.regions].sort((a, b) => a.order - b.order);
 for (const r of regionDefs) r._res = (r.patterns || []).map((p) => new RegExp(p));
 
@@ -153,11 +155,15 @@ for (const r of regionDefs) {
     continue;
   }
   const files = {};
-  for (const quality of ['high', 'low']) {
+  const liteOmitted = members.filter((slug) => liteRes.some((re) => re.test(slug))).sort();
+  for (const quality of ['high', 'low', 'lite']) {
     const { doc, nodes } = await prepare();
-    for (const { node, slug } of nodes) if (!members.includes(slug)) node.dispose();
+    for (const { node, slug } of nodes) {
+      if (!members.includes(slug) || (quality === 'lite' && liteOmitted.includes(slug))) node.dispose();
+    }
     const steps = keepMaterials ? [prune()] : [flattenMaterials, dedup({ propertyTypes: [PropertyType.MATERIAL] }), prune()];
     if (quality === 'low') steps.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: r.lowRatio ?? lowRatio, error: 0.01 }));
+    if (quality === 'lite') steps.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: r.liteRatio ?? liteRatio, error: 0.02 }));
     steps.push(meshopt({ encoder: MeshoptEncoder, level: quality === 'high' ? 'medium' : 'high' }));
     await doc.transform(...steps);
     const bytes = await io.writeBinary(doc);
@@ -172,14 +178,15 @@ for (const r of regionDefs) {
     order: r.order,
     placeholder: !!r.placeholder,
     nodes: members.sort(),
+    liteOmitted,
     files,
   });
-  console.log(`${r.id}: ${members.length} structures, high ${(files.high.bytes / 1024).toFixed(1)} KB, low ${(files.low.bytes / 1024).toFixed(1)} KB`);
+  console.log(`${r.id}: ${members.length} structures, high ${(files.high.bytes / 1024).toFixed(1)} KB, low ${(files.low.bytes / 1024).toFixed(1)} KB, lite ${(files.lite.bytes / 1024).toFixed(1)} KB (${liteOmitted.length} thin structures left out of lite)`);
 }
 
 // remove stale generated models (only files that look like ours)
 for (const f of readdirSync(modelsDir)) {
-  if (/\.(high|low)\.[0-9a-f]{8}\.glb$/.test(f) && !keepFiles.has(f)) unlinkSync(join(modelsDir, f));
+  if (/\.(high|low|lite)\.[0-9a-f]{8}\.glb$/.test(f) && !keepFiles.has(f)) unlinkSync(join(modelsDir, f));
 }
 
 writeFileSync(

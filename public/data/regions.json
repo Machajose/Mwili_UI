@@ -368,6 +368,94 @@
         "ulnar_veins_l",
         "ulnar_veins_r"
       ],
+      "liteOmitted": [
+        "anterior_branch_of_medial_antebrachial_cutaneous_nerve_l",
+        "anterior_branch_of_medial_antebrachial_cutaneous_nerve_r",
+        "anterior_division_of_inferior_trunk_of_brachial_plexus_l",
+        "anterior_division_of_inferior_trunk_of_brachial_plexus_r",
+        "anterior_division_of_middle_trunk_of_brachial_plexus_l",
+        "anterior_division_of_middle_trunk_of_brachial_plexus_r",
+        "anterior_division_of_superior_trunk_of_brachial_plexus_l",
+        "anterior_division_of_superior_trunk_of_brachial_plexus_r",
+        "common_interosseous_artery_l",
+        "common_interosseous_artery_r",
+        "common_palmar_digital_arteries_l",
+        "common_palmar_digital_arteries_r",
+        "common_palmar_digital_branches_of_median_nerve_l",
+        "common_palmar_digital_branches_of_median_nerve_r",
+        "common_palmar_digital_branches_of_ulnar_nerve_l",
+        "common_palmar_digital_branches_of_ulnar_nerve_r",
+        "dorsal_carpal_branch_of_ulnar_artery_l",
+        "dorsal_carpal_branch_of_ulnar_artery_r",
+        "dorsal_digital_arteries_of_hand_l",
+        "dorsal_digital_arteries_of_hand_r",
+        "dorsal_digital_branches_of_radial_nerve_l",
+        "dorsal_digital_branches_of_radial_nerve_r",
+        "dorsal_digital_branches_of_ulnar_nerve_l",
+        "dorsal_digital_branches_of_ulnar_nerve_r",
+        "dorsal_digital_veins_of_hand_l",
+        "dorsal_digital_veins_of_hand_r",
+        "dorsal_metacarpal_arteries_l",
+        "dorsal_metacarpal_arteries_r",
+        "dorsal_venous_network_of_hand_l",
+        "dorsal_venous_network_of_hand_r",
+        "inferior_lateral_brachial_cutaneous_nerve_l",
+        "inferior_lateral_brachial_cutaneous_nerve_r",
+        "inferior_ulnar_collateral_artery_l",
+        "inferior_ulnar_collateral_artery_r",
+        "lateral_antebrachial_cutaneous_nerve_l",
+        "lateral_antebrachial_cutaneous_nerve_r",
+        "medial_antebrachial_cutaneous_nerve_l",
+        "medial_antebrachial_cutaneous_nerve_r",
+        "medial_brachial_cutaneous_nerve_l",
+        "medial_brachial_cutaneous_nerve_r",
+        "middle_collateral_artery_l",
+        "middle_collateral_artery_r",
+        "muscular_branches_of_axillary_nerve_l",
+        "muscular_branches_of_axillary_nerve_r",
+        "muscular_branches_of_median_nerve_l",
+        "muscular_branches_of_median_nerve_r",
+        "muscular_branches_of_radial_nerve_l",
+        "muscular_branches_of_radial_nerve_r",
+        "muscular_branches_of_ulnar_nerve_l",
+        "muscular_branches_of_ulnar_nerve_r",
+        "palmar_carpal_branch_of_radial_artery_l",
+        "palmar_carpal_branch_of_radial_artery_r",
+        "palmar_digital_veins_l",
+        "palmar_digital_veins_r",
+        "palmar_metacarpal_arteries_l",
+        "palmar_metacarpal_arteries_r",
+        "pectoral_branches_of_thoraco_acromial_artery_l",
+        "pectoral_branches_of_thoraco_acromial_artery_r",
+        "posterior_antebrachial_cutaneous_nerve_l",
+        "posterior_antebrachial_cutaneous_nerve_r",
+        "posterior_branch_of_medial_antebrachial_cutaneous_nerve_l",
+        "posterior_branch_of_medial_antebrachial_cutaneous_nerve_r",
+        "posterior_division_of_inferior_trunk_of_brachial_plexus_l",
+        "posterior_division_of_inferior_trunk_of_brachial_plexus_r",
+        "posterior_division_of_middle_trunk_of_brachial_plexus_l",
+        "posterior_division_of_middle_trunk_of_brachial_plexus_r",
+        "posterior_division_of_superior_trunk_of_brachial_plexus_l",
+        "posterior_division_of_superior_trunk_of_brachial_plexus_r",
+        "posterior_interosseous_artery_l",
+        "posterior_interosseous_artery_r",
+        "proper_palmar_digital_arteries_l",
+        "proper_palmar_digital_arteries_r",
+        "proper_palmar_digital_branches_of_median_nerve_l",
+        "proper_palmar_digital_branches_of_median_nerve_r",
+        "proper_palmar_digital_branches_of_ulnar_nerve_l",
+        "proper_palmar_digital_branches_of_ulnar_nerve_r",
+        "radial_collateral_artery_l",
+        "radial_collateral_artery_r",
+        "recurrent_interosseous_artery_l",
+        "recurrent_interosseous_artery_r",
+        "superior_lateral_brachial_cutaneous_nerve_l",
+        "superior_lateral_brachial_cutaneous_nerve_r",
+        "superior_ulnar_collateral_artery_l",
+        "superior_ulnar_collateral_artery_r",
+        "ulnar_recurrent_artery_l",
+        "ulnar_recurrent_artery_r"
+      ],
       "files": {
         "high": {
           "path": "models/upper-limb.high.adf5c16c.glb",
@@ -376,6 +464,10 @@
         "low": {
           "path": "models/upper-limb.low.60d26149.glb",
           "bytes": 1176740
+        },
+        "lite": {
+          "path": "models/upper-limb.lite.7293bacd.glb",
+          "bytes": 494444
         }
       }
     },
@@ -412,6 +504,7 @@
         "transverse_part_of_trapezius_muscle_l",
         "transverse_part_of_trapezius_muscle_r"
       ],
+      "liteOmitted": [],
       "files": {
         "high": {
           "path": "models/shoulder-girdle-muscles.high.1449966a.glb",
@@ -420,6 +513,10 @@
         "low": {
           "path": "models/shoulder-girdle-muscles.low.b51f69b8.glb",
           "bytes": 178520
+        },
+        "lite": {
+          "path": "models/shoulder-girdle-muscles.lite.18c12727.glb",
+          "bytes": 87300
         }
       }
     },
@@ -489,6 +586,7 @@
         "vertebra_t9",
         "xiphoid_process"
       ],
+      "liteOmitted": [],
       "files": {
         "high": {
           "path": "models/thoracic-cage.high.eb3b094e.glb",
@@ -497,6 +595,10 @@
         "low": {
           "path": "models/thoracic-cage.low.f9f33cdc.glb",
           "bytes": 313228
+        },
+        "lite": {
+          "path": "models/thoracic-cage.lite.af273754.glb",
+          "bytes": 169916
         }
       }
     },
@@ -524,6 +626,7 @@
         "transversus_thoracis_muscle_l",
         "transversus_thoracis_muscle_r"
       ],
+      "liteOmitted": [],
       "files": {
         "high": {
           "path": "models/thoracic-wall-muscles.high.4aa77812.glb",
@@ -532,6 +635,10 @@
         "low": {
           "path": "models/thoracic-wall-muscles.low.312ab521.glb",
           "bytes": 270116
+        },
+        "lite": {
+          "path": "models/thoracic-wall-muscles.lite.26057ccb.glb",
+          "bytes": 109120
         }
       }
     }
