@@ -1,0 +1,32 @@
+# Deploys to GitHub Pages on every push to main. NOT TESTED by the author (needs your repo): read the notes in docs/DEPLOY.md.
+# Check that these action versions are still current when you set this up.
+name: Deploy
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      # build:release REFUSES to build placeholder models, CHANGE-ME config, or a missing licence.
+      # To publish a clearly-labelled DEMO, add a repository variable ALLOW_PLACEHOLDER = 1.
+      - run: npm run build:release
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+          ALLOW_PLACEHOLDER: ${{ vars.ALLOW_PLACEHOLDER }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

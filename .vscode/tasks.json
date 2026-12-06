@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Atlas: install", "type": "shell", "command": "npm install", "problemMatcher": [] },
+    { "label": "Atlas: dev server", "type": "shell", "command": "npm run dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Atlas: run tests", "type": "shell", "command": "npm test", "problemMatcher": [] },
+    { "label": "Atlas: check content", "type": "shell", "command": "npm run content:validate", "problemMatcher": [] }
+  ]
+}

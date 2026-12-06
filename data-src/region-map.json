@@ -1,0 +1,62 @@
+{
+  "_readme": "Which structures go into which downloadable region. 'patterns' are regular expressions tested against the cleaned node names (lowercase, _l/_r for left/right). A node may belong to only ONE region. 'excludeNodePatterns' drops nodes from every build (licence safety).",
+  "excludeNodePatterns": ["^kidney_[lr]$", "^renal_pelvis_[lr]$", "^intrarenal_", "^cochlea_[lr]$", "^vestibule_[lr]$", "semicircular_canal"],
+  "_excludeNote": "Z-Anatomy says its kidney and inner-ear models are NON-COMMERCIAL (CC BY-NC). These patterns are my best guess from the names. Confirm against Z-Anatomy's attribution list before publishing anything commercial.",
+  "regions": [
+    {
+      "id": "upper-limb",
+      "label": "Upper limb (bones, muscles, nerves, vessels)",
+      "order": 1,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(clavicle|scapula|humerus|radius|ulna)_[lr]$",
+        "^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate)_bone_[lr]$",
+        "^(first|second|third|fourth|fifth)_metacarpal_bone_[lr]$",
+        "^(proximal|middle|distal)_phalanx_of_(first|second|third|fourth|fifth)_finger_of_hand_[lr]$",
+        "^(acromial_part_of_deltoid_muscle|clavicular_part_of_deltoid_muscle|scapular_spinal_part_of_deltoid_muscle|supraspinatus_muscle|infraspinatus_muscle|teres_major_muscle|teres_minor_muscle|subscapularis_muscle|long_head_of_biceps_brachii|short_head_of_biceps_brachii|brachialis_muscle|coracobrachialis_muscle|long_head_of_triceps_brachii|lateral_head_of_triceps_brachii|medial_head_of_triceps_brachii|anconeus_muscle|brachioradialis_muscle|superficial_head_of_pronator_teres|deep_head_of_pronator_teres|pronator_quadratus|supinator|palmaris_longus_muscle|flexor_carpi_radialis|humeral_head_of_flexor_carpi_ulnaris|ulnar_head_of_flexor_carpi_ulnaris|humero_ulnar_head_of_flexor_digitorum_superficialis|radial_head_of_flexor_digitorum_superficialis|flexor_digitorum_profundus|flexor_pollicis_longus|extensor_carpi_radialis_longus|extensor_carpi_radialis_brevis|extensor_digitorum|extensor_digiti_minimi|humeral_head_of_extensor_carpi_ulnaris|ulnar_head_of_extensor_carpi_ulnaris|extensor_indicis|extensor_pollicis_longus|extensor_pollicis_brevis|abductor_pollicis_longus|abductor_pollicis_brevis|superficial_head_of_flexor_pollicis_brevis|deep_head_of_flexor_pollicis_brevis|opponens_pollicis_muscle|oblique_head_of_adductor_pollicis|transverse_head_of_adductor_pollicis|abductor_digiti_minimi_of_hand|flexor_digiti_minimi_of_hand|opponens_digiti_minimi_muscle_of_hand|lumbrical_muscles_of_hand|dorsal_interossei_muscles_of_hand|palmar_interossei_muscles)_[lr]$",
+        "^(axillary_nerve|musculocutaneous_nerve|median_nerve|ulnar_nerve|radial_nerve|anterior_interosseous_nerve_of_forearm|posterior_interosseous_nerve_of_forearm|muscular_branches_of_(axillary|median|radial|ulnar)_nerve|(common|proper)_palmar_digital_branches_of_(median|ulnar)_nerve|communicating_branch_of_median_nerve_with_ulnar_nerve|(deep|superficial)_branch_of_(radial|ulnar)_nerve|dorsal_branch_of_ulnar_nerve|palmar_branch_of_(median|ulnar)_nerve|dorsal_digital_branches_of_(radial|ulnar)_nerve|(anterior_branch_of_|posterior_branch_of_)?medial_antebrachial_cutaneous_nerve|lateral_antebrachial_cutaneous_nerve|posterior_antebrachial_cutaneous_nerve|medial_brachial_cutaneous_nerve|(inferior|superior)_lateral_brachial_cutaneous_nerve|suprascapular_nerve|dorsal_scapular_nerve|long_thoracic_nerve|thoracodorsal_nerve|(superior|inferior)_subscapular_nerve|(lateral|medial)_pectoral_nerve|[a-z_]*brachial_plexus)_[lr]$",
+        "^(axillary_artery|brachial_artery|deep_brachial_artery|radial_artery|ulnar_artery|common_interosseous_artery|posterior_interosseous_artery|recurrent_interosseous_artery|radial_collateral_artery|middle_collateral_artery|(superior|inferior)_ulnar_collateral_artery|ulnar_recurrent_artery|(anterior|posterior)_circumflex_humeral_artery|circumflex_scapular_artery|subscapular_artery|suprascapular_artery|thoraco_acromial_artery|pectoral_branches_of_thoraco_acromial_artery|lateral_thoracic_artery|dorsal_carpal_branch_of_ulnar_artery|palmar_carpal_branch_of_radial_artery|(dorsal|palmar)_metacarpal_arteries|common_palmar_digital_arteries|proper_palmar_digital_arteries|dorsal_digital_arteries_of_hand|(deep|superficial)_palmar_arch)_[lr]$",
+        "^(axillary_vein|brachial_veins|radial_veins|ulnar_veins|cephalic_vein|basilic_vein|median_cubital_vein|median_antebrachial_vein|palmar_digital_veins|dorsal_digital_veins_of_hand|dorsal_venous_network_of_hand|(deep|superficial)_venous_palmar_arch)_[lr]$",
+        "^(left|right)_subclavian_(artery|vein)$"
+      ]
+    },
+    {
+      "id": "shoulder-girdle-muscles",
+      "label": "Shoulder girdle muscles (pectoral and back)",
+      "order": 2,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(clavicular_head_of_pectoralis_major_muscle|sternocostal_head_of_pectoralis_major_muscle|abdominal_part_of_pectoralis_major_muscle|pectoralis_minor_muscle|subclavius_muscle|serratus_anterior_muscle|latissimus_dorsi_muscle|(ascending|descending|transverse)_part_of_trapezius_muscle|rhomboid_(major|minor)_muscle|levator_scapulae)_[lr]$"
+      ]
+    },
+    {
+      "id": "thoracic-cage",
+      "label": "Thoracic cage (ribs, sternum, costal cartilages, T1-T12)",
+      "order": 3,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)_rib_[lr]$",
+        "^(manubrium_of_sternum|body_of_sternum|xiphoid_process)$",
+        "^costal_cartilage_of_(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)_rib_[lr]$",
+        "^vertebra_t([1-9]|1[0-2])$"
+      ]
+    },
+    {
+      "id": "thoracic-wall-muscles",
+      "label": "Thoracic wall muscles (intercostals, diaphragm, serratus posterior)",
+      "order": 4,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(external|internal|innermost)_intercostal_muscles_[lr]$",
+        "^diaphragm$",
+        "^serratus_posterior_(superior|inferior)_muscle_[lr]$",
+        "^transversus_thoracis_muscle_[lr]$",
+        "^levatores_(breves|longi)_costarum_[lr]$"
+      ]
+    }
+  ]
+}

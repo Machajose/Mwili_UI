@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# Big source models: keep them out of git (GitHub rejects files over 100 MB). Keep only the small generated outputs.
+raw/*
+!raw/.gitkeep
+!raw/placeholder-body.glb
+*.blend
+*.blend1
