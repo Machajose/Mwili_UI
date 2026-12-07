@@ -9,6 +9,14 @@ import { load, save } from './lib/storage.js';
 import { eligible } from './lib/quiz.js';
 import { LAYERS, inferSystem } from './lib/systems.js';
 
+const VIEWS = [
+  ['front', 'Front'],
+  ['back', 'Back'],
+  ['left', 'Left'],
+  ['right', 'Right'],
+  ['top', 'Top'],
+];
+
 export default function App() {
   const [data, setData] = useState(null); // { regions, structures }
   const [loadError, setLoadError] = useState('');
@@ -21,7 +29,8 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(null);
   const [hiddenIds, setHiddenIds] = useState(() => new Set());
   const [hiddenLayers, setHiddenLayers] = useState(() => new Set()); // body systems switched off
-  const [focus, setFocus] = useState(false);
+    const [showSupply, setShowSupply] = useState(false); // light up the nerves / arteries linked to the selected structure
+  const [viewCmd, setViewCmd] = useState({ name: '', n: 0 });
   const [slice, setSlice] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
   const [query, setQuery] = useState('');
@@ -96,12 +105,46 @@ export default function App() {
     }
     return c;
   }, [data, loadedNodes]);
+    // who supplies whom, both ways: structure -> its nerves/arteries, and nerve/artery -> what it supplies
+  const suppliesMap = useMemo(() => {
+    const m = new Map();
+    for (const s of data?.structures ?? []) {
+      for (const k of ['nerves', 'arteries']) {
+        for (const t of s.links?.[k] ?? []) {
+          if (!m.has(t)) m.set(t, []);
+          m.get(t).push(s.id);
+        }
+      }
+    }
+    return m;
+  }, [data]);
+  const connections = useMemo(() => {
+    const s = selectedId ? structuresById.get(selectedId) : null;
+    if (!selectedId) return null;
+    const mk = (id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id) });
+    const c = { nerves: (s?.links?.nerves ?? []).map(mk), arteries: (s?.links?.arteries ?? []).map(mk), supplies: (suppliesMap.get(selectedId) ?? []).map(mk) };
+    return c.nerves.length || c.arteries.length || c.supplies.length ? c : null;
+  }, [selectedId, structuresById, loadedNodes, suppliesMap]);
+  const relatedMap = useMemo(() => {
+    if (!showSupply || !connections) return null;
+    const m = new Map();
+    connections.supplies.forEach((x) => m.set(x.id, '#5ad1c0'));
+    connections.arteries.forEach((x) => m.set(x.id, '#ff4d4d'));
+    connections.nerves.forEach((x) => m.set(x.id, '#ffd400'));
+    return m;
+  }, [showSupply, connections]);
   const effectiveHidden = useMemo(() => {
-    if (hiddenLayers.size === 0) return hiddenIds;
-    const set = new Set(hiddenIds);
-    for (const s of data?.structures ?? []) if (hiddenLayers.has(layerOf(s))) set.add(s.id);
+    let set = hiddenIds;
+    if (hiddenLayers.size > 0) {
+      set = new Set(hiddenIds);
+      for (const s of data?.structures ?? []) if (hiddenLayers.has(layerOf(s))) set.add(s.id);
+    }
+    if (relatedMap && relatedMap.size) {
+      set = new Set(set);
+      relatedMap.forEach((_, id) => set.delete(id)); // the supply view always shows what it highlights
+    }
     return set;
-  }, [hiddenIds, hiddenLayers, data]);
+  }, [hiddenIds, hiddenLayers, data, relatedMap]);
 
   const loadRegion = useCallback(
     async (region, forced) => {
@@ -175,7 +218,8 @@ export default function App() {
         pickCounter.current += 1;
         setLastPick({ id, n: pickCounter.current });
       } else {
-        setSelectedId(id);
+                setSelectedId(id);
+        setShowSupply(false);
         if (!id) setFocus(false);
       }
     },
@@ -200,6 +244,14 @@ export default function App() {
       n.has(id) ? n.delete(id) : n.add(id);
       return n;
     });
+  }
+    function soloLayer(id) {
+    setHiddenLayers(new Set(LAYERS.map((l) => l.id).filter((x) => x !== id)));
+  }
+
+  function selectStructure(id) {
+    setSelectedId(id);
+    setShowSupply(false);
   }
 
   function toggleHidden(id) {
@@ -334,16 +386,26 @@ export default function App() {
               const n = layerCounts[l.id] || 0;
               return (
                 <li key={l.id}>
-                  <button className={off ? 'layer off' : 'layer'} onClick={() => toggleLayer(l.id)} aria-pressed={!off} disabled={n === 0} aria-label={`${off ? 'Show' : 'Hide'} ${l.label}`}>
-                    <span className="swatch" style={{ background: l.color }} aria-hidden="true" />
-                    <span className="layer-name">{l.label}</span>
-                    <span className="muted small">{n}</span>
-                    <span aria-hidden="true">{off ? '○' : '●'}</span>
-                  </button>
+                                    <div className="layer-row">
+                    <button className={off ? 'layer off' : 'layer'} onClick={() => toggleLayer(l.id)} aria-pressed={!off} disabled={n === 0} aria-label={`${off ? 'Show' : 'Hide'} ${l.label}`}>
+                      <span className="swatch" style={{ background: l.color }} aria-hidden="true" />
+                      <span className="layer-name">{l.label}</span>
+                      <span className="muted small">{n}</span>
+                      <span aria-hidden="true">{off ? '○' : '●'}</span>
+                    </button>
+                    <button className="only" onClick={() => soloLayer(l.id)} disabled={n === 0} aria-label={`Show only ${l.label}`}>
+                      Only
+                    </button>
+                  </div>
                 </li>
               );
             })}
           </ul>
+                    {hiddenLayers.size > 0 && (
+            <button className="link small" onClick={() => setHiddenLayers(new Set())}>
+              Show all layers
+            </button>
+          )}
 
           <h2>Structures</h2>
           <input type="search" placeholder="Search name or system" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search structures" />
@@ -380,13 +442,34 @@ export default function App() {
             selectedId={tab === 'quiz' ? null : selectedId}
             highlightId={tab === 'quiz' ? highlightId : null}
             hiddenIds={effectiveHidden}
-            focus={tab === 'quiz' ? quizFocus : focus}
+            relatedMap={tab === 'quiz' ? null : relatedMap}
+            viewCmd={viewCmd}
+            focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap}
             slice={slice}
             resetSignal={resetSignal}
             lowPower={lowPower}
             onPick={onPick}
             onHover={setHover}
           />
+
+                    <div className="viewchips" role="group" aria-label="Camera views">
+            {VIEWS.map(([k, label]) => (
+              <button key={k} onClick={() => setViewCmd((v) => ({ name: k, n: v.n + 1 }))} aria-label={`${label} view`}>
+                {label}
+              </button>
+            ))}
+            <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
+              Reset
+            </button>
+          </div>
+          {relatedMap && (
+            <div className="legend" role="note">
+              <span><i style={{ background: '#ffb000' }} />Selected</span>
+              {connections.arteries.length > 0 && <span><i style={{ background: '#ff4d4d' }} />Artery</span>}
+              {connections.nerves.length > 0 && <span><i style={{ background: '#ffd400' }} />Nerve</span>}
+              {connections.supplies.length > 0 && <span><i style={{ background: '#5ad1c0' }} />Supplied</span>}
+            </div>
+          )}
           {hover && tab !== 'quiz' && (
             <div className="tooltip" style={{ left: hover.x + 12, top: hover.y + 12 }}>
               {structuresById.get(hover.id)?.name_en || hover.id}
@@ -414,12 +497,17 @@ export default function App() {
               nodeId={selectedId}
               hidden={hiddenIds.has(selectedId)}
               focus={focus}
+              connections={connections}
+              showSupply={showSupply}
+              onToggleSupply={() => setShowSupply((v) => !v)}
+              onSelect={selectStructure}
               placeholder={!!selectedRegion?.placeholder}
               onToggleHidden={() => toggleHidden(selectedId)}
               onToggleFocus={() => setFocus((f) => !f)}
               onClose={() => {
                 setSelectedId(null);
                 setFocus(false);
+                setShowSupply(false);
               }}
             />
           )}
