@@ -22,15 +22,18 @@ function applyAppearance(s, p) {
     const mat = o.material;
     const isHighlight = id && id === p.highlightId;
     const isSelected = id && id === p.selectedId && !p.highlightId;
+        if (id && o.userData.sys === undefined) o.userData.sys = inferSystem(id);
         const related = id ? p.relatedMap?.get(id) : undefined; // supply view: colour of the linked nerve / artery / supplied structure
     const dim = !!(p.focus && focusId && id !== focusId && !related);
-        o.userData.dim = dim; // faded structures must not catch the pointer
-    const targetOpacity = dim ? 0.1 : o.userData.baseOpacity ?? 1;
-    const transparent = dim || (o.userData.baseOpacity ?? 1) < 1;
+        // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
+    const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
+          o.userData.dim = dim || fade; // faded structures must not catch the pointer
+    const targetOpacity = dim ? 0.1 : fade ? 0.22 : o.userData.baseOpacity ?? 1;
+    const transparent = dim || fade || (o.userData.baseOpacity ?? 1) < 1;
     if (mat.opacity !== targetOpacity || mat.transparent !== transparent) {
       mat.opacity = targetOpacity;
       mat.transparent = transparent;
-      mat.depthWrite = !dim;
+      mat.depthWrite = !(dim || fade);
       mat.needsUpdate = true;
     }
     if (mat.emissive) {
@@ -87,14 +90,14 @@ function setView(s, name) {
   s.requestRender();
 }
 
-export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, focus, slice, resetSignal, viewCmd, lowPower, onPick, onHover }) {
+export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, lowPower, onPick, onHover }) {
   const mountRef = useRef(null);
   const sRef = useRef(null);
   const propsRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
 
-    propsRef.current = { groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, focus, slice, onPick, onHover };
+    propsRef.current = { groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, onPick, onHover };
 
   // ---- one-time setup ----
   useEffect(() => {
@@ -264,7 +267,7 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
     if (!s || !ready) return;
     applyAppearance(s, propsRef.current);
     s.requestRender();
-  }, [selectedId, highlightId, hiddenIds, relatedMap, focus, ready, groups]);
+  }, [selectedId, highlightId, hiddenIds, relatedMap, xray, focus, ready, groups]);
 
   // ---- slice (cross-section style clipping) ----
   useEffect(() => {

@@ -41,6 +41,13 @@ export default function App() {
   const [lastPick, setLastPick] = useState({ id: null, n: 0 });
   const pickCounter = useRef(0);
 
+  const [focus, setFocus] = useState(false);
+  const [xray, setXray] = useState(false); // muscles see-through, so bones and organs under them show
+  const [isolateIds, setIsolateIds] = useState(null); // 'show only these' filter from the search box (null = off)
+  const [immersive, setImmersive] = useState(false); // full-screen model view with a small control bar
+  const [immLayers, setImmLayers] = useState(false); // layers popover inside full screen
+  const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
+
   useEffect(() => {
     let cancelled = false;
     Promise.all([fetchJson('data/regions.json'), fetchJson('data/structures.json')])
@@ -64,6 +71,22 @@ export default function App() {
     };
   }, []);
 
+
+    // leaving browser full screen (Esc, back gesture) also leaves the in-page full screen
+  useEffect(() => {
+    const onFs = () => {
+      if (!document.fullscreenElement) setImmersive(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setImmersive(false);
+    };
+    document.addEventListener('fullscreenchange', onFs);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
   // free GPU memory when the page is closed
   useEffect(() => {
     const map = groupMap.current;
@@ -90,6 +113,8 @@ export default function App() {
       .filter((s) => !q || s.name_en.toLowerCase().includes(q) || (s.name_la || '').toLowerCase().includes(q) || (s.system || '').toLowerCase().includes(q))
       .sort((a, b) => a.name_en.localeCompare(b.name_en));
   }, [data, loadedNodes, query]);
+
+    const shownCount = useMemo(() => visibleStructures.length, [visibleStructures]);
   const quizPool = useMemo(() => {
     const pool = eligible(data?.structures ?? [], loadedNodes);
     return CONFIG.quizOnlyReviewed ? pool.filter((s) => s.status === 'reviewed') : pool;
@@ -139,12 +164,16 @@ export default function App() {
       set = new Set(hiddenIds);
       for (const s of data?.structures ?? []) if (hiddenLayers.has(layerOf(s))) set.add(s.id);
     }
+        if (isolateIds) {
+      set = new Set(set);
+      for (const s of data?.structures ?? []) if (!isolateIds.has(s.id)) set.add(s.id);
+    }
     if (relatedMap && relatedMap.size) {
       set = new Set(set);
       relatedMap.forEach((_, id) => set.delete(id)); // the supply view always shows what it highlights
     }
     return set;
-  }, [hiddenIds, hiddenLayers, data, relatedMap]);
+  }, [hiddenIds, hiddenLayers, isolateIds, data, relatedMap]);
 
   const loadRegion = useCallback(
     async (region, forced) => {
@@ -208,6 +237,7 @@ export default function App() {
       setStatus((s) => ({ ...s, [region.id]: { state: 'idle' } }));
       if (selectedId && region.nodes.includes(selectedId)) setSelectedId(null);
       setHiddenIds((h) => new Set([...h].filter((id) => !region.nodes.includes(id))));
+            setIsolateIds(null);
     },
     [selectedId]
   );
@@ -230,7 +260,8 @@ export default function App() {
   const selected = selectedId ? structuresById.get(selectedId) : null;
   const selectedRegion = selectedId ? (data?.regions ?? []).find((r) => r.nodes.includes(selectedId)) : null;
   const lowPower = effectiveQuality !== 'high';
-  const sheetOpen = tab === 'explore' && !!selectedId;
+    const imm = immersive && tab === 'explore';
+  const sheetOpen = tab === 'explore' && !!selectedId && (!imm || immDetails);
   const quizFocus = tab === 'quiz' && !!highlightId;
 
   function setQualityPref(q) {
@@ -244,6 +275,28 @@ export default function App() {
       n.has(id) ? n.delete(id) : n.add(id);
       return n;
     });
+  }
+
+    // full screen: use the browser's own full screen where it exists (not on iPhone), and always the in-page mode
+  function enterImmersive() {
+    setImmersive(true);
+    setImmLayers(false);
+    setImmDetails(false);
+    try {
+      document.documentElement.requestFullscreen?.()?.catch(() => {});
+    } catch {
+      /* the in-page mode still works */
+    }
+  }
+  function exitImmersive() {
+    setImmersive(false);
+    setImmLayers(false);
+    setImmDetails(false);
+    try {
+      if (document.fullscreenElement) document.exitFullscreen?.()?.catch(() => {});
+    } catch {
+      /* ignore */
+    }
   }
     function soloLayer(id) {
     setHiddenLayers(new Set(LAYERS.map((l) => l.id).filter((x) => x !== id)));
@@ -275,7 +328,7 @@ export default function App() {
   if (!data) return <div className="fatal">Loading atlas…</div>;
 
   return (
-    <div className="app">
+    <div className={imm ? 'app immersive' : 'app'}>
       <header className="topbar">
         <h1 className="brand">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -401,6 +454,10 @@ export default function App() {
               );
             })}
           </ul>
+
+                    <button className={xray ? 'primary small xray' : 'small xray'} onClick={() => setXray((v) => !v)} aria-pressed={xray}>
+            X-ray: see bones through muscles
+          </button>
                     {hiddenLayers.size > 0 && (
             <button className="link small" onClick={() => setHiddenLayers(new Set())}>
               Show all layers
@@ -409,6 +466,19 @@ export default function App() {
 
           <h2>Structures</h2>
           <input type="search" placeholder="Search name or system" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search structures" />
+                    {tab !== 'quiz' && query.trim() && visibleStructures.length > 0 && (
+            <button className="small" onClick={() => setIsolateIds(new Set(visibleStructures.map((s) => s.id)))}>
+              Show only these {shownCount} in 3D
+            </button>
+          )}
+          {isolateIds && (
+            <p className="small hint">
+              Showing only {isolateIds.size} structures.{' '}
+              <button className="link" onClick={() => setIsolateIds(null)}>
+                Show everything
+              </button>
+            </p>
+          )}
           {tab === 'quiz' && <p className="small muted">The list is hidden during the quiz so it does not give away answers.</p>}
           {tab !== 'quiz' && (
             <ul className="list">
@@ -443,6 +513,7 @@ export default function App() {
             highlightId={tab === 'quiz' ? highlightId : null}
             hiddenIds={effectiveHidden}
             relatedMap={tab === 'quiz' ? null : relatedMap}
+                        xray={xray && tab !== 'quiz'}
             viewCmd={viewCmd}
             focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap}
             slice={slice}
@@ -458,10 +529,50 @@ export default function App() {
                 {label}
               </button>
             ))}
-            <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
+                        <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
               Reset
             </button>
+            {tab === 'explore' && (
+              <button onClick={imm ? exitImmersive : enterImmersive} aria-label={imm ? 'Exit full screen' : 'Full screen'}>
+                {imm ? 'Exit' : 'Full screen'}
+              </button>
+            )}
           </div>
+          {imm && (
+            <div className="imm-bar" role="toolbar" aria-label="Full screen controls">
+              <button onClick={exitImmersive}>✕ Exit</button>
+              <button onClick={() => setImmLayers((v) => !v)} aria-expanded={immLayers}>
+                Layers
+              </button>
+              <button className={xray ? 'primary' : ''} onClick={() => setXray((v) => !v)} aria-pressed={xray}>
+                X-ray
+              </button>
+              {selected && (
+                <button className="imm-name" onClick={() => setImmDetails((v) => !v)} aria-expanded={immDetails}>
+                  {selected.name_en} ▾
+                </button>
+              )}
+              {immLayers && (
+                <div className="imm-pop" role="group" aria-label="Layers">
+                  {LAYERS.filter((l) => (layerCounts[l.id] || 0) > 0).map((l) => (
+                    <div className="layer-row" key={l.id}>
+                      <button className={hiddenLayers.has(l.id) ? 'layer off' : 'layer'} onClick={() => toggleLayer(l.id)} aria-pressed={!hiddenLayers.has(l.id)}>
+                        <span className="swatch" style={{ background: l.color }} aria-hidden="true" />
+                        <span className="layer-name">{l.label}</span>
+                        <span aria-hidden="true">{hiddenLayers.has(l.id) ? '○' : '●'}</span>
+                      </button>
+                      <button className="only" onClick={() => soloLayer(l.id)} aria-label={`Show only ${l.label}`}>
+                        Only
+                      </button>
+                    </div>
+                  ))}
+                  <button className="link small" onClick={() => setHiddenLayers(new Set())}>
+                    Show all layers
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
           {relatedMap && (
             <div className="legend" role="note">
               <span><i style={{ background: '#ffb000' }} />Selected</span>

@@ -1,6 +1,6 @@
 {
   "_readme": "Which structures go into which downloadable region. 'patterns' are regular expressions tested against the cleaned node names (lowercase, _l/_r for left/right). A node may belong to only ONE region. 'excludeNodePatterns' drops nodes from every build (licence safety).",
-    "liteExcludePatterns": ["_branches?_of_", "_(antebrachial|brachial)_cutaneous_nerve_", "digital_", "metacarpal_arteries", "collateral_artery", "recurrent_", "_interosseous_artery", "_division_of_", "venous_network", "palmar_carpal", "dorsal_carpal"],
+    "liteExcludePatterns": ["_branches?_of_", "_(antebrachial|brachial)_cutaneous_nerve_", "digital_", "metacarpal_arteries", "collateral_artery", "recurrent_", "_interosseous_artery", "_division_of_", "venous_network", "palmar_carpal","_segmental_bronchus_", "dorsal_carpal"],
   "_liteNote": "Thin structures left out of the lightest download only. High and low downloads keep them.",
   "excludeNodePatterns": ["^kidney_[lr]$", "^renal_pelvis_[lr]$", "^intrarenal_", "^cochlea_[lr]$", "^vestibule_[lr]$", "semicircular_canal"],
   "_excludeNote": "Z-Anatomy says its kidney and inner-ear models are NON-COMMERCIAL (CC BY-NC). These patterns are my best guess from the names. Confirm against Z-Anatomy's attribution list before publishing anything commercial.",
@@ -58,6 +58,82 @@
         "^serratus_posterior_(superior|inferior)_muscle_[lr]$",
         "^transversus_thoracis_muscle_[lr]$",
         "^levatores_(breves|longi)_costarum_[lr]$"
+      ]
+    },
+        {
+      "id": "lower-limb-bones",
+      "label": "Lower limb bones (hip to toes)",
+      "order": 5,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(hip_bone|femur|patella|tibia|fibula)_[lr]$",
+        "^(calcaneus|talus)_[lr]$",
+        "^(navicular|cuboid)_bone_[lr]$",
+        "^(medial|intermediate|lateral)_cuneiform_bone_[lr]$",
+        "^(first|second|third|fourth|fifth)_metatarsal_bone_[lr]$",
+        "^(proximal|middle|distal)_phalanx_of_(first|second|third|fourth|fifth)_finger_of_foot_[lr]$",
+        "^sesamoid_bones_of_foot_[lr]$"
+      ]
+    },
+    {
+      "id": "spine-pelvis",
+      "label": "Spine and sacrum (cervical and lumbar vertebrae, discs, sacrum, coccyx)",
+      "order": 6,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^vertebra_[cl][1-7]$",
+        "^(sacrum|coccyx|atlas|axis)$",
+        "^intervertebral_disc"
+      ]
+    },
+    {
+      "id": "heart-great-vessels",
+      "label": "Heart and great vessels",
+      "order": 7,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(left|right)_(atrium|ventricle)$",
+        "^(left|right)_auricle",
+        ".*_papillary_muscle_of_(left|right)_ventricle$",
+        ".*leaflet.*",
+        "^(left|right)_coronary_artery$",
+        "^(anterior_interventricular_artery|circumflex_artery_of_heart|coronary_sinus|septal_branches_of_anterior_interventricular_artery|right_inferolateral_branch_of_right_coronary_artery)$",
+        "^(ascending_aorta|aortic_arch|thoracic_aorta|abdominal_aorta|brachiocephalic_trunk|superior_vena_cava|inferior_vena_cava_thoracic_part|inferior_vena_cava_abdominal_part|pulmonary_trunk|bifurcation_of_pulmonary_trunk|azygos_vein|hemi_azygos_vein|accessory_hemi_azygos_vein|left_brachiocephalic_vein|right_brachiocephalic_vein)$",
+        "^(left|right)_(common_carotid_artery|pulmonary_artery|(superior|inferior)_pulmonary_vein)$"
+      ]
+    },
+    {
+      "id": "lungs-airways",
+      "label": "Lungs and airways",
+      "order": 8,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(superior|middle|inferior)_lobe_of_(left|right)_lung$",
+        "^trachea$",
+        "^(left|right)_main_bronchus$",
+        "^(left|right)_(superior|inferior)_lobar_bronchus$",
+        "^(middle|intermediate)_(lobar_)?bronchus_r$",
+        "_segmental_bronchus_of_(left|right)_lung",
+        "^pleura$",
+        "^(cricoid|thyroid)_cartilage$",
+        "^epiglottis$",
+        "^arytenoid_cartilage_[lr]$"
+      ]
+    },
+    {
+      "id": "digestive-system",
+      "label": "Digestive organs, liver, pancreas and spleen",
+      "order": 9,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(stomach|duodenum|jejunum|ileum|caecum|vermiform_appendix|ascending_colon|transverse_colon|descending_colon|sigmoid_colon|rectum|anal_canal|oesophagus|liver|gallbladder|pancreas|spleen|bile_duct|pancreatic_duct|accessory_pancreatic_duct)$",
+        "^(common_hepatic|cystic|hepatic)_duct",
+        "^(left_gastric_artery|gastroduodenal_artery|left_gastro_omental_vein)$"
       ]
     }
   ]

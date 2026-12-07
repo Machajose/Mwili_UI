@@ -149,7 +149,23 @@ fieldset label { display: block; margin: 4px 0; }
   .footer { padding-bottom: 76px; }
   .list { max-height: 30vh; }
   .toolbar .slice { flex: 1 1 100%; }
-  .viewchips { bottom: 12px; max-width: calc(100% - 16px); overflow-x: auto; }
+    .viewchips { bottom: 12px; left: 8px; right: 8px; transform: none; justify-content: center; overflow-x: auto; }
+  .viewchips button { padding: 0 8px; font-size: 0.8rem; }
   .slice input { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* X-ray button, full screen mode */
+.xray { width: 100%; margin: 4px 0; }
+.imm-bar { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 6; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.imm-bar > button { min-height: 40px; background: rgba(15, 24, 34, 0.9); backdrop-filter: blur(6px); }
+.imm-bar > button.primary { background: var(--accent); }
+.imm-name { margin-left: auto; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-color: var(--select); }
+.imm-pop { flex: 1 1 100%; max-width: 320px; padding: 8px; background: rgba(15, 24, 34, 0.96); border: 1px solid var(--border); border-radius: 12px; max-height: 60vh; overflow-y: auto; }
+.app.immersive .topbar, .app.immersive .side, .app.immersive .toolbar, .app.immersive .slice-note, .app.immersive .footer, .app.immersive .banner-warn, .app.immersive .banner-info { display: none; }
+.app.immersive .stage { position: fixed; inset: 0; z-index: 40; background: var(--stage); }
+.app.immersive .legend { top: 64px; }
+.app.immersive .viewchips { bottom: max(12px, env(safe-area-inset-bottom)); }
+.app.immersive .detail { display: none; }
+.app.immersive .detail.open { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; max-height: 50vh; overflow-y: auto; border-radius: 20px 20px 0 0; border: 1px solid var(--border); border-bottom: 0; box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.45); }
+.app.immersive .layout.sheet-open { padding-bottom: 0; }
