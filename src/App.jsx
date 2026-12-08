@@ -3,11 +3,14 @@ import Viewer3D from './components/Viewer3D.jsx';
 import StructureCard from './components/StructureCard.jsx';
 import Quiz from './components/Quiz.jsx';
 import About from './components/About.jsx';
+import HandMode from './components/HandMode.jsx';
 import { CONFIG } from './config.js';
 import { QUALITY_LABEL, autoQuality, disposeGroup, fetchJson, formatBytes, loadRegionGroup, pickFile } from './lib/atlas.js';
 import { load, save } from './lib/storage.js';
 import { eligible } from './lib/quiz.js';
 import { LAYERS, inferSystem } from './lib/systems.js';
+import { HAND_COLORS } from './lib/hand.js';
+import MirrorMode from './components/MirrorMode.jsx';
 
 const VIEWS = [
   ['front', 'Front'],
@@ -29,7 +32,20 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(null);
   const [hiddenIds, setHiddenIds] = useState(() => new Set());
   const [hiddenLayers, setHiddenLayers] = useState(() => new Set()); // body systems switched off
-    const [showSupply, setShowSupply] = useState(false); // light up the nerves / arteries linked to the selected structure
+  const [focus, setFocus] = useState(false);
+  const [mirrorOpen, setMirrorOpen] = useState(false);
+  const [handOpen, setHandOpen] = useState(false); // live hand mode (camera) panel
+  const [handMap, setHandMap] = useState(null); // structure id -> colour for the muscles leading the current pose
+  const [handSide, setHandSide] = useState('r');
+  const poseApi = useRef(null);
+const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) ?? false, []);
+  const [handIsolate, setHandIsolate] = useState(true);
+  const [xray, setXray] = useState(false); // muscles see-through, so bones and organs under them show
+  const [isolateIds, setIsolateIds] = useState(null); // 'show only these' filter from the search box (null = off)
+  const [immersive, setImmersive] = useState(false); // full-screen model view with a small control bar
+  const [immLayers, setImmLayers] = useState(false); // layers popover inside full screen
+  const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
+  const [showSupply, setShowSupply] = useState(false); // light up the nerves / arteries linked to the selected structure
   const [viewCmd, setViewCmd] = useState({ name: '', n: 0 });
   const [slice, setSlice] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
@@ -40,13 +56,6 @@ export default function App() {
   const [quizActive, setQuizActive] = useState(false);
   const [lastPick, setLastPick] = useState({ id: null, n: 0 });
   const pickCounter = useRef(0);
-
-  const [focus, setFocus] = useState(false);
-  const [xray, setXray] = useState(false); // muscles see-through, so bones and organs under them show
-  const [isolateIds, setIsolateIds] = useState(null); // 'show only these' filter from the search box (null = off)
-  const [immersive, setImmersive] = useState(false); // full-screen model view with a small control bar
-  const [immLayers, setImmLayers] = useState(false); // layers popover inside full screen
-  const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
 
   useEffect(() => {
     let cancelled = false;
@@ -71,8 +80,7 @@ export default function App() {
     };
   }, []);
 
-
-    // leaving browser full screen (Esc, back gesture) also leaves the in-page full screen
+  // leaving browser full screen (Esc, back gesture) also leaves the in-page full screen
   useEffect(() => {
     const onFs = () => {
       if (!document.fullscreenElement) setImmersive(false);
@@ -87,6 +95,7 @@ export default function App() {
       window.removeEventListener('keydown', onKey);
     };
   }, []);
+
   // free GPU memory when the page is closed
   useEffect(() => {
     const map = groupMap.current;
@@ -113,8 +122,7 @@ export default function App() {
       .filter((s) => !q || s.name_en.toLowerCase().includes(q) || (s.name_la || '').toLowerCase().includes(q) || (s.system || '').toLowerCase().includes(q))
       .sort((a, b) => a.name_en.localeCompare(b.name_en));
   }, [data, loadedNodes, query]);
-
-    const shownCount = useMemo(() => visibleStructures.length, [visibleStructures]);
+  const shownCount = useMemo(() => visibleStructures.length, [visibleStructures]);
   const quizPool = useMemo(() => {
     const pool = eligible(data?.structures ?? [], loadedNodes);
     return CONFIG.quizOnlyReviewed ? pool.filter((s) => s.status === 'reviewed') : pool;
@@ -130,7 +138,7 @@ export default function App() {
     }
     return c;
   }, [data, loadedNodes]);
-    // who supplies whom, both ways: structure -> its nerves/arteries, and nerve/artery -> what it supplies
+  // who supplies whom, both ways: structure -> its nerves/arteries, and nerve/artery -> what it supplies
   const suppliesMap = useMemo(() => {
     const m = new Map();
     for (const s of data?.structures ?? []) {
@@ -158,22 +166,23 @@ export default function App() {
     connections.nerves.forEach((x) => m.set(x.id, '#ffd400'));
     return m;
   }, [showSupply, connections]);
+  const activeRelated = handOpen && handMap && handMap.size ? handMap : relatedMap; // what the viewer lights up
   const effectiveHidden = useMemo(() => {
     let set = hiddenIds;
     if (hiddenLayers.size > 0) {
       set = new Set(hiddenIds);
       for (const s of data?.structures ?? []) if (hiddenLayers.has(layerOf(s))) set.add(s.id);
     }
-        if (isolateIds) {
+    if (isolateIds) {
       set = new Set(set);
       for (const s of data?.structures ?? []) if (!isolateIds.has(s.id)) set.add(s.id);
     }
-    if (relatedMap && relatedMap.size) {
+    if (activeRelated && activeRelated.size) {
       set = new Set(set);
-      relatedMap.forEach((_, id) => set.delete(id)); // the supply view always shows what it highlights
+      activeRelated.forEach((_, id) => set.delete(id)); // the supply and hand views always show what they highlight
     }
     return set;
-  }, [hiddenIds, hiddenLayers, isolateIds, data, relatedMap]);
+  }, [hiddenIds, hiddenLayers, isolateIds, data, activeRelated]);
 
   const loadRegion = useCallback(
     async (region, forced) => {
@@ -237,7 +246,7 @@ export default function App() {
       setStatus((s) => ({ ...s, [region.id]: { state: 'idle' } }));
       if (selectedId && region.nodes.includes(selectedId)) setSelectedId(null);
       setHiddenIds((h) => new Set([...h].filter((id) => !region.nodes.includes(id))));
-            setIsolateIds(null);
+      setIsolateIds(null);
     },
     [selectedId]
   );
@@ -248,7 +257,7 @@ export default function App() {
         pickCounter.current += 1;
         setLastPick({ id, n: pickCounter.current });
       } else {
-                setSelectedId(id);
+        setSelectedId(id);
         setShowSupply(false);
         if (!id) setFocus(false);
       }
@@ -260,7 +269,7 @@ export default function App() {
   const selected = selectedId ? structuresById.get(selectedId) : null;
   const selectedRegion = selectedId ? (data?.regions ?? []).find((r) => r.nodes.includes(selectedId)) : null;
   const lowPower = effectiveQuality !== 'high';
-    const imm = immersive && tab === 'explore';
+  const imm = immersive && tab === 'explore';
   const sheetOpen = tab === 'explore' && !!selectedId && (!imm || immDetails);
   const quizFocus = tab === 'quiz' && !!highlightId;
 
@@ -277,7 +286,7 @@ export default function App() {
     });
   }
 
-    // full screen: use the browser's own full screen where it exists (not on iPhone), and always the in-page mode
+  // full screen: use the browser's own full screen where it exists (not on iPhone), and always the in-page mode
   function enterImmersive() {
     setImmersive(true);
     setImmLayers(false);
@@ -298,13 +307,15 @@ export default function App() {
       /* ignore */
     }
   }
-    function soloLayer(id) {
+
+  function soloLayer(id) {
     setHiddenLayers(new Set(LAYERS.map((l) => l.id).filter((x) => x !== id)));
   }
 
   function selectStructure(id) {
     setSelectedId(id);
     setShowSupply(false);
+    setImmDetails(false);
   }
 
   function toggleHidden(id) {
@@ -439,7 +450,7 @@ export default function App() {
               const n = layerCounts[l.id] || 0;
               return (
                 <li key={l.id}>
-                                    <div className="layer-row">
+                  <div className="layer-row">
                     <button className={off ? 'layer off' : 'layer'} onClick={() => toggleLayer(l.id)} aria-pressed={!off} disabled={n === 0} aria-label={`${off ? 'Show' : 'Hide'} ${l.label}`}>
                       <span className="swatch" style={{ background: l.color }} aria-hidden="true" />
                       <span className="layer-name">{l.label}</span>
@@ -454,11 +465,10 @@ export default function App() {
               );
             })}
           </ul>
-
-                    <button className={xray ? 'primary small xray' : 'small xray'} onClick={() => setXray((v) => !v)} aria-pressed={xray}>
+          <button className={xray ? 'primary small xray' : 'small xray'} onClick={() => setXray((v) => !v)} aria-pressed={xray}>
             X-ray: see bones through muscles
           </button>
-                    {hiddenLayers.size > 0 && (
+          {hiddenLayers.size > 0 && (
             <button className="link small" onClick={() => setHiddenLayers(new Set())}>
               Show all layers
             </button>
@@ -466,7 +476,7 @@ export default function App() {
 
           <h2>Structures</h2>
           <input type="search" placeholder="Search name or system" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search structures" />
-                    {tab !== 'quiz' && query.trim() && visibleStructures.length > 0 && (
+          {tab !== 'quiz' && query.trim() && visibleStructures.length > 0 && (
             <button className="small" onClick={() => setIsolateIds(new Set(visibleStructures.map((s) => s.id)))}>
               Show only these {shownCount} in 3D
             </button>
@@ -485,7 +495,7 @@ export default function App() {
               {visibleStructures.length === 0 && <li className="muted small">Load a region to see its structures.</li>}
               {visibleStructures.map((s) => (
                 <li key={s.id}>
-                  <button className={s.id === selectedId ? 'item active' : 'item'} onClick={() => setSelectedId(s.id)}>
+                  <button className={s.id === selectedId ? 'item active' : 'item'} onClick={() => selectStructure(s.id)}>
                     {s.name_en} {hiddenIds.has(s.id) && <span className="muted">(hidden)</span>}
                     {s.status !== 'reviewed' && <span className="dot" title="Draft – not yet reviewed" aria-label="draft" />}
                   </button>
@@ -498,6 +508,16 @@ export default function App() {
         <section className="stage">
           <div className="toolbar">
             <button onClick={() => setResetSignal((n) => n + 1)}>Reset view</button>
+            {tab === 'explore' && (
+              <button className={handOpen ? 'primary' : ''} onClick={() => { setMirrorOpen(false); setHandOpen((v) => !v); }} aria-pressed={handOpen}>
+                Live hand
+              </button>
+            )}
+            {tab === 'explore' && (
+  <button className={mirrorOpen ? 'primary' : ''} onClick={() => { setHandOpen(false); setHandMap(null); setMirrorOpen((v) => !v); }} aria-pressed={mirrorOpen}>
+    Mirror
+  </button>
+)}
             <button onClick={() => setHiddenIds(new Set())} disabled={hiddenIds.size === 0}>
               Show all
             </button>
@@ -512,24 +532,24 @@ export default function App() {
             selectedId={tab === 'quiz' ? null : selectedId}
             highlightId={tab === 'quiz' ? highlightId : null}
             hiddenIds={effectiveHidden}
-            relatedMap={tab === 'quiz' ? null : relatedMap}
-                        xray={xray && tab !== 'quiz'}
+            relatedMap={tab === 'quiz' ? null : activeRelated}
+            xray={(xray || handOpen) && tab !== 'quiz'}
+            poseApi={poseApi}
             viewCmd={viewCmd}
-            focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap}
+            focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap || (handOpen && handIsolate && !!handMap?.size)}
             slice={slice}
             resetSignal={resetSignal}
             lowPower={lowPower}
             onPick={onPick}
             onHover={setHover}
           />
-
-                    <div className="viewchips" role="group" aria-label="Camera views">
+          <div className="viewchips" role="group" aria-label="Camera views">
             {VIEWS.map(([k, label]) => (
               <button key={k} onClick={() => setViewCmd((v) => ({ name: k, n: v.n + 1 }))} aria-label={`${label} view`}>
                 {label}
               </button>
             ))}
-                        <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
+            <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
               Reset
             </button>
             {tab === 'explore' && (
@@ -573,7 +593,51 @@ export default function App() {
               )}
             </div>
           )}
-          {relatedMap && (
+
+          {mirrorOpen && tab === 'explore' && (
+  <MirrorMode
+    groups={groupObjects}
+    known={loadedNodes}
+    side={handSide}
+    onSide={setHandSide}
+    regionLoaded={['flexor_digitorum_profundus_r', 'flexor_digitorum_profundus_l'].some((id) => loadedNodes.has(id))}
+    onLoadRegion={() => {
+      const r = regionById.get('upper-limb');
+      if (r) loadRegion(r);
+    }}
+    onClose={() => setMirrorOpen(false)}
+  />
+)}
+          {handOpen && tab === 'explore' && (
+            <HandMode
+              known={loadedNodes}
+              regionLoaded={['flexor_digitorum_profundus_r', 'flexor_digitorum_profundus_l'].some((id) => loadedNodes.has(id))}
+              onLoadRegion={() => {
+                const r = regionById.get('upper-limb');
+                if (r) loadRegion(r);
+              }}
+              side={handSide}
+              onSide={setHandSide}
+              isolate={handIsolate}
+              onIsolate={setHandIsolate}
+              onPose={onPose}
+              nameOf={(id) => structuresById.get(id)?.name_en || id}
+              onHighlight={setHandMap}
+              onSelect={selectStructure}
+              onClose={() => {
+                setHandOpen(false);
+                setHandMap(null);
+              }}
+            />
+          )}
+          {handOpen && handMap && handMap.size > 0 && (
+            <div className="legend" role="note">
+              <span><i style={{ background: HAND_COLORS.flex }} />Flexors (curl)</span>
+              <span><i style={{ background: HAND_COLORS.ext }} />Extensors (straighten)</span>
+              <span><i style={{ background: HAND_COLORS.move }} />Thumb and spread</span>
+            </div>
+          )}
+          {!(handOpen && handMap && handMap.size > 0) && relatedMap && (
             <div className="legend" role="note">
               <span><i style={{ background: '#ffb000' }} />Selected</span>
               {connections.arteries.length > 0 && <span><i style={{ background: '#ff4d4d' }} />Artery</span>}

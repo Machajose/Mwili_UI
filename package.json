@@ -9,8 +9,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node tools/validate-content.mjs && vite build",
-    "build:release": "node tools/validate-content.mjs --release && vite build",
+    "build": "node tools/setup-hand.mjs && node tools/validate-content.mjs && vite build",
+    "build:release": "node tools/setup-hand.mjs && node tools/validate-content.mjs --release && vite build",
     "preview": "vite preview",
     "setup:demo": "node tools/make-sample-models.mjs && node tools/build-models.mjs --input raw/placeholder-body.glb --map data-src/region-map.json && node tools/make-structures-skeleton.mjs",
     "models:sample": "node tools/make-sample-models.mjs",
@@ -19,12 +19,14 @@
     "content:skeleton": "node tools/make-structures-skeleton.mjs",
     "content:validate": "node tools/validate-content.mjs",
     "content:validate:release": "node tools/validate-content.mjs --release",
-    "test": "node --test"
+    "test": "node --test",
+    "setup:hand": "node tools/setup-hand.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "@mediapipe/tasks-vision": "^1.3.0"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.1",

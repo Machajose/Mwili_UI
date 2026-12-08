@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { boundingBoxOf, structureIdFromObject } from '../lib/atlas.js';
 import { inferSystem } from '../lib/systems.js';
+import { FINGER_BONES, boneId, buildFinger, fingerMatrices } from '../lib/pose.js';
 
 const SELECT_COLOR = '#ffb000';
 const QUIZ_COLOR = '#00c2ff';
@@ -18,13 +19,13 @@ function applyAppearance(s, p) {
   s.content.traverse((o) => {
     if (!o.isMesh) return;
     const id = structureIdFromObject(o, p.knownIds);
-    o.visible = !(id && p.hiddenIds.has(id));
+    o.visible = !(id && p.hiddenIds.has(id)) && !o.userData.poseHide;
     const mat = o.material;
     const isHighlight = id && id === p.highlightId;
     const isSelected = id && id === p.selectedId && !p.highlightId;
         if (id && o.userData.sys === undefined) o.userData.sys = inferSystem(id);
         const related = id ? p.relatedMap?.get(id) : undefined; // supply view: colour of the linked nerve / artery / supplied structure
-    const dim = !!(p.focus && focusId && id !== focusId && !related);
+        const dim = !!(p.focus && (focusId || p.relatedMap?.size) && id !== focusId && !related && !o.userData.posed);
         // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
     const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
           o.userData.dim = dim || fade; // faded structures must not catch the pointer
@@ -67,7 +68,124 @@ function fit(s) {
   s.controls.update();
   s.requestRender();
 }
+// ---- live hand: bend the finger bones ----
+function clearPose(s) {
+  if (!s.pose) return;
+  for (const m of s.pose.meshes) {
+    m.matrix.copy(m.userData.poseBase);
+    m.matrixAutoUpdate = true;
+    m.matrixWorldNeedsUpdate = true;
+    m.userData.posed = false;
+  }
+  s.content.traverse((o) => {
+    if (o.userData?.poseHide) o.userData.poseHide = false;
+  });
+  s.pose = null;
+}
 
+function buildPose(s, side, knownIds) {
+  const byId = new Map();
+  s.content.traverse((o) => {
+    if (o.isMesh) {
+      const id = structureIdFromObject(o, knownIds);
+      if (id) byId.set(id, o);
+    }
+  });
+  s.content.updateWorldMatrix(true, true);
+  const worldPoints = (mesh) => {
+    const pos = mesh.geometry.attributes.position;
+    const v = new THREE.Vector3();
+    const out = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+      out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = v.z;
+    }
+    return out;
+  };
+  const centre = (ids) => {
+    const c = new THREE.Vector3();
+    let n = 0;
+    for (const id of ids) {
+      const m = byId.get(id);
+      if (m) {
+        c.add(new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()));
+        n++;
+      }
+    }
+    return n ? c.divideScalar(n) : null;
+  };
+  const flex = centre([boneId('flexor_digitorum_profundus', side), boneId('flexor_pollicis_longus', side)]);
+  const ext = centre([boneId('extensor_digitorum', side), boneId('extensor_pollicis_longus', side)]);
+  const palmar = flex && ext ? flex.sub(ext).normalize() : new THREE.Vector3(0, 0, 1);
+  const rigs = {};
+  const meshes = [];
+  const box = new THREE.Box3();
+  let found = 0;
+  for (const [finger, bases] of Object.entries(FINGER_BONES)) {
+    const ms = bases.map((b) => byId.get(boneId(b, side)));
+    if (ms.some((m) => !m)) continue;
+    const rig = buildFinger(ms.map(worldPoints), palmar);
+    rig.bones = ms.slice(1);
+    rigs[finger] = rig;
+    ms.forEach((m) => {
+      box.expandByObject(m);
+      m.userData.poseBase = m.matrix.clone();
+      m.userData.baseWorld = m.matrixWorld.clone();
+      m.userData.parentInv = m.parent ? m.parent.matrixWorld.clone().invert() : new THREE.Matrix4();
+      m.userData.posed = true;
+      meshes.push(m);
+    });
+    found++;
+  }
+  if (!found) return null;
+  const grown = box.clone().expandByScalar(box.getSize(new THREE.Vector3()).length() * 0.08);
+  s.content.traverse((o) => {
+    if (!o.isMesh || o.userData.posed) return;
+    const id = structureIdFromObject(o, knownIds);
+    if (!id || inferSystem(id) === 'Skeletal') return;
+    if (grown.containsPoint(new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()))) o.userData.poseHide = true;
+  });
+  return { side, rigs, meshes, box, found };
+}
+
+function movePose(s, curls) {
+  for (const [finger, rig] of Object.entries(s.pose.rigs)) {
+    const mats = fingerMatrices(rig, curls[finger] ?? 0, finger);
+    rig.bones.forEach((m, i) => {
+      const world = mats[i].clone().multiply(m.userData.baseWorld);
+      m.matrix.copy(m.userData.parentInv).multiply(world);
+      m.matrixAutoUpdate = false;
+      m.matrixWorldNeedsUpdate = true;
+    });
+  }
+  s.requestRender();
+}
+
+function applyPose(s, p, side, curls) {
+  if (!curls) {
+    clearPose(s);
+    applyAppearance(s, p);
+    s.requestRender();
+    return true;
+  }
+  if (s.pose && s.pose.side !== side) clearPose(s);
+  if (!s.pose) {
+    s.pose = buildPose(s, side, p.knownIds);
+    if (!s.pose) return false;
+    applyAppearance(s, p);
+    const c = s.pose.box.getCenter(new THREE.Vector3());
+    const size = s.pose.box.getSize(new THREE.Vector3()).length();
+    const dist = size * 1.6;
+    const dir = s.camera.position.clone().sub(s.controls.target).normalize();
+    s.controls.target.copy(c);
+    s.camera.position.copy(c).addScaledVector(dir, dist);
+    s.camera.near = dist / 100;
+    s.camera.updateProjectionMatrix();
+    s.controls.update();
+  }
+  movePose(s, curls);
+  return true;
+}
 const VIEW_DIRS = {
   front: [0, 0, 1],
   back: [0, 0, -1],
@@ -90,7 +208,7 @@ function setView(s, name) {
   s.requestRender();
 }
 
-export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, lowPower, onPick, onHover }) {
+export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, poseApi, lowPower, onPick, onHover }) {
   const mountRef = useRef(null);
   const sRef = useRef(null);
   const propsRef = useRef(null);
@@ -146,6 +264,7 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
       });
     };
     sRef.current = s;
+    if (poseApi) poseApi.current = { apply: (side, curls) => applyPose(s, propsRef.current, side, curls) };
     controls.addEventListener('change', s.requestRender);
 
     const resize = () => {
