@@ -47,9 +47,9 @@ for (const s of data.structures) {
 if (filled) console.log(`Filled the system for ${filled} existing structure(s).`);
 // Fill the Attachments / Supply / clinical fields from data-src/details.json, ONLY where they are still empty.
 // Keys in details.json have no _l/_r/_g suffix, so one entry covers both sides.
-const detailsPath = 'data-src/details.json';
-if (existsSync(detailsPath)) {
-  const details = JSON.parse(readFileSync(detailsPath, 'utf8')).entries || {};
+const detailsPaths = ['data-src/details.json', 'data-src/details-extra.json'].filter((p) => existsSync(p));
+if (detailsPaths.length) {
+  const details = Object.assign({}, ...detailsPaths.map((p) => JSON.parse(readFileSync(p, 'utf8')).entries || {}));
   let withDetails = 0;
   for (const s of data.structures) {
     const d = details[s.id.replace(/_[lrg]$/, '')];

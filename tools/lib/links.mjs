@@ -16,6 +16,10 @@ const ALIASES = [
   [/ulnar collateral arteries/, ['superior_ulnar_collateral_artery', 'inferior_ulnar_collateral_artery']],
   [/pectoral branch of the thoracoacromial trunk/, ['pectoral_branches_of_thoraco_acromial_artery']],
   [/pectoral branches of the thoracoacromial trunk/, ['pectoral_branches_of_thoraco_acromial_artery']],
+  [/accessory nerve/, ['accessory_nerve_xi']],
+  [/facial nerve/, ['facial_nerve_vii']],
+  [/hypoglossal nerve/, ['hypoglossal_nerve_xii']],
+  [/mandibular nerve/, ['mandibular_nerve']],
 ];
 
 const LEAD = /^(deep branch of the|superficial branch of the|recurrent branch of the|superficial palmar branch of the|small lateral part by the|muscular branches of the|clavicular branch of the|deltoid branch of the)\s+/;

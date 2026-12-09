@@ -135,6 +135,74 @@
         "^(common_hepatic|cystic|hepatic)_duct",
         "^(left_gastric_artery|gastroduodenal_artery|left_gastro_omental_vein)$"
       ]
-    }
+    },
+    {
+  "id": "lower-limb-muscles",
+  "label": "Lower limb muscles (gluteal, thigh, leg)",
+  "order": 10,
+  "placeholder": false,
+  "nodes": [],
+  "patterns": [
+    "^(gluteus_(maximus|medius|minimus)_muscle|piriformis_muscle|iliacus_muscle|psoas_major|tensor_fasciae_latae_muscle|sartorius_muscle|rectus_femoris_muscle|vastus_(lateralis|medialis|intermedius)_muscle|(long|short)_head_of_biceps_femoris|semi(membranosus|tendinosus)_muscle|adductor_(longus|brevis|magnus)|gracilis_muscle|pectineus_muscle|popliteus_muscle|tibialis_(anterior|posterior)_muscle|fibularis_(longus|brevis|tertius)_muscle|(medial|lateral)_head_of_gastrocnemius|soleus_muscle|calcaneal_tendon|extensor_(digitorum|hallucis)_longus|flexor_(digitorum|hallucis)_longus)_[lr]$"
+  ]
+},
+{
+  "id": "head-neck",
+  "label": "Head and neck (skull bones, jaw muscles, face, neck)",
+  "order": 11,
+  "placeholder": false,
+  "nodes": [],
+  "patterns": [
+    "^(mandible|sphenoid_bone|ethmoid_bone|frontal_bone|occipital_bone|vomer|hyoid_bone)$",
+    "^(temporal_bone|parietal_bone|zygomatic_bone|palatine_bone|nasal_bone|lacrimal_bone|inferior_nasal_concha_bone|maxilla)_[lr]$",
+    "^(sternocleidomastoid_muscle|platysma|omohyoid_muscle|sternohyoid_muscle|mylohyoid_muscle|longus_capitis_muscle|longus_colli_muscle|scalenus_(anterior|medius|posterior)_muscle|temporalis_muscle|frontalis_muscle|occipitalis_muscle|splenius_capitis_muscle|semispinalis_capitis_muscle)_[lr]$",
+    "^(superficial_part_of_masseter|deep_part_of_masseter|medial_pterygoid_muscle|(superior|inferior)_head_of_lateral_pterygoid_muscle|zygomaticus_(major|minor)_muscle|orbicularis_oris_muscle|(orbital|palpebral)_part_of_orbicularis_oculi|mentalis_muscle|risorius_muscle|depressor_anguli_oris|depressor_labii_inferioris|levator_labii_superioris|nasalis_muscle|procerus_muscle|corrugator_supercilii|buccinator_muscle)_[lr]$"
+  ]
+},
+{
+  "id": "trunk-muscles",
+  "label": "Trunk muscles (abdominal wall and back)",
+  "order": 12,
+  "placeholder": false,
+  "nodes": [],
+  "patterns": [
+    "^(rectus_abdominis_muscle|transversus_abdominis_muscle|quadratus_lumborum_muscle|pyramidalis_muscle|multifidus_(lumborum|thoracis|colli)_muscle|spinalis_(thoracis|capitis|colli)_muscle|iliocostalis_(lumborum|thoracis|colli)_muscle|longissimus_(capitis|colli)_muscle|rotatores|interspinales_(lumborum|thoracis|colli)_muscles)_[lr]$",
+    "^(external|internal)_abdominal_oblique_muscle_[lr]$",
+    "^linea_alba$"
+  ]
+},
+{
+  "id": "brain-cns",
+  "label": "Brain (gyri, nuclei, brainstem, ventricles)",
+  "order": 13,
+  "placeholder": false,
+  "nodes": [],
+  "patterns": [
+    "^(?!.*(artery|vein|nerve|branch|tract|region|node|ligament|fascia|bursa|canal|foramen|fissure|sulcus_of|lobe_of))(.*gyrus.*|.*nucleus_[lr]$|hippocampus_[lr]|amygdala.*|thalamus_[lr]|hypothalamus|insula.*|.*cerebell.*)$",
+    "^(corpus_callosum|midbrain_[lr]|pons_[lr]|medulla_oblongata_[lr]|pineal_gland|lateral_ventricle_[lr]|third_ventricle|fourth_ventricle|cauda_equina)$"
+  ]
+},
+{
+  "id": "cranial-nerves-eye-ear",
+  "label": "Cranial nerves, eye and middle ear",
+  "order": 14,
+  "placeholder": false,
+  "nodes": [],
+  "patterns": [
+    "^(olfactory_nerve_i|optic_nerve_ii|oculomotor_nerve_iii|trochlear_nerve_iv|trigeminal_nerve_v|abducens_nerve_vi|facial_nerve_vii|vestibulocochlear_nerve_viii|glossopharyngeal_nerve_ix|vagus_nerve_x|accessory_nerve_xi|hypoglossal_nerve_xii|optic_chiasm|optic_tract)_[lr]$",
+    "^(cornea|iris|lens|retina)_[lr]$",
+    "^(malleus|incus|stapes|tympanic_membrane)_[lr]$"
+  ]
+},
+{
+  "id": "urogenital-endocrine",
+  "label": "Bladder, reproductive organs and endocrine glands",
+  "order": 15,
+  "placeholder": false,
+  "nodes": [],
+  "patterns": [
+    "^(urinary_bladder|urethra|prostate|ureter_[lr]|testis_[lr]|epididymis_[lr]|ductus_deferens_[lr]|thyroid_gland|pineal_gland|suprarenal_gland_[lr]|thymus)$"
+  ]
+}
   ]
 }

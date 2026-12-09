@@ -1,0 +1,541 @@
+{
+ "_note": "DRAFT teaching content for lower-limb muscles and head-and-neck structures. Keys are structure ids without the _l/_r/_g suffix. Have a lecturer check every entry before marking it reviewed.",
+ "entries": {
+  "gluteus_maximus_muscle": {
+   "origin": "Posterior gluteal line of the ilium, dorsal surface of the sacrum and coccyx, sacrotuberous ligament",
+   "insertion": "Iliotibial tract (about three quarters) and the gluteal tuberosity of the femur",
+   "action": "Extends and laterally rotates the hip; upper fibres abduct. Important for rising from sitting and climbing stairs",
+   "nerve": "Inferior gluteal nerve (L5-S2)",
+   "artery": "Inferior gluteal artery, superior gluteal artery",
+   "clinical": "Intramuscular injections go in the upper outer quadrant of the buttock to avoid the sciatic nerve running below the piriformis."
+  },
+  "gluteus_medius_muscle": {
+   "origin": "External surface of the ilium between the anterior and posterior gluteal lines",
+   "insertion": "Lateral surface of the greater trochanter",
+   "action": "Abducts the hip; anterior fibres medially rotate. Holds the pelvis level when one foot is off the ground",
+   "nerve": "Superior gluteal nerve (L4-S1)",
+   "artery": "Superior gluteal artery",
+   "clinical": "Weakness or superior gluteal nerve injury gives a positive Trendelenburg sign: the pelvis drops on the side of the lifted leg."
+  },
+  "gluteus_minimus_muscle": {
+   "origin": "External surface of the ilium between the anterior and inferior gluteal lines",
+   "insertion": "Anterior surface of the greater trochanter",
+   "action": "Abducts and medially rotates the hip; helps keep the pelvis level",
+   "nerve": "Superior gluteal nerve (L4-S1)",
+   "artery": "Superior gluteal artery",
+   "clinical": "Works with gluteus medius; both are tested by the Trendelenburg sign."
+  },
+  "piriformis_muscle": {
+   "origin": "Anterior surface of the sacrum (S2-S4) and the sacrotuberous ligament",
+   "insertion": "Upper border of the greater trochanter",
+   "action": "Laterally rotates the extended hip; abducts the flexed hip",
+   "nerve": "Nerve to piriformis (S1-S2)",
+   "artery": "Superior gluteal artery, inferior gluteal artery",
+   "clinical": "Landmark of the gluteal region. The sciatic nerve usually leaves the pelvis below it; compression there is called piriformis syndrome."
+  },
+  "iliacus_muscle": {
+   "origin": "Iliac fossa and ala of the sacrum",
+   "insertion": "Lesser trochanter of the femur (with psoas major, as iliopsoas)",
+   "action": "Flexes the hip; stabilises the hip and trunk",
+   "nerve": "Femoral nerve (L2-L3)",
+   "artery": "Iliolumbar artery, deep circumflex iliac artery",
+   "clinical": "An iliopsoas abscess or haematoma can irritate the femoral nerve and cause pain on extending the hip."
+  },
+  "psoas_major": {
+   "origin": "Transverse processes of L1-L5, sides of the bodies and discs of T12-L5",
+   "insertion": "Lesser trochanter of the femur",
+   "action": "Flexes the thigh at the hip; flexes the lumbar spine sideways",
+   "nerve": "Anterior rami of L1-L3",
+   "artery": "Lumbar arteries, iliolumbar artery",
+   "clinical": "A psoas abscess, for example from tuberculosis of the lumbar spine, can track down the muscle and present as a swelling in the groin. A painful hip extension is the psoas sign."
+  },
+  "sartorius_muscle": {
+   "origin": "Anterior superior iliac spine",
+   "insertion": "Upper medial surface of the tibia (pes anserinus)",
+   "action": "Flexes, abducts and laterally rotates the hip; flexes the knee. Forms the cross-legged position",
+   "nerve": "Femoral nerve (L2-L3)",
+   "artery": "Femoral artery",
+   "clinical": "The longest muscle in the body. It forms the lateral border of the adductor canal roof and the floor of the femoral triangle edge."
+  },
+  "rectus_femoris_muscle": {
+   "origin": "Anterior inferior iliac spine and the groove above the acetabulum",
+   "insertion": "Base of the patella, then the tibial tuberosity through the patellar ligament",
+   "action": "Extends the knee; flexes the hip",
+   "nerve": "Femoral nerve (L2-L4)",
+   "artery": "Lateral circumflex femoral artery, femoral artery",
+   "clinical": "Part of the quadriceps. The patellar reflex (L3-L4) tests the femoral nerve."
+  },
+  "vastus_lateralis_muscle": {
+   "origin": "Intertrochanteric line, greater trochanter, gluteal tuberosity and lateral lip of the linea aspera",
+   "insertion": "Patella and tibial tuberosity via the quadriceps tendon and patellar ligament",
+   "action": "Extends the knee",
+   "nerve": "Femoral nerve (L2-L4)",
+   "artery": "Lateral circumflex femoral artery",
+   "clinical": "The usual site for intramuscular injection in infants and small children, because the gluteal muscles are small."
+  },
+  "vastus_medialis_muscle": {
+   "origin": "Intertrochanteric line, spiral line, medial lip of the linea aspera and medial supracondylar line",
+   "insertion": "Patella and tibial tuberosity via the quadriceps tendon and patellar ligament",
+   "action": "Extends the knee; its lower oblique fibres hold the patella from sliding laterally",
+   "nerve": "Femoral nerve (L2-L4)",
+   "artery": "Femoral artery, deep femoral artery",
+   "clinical": "Wasting after knee injury contributes to patellar tracking pain and lateral patellar dislocation."
+  },
+  "vastus_intermedius_muscle": {
+   "origin": "Anterior and lateral surfaces of the upper two thirds of the femoral shaft",
+   "insertion": "Patella and tibial tuberosity via the quadriceps tendon and patellar ligament",
+   "action": "Extends the knee",
+   "nerve": "Femoral nerve (L2-L4)",
+   "artery": "Lateral circumflex femoral artery",
+   "clinical": "Lies deep to rectus femoris; the deepest part of the quadriceps."
+  },
+  "long_head_of_biceps_femoris": {
+   "origin": "Ischial tuberosity",
+   "insertion": "Head of the fibula",
+   "action": "Flexes the knee and laterally rotates the flexed knee; extends the hip",
+   "nerve": "Sciatic nerve (tibial division, L5-S2)",
+   "artery": "Deep femoral artery, inferior gluteal artery",
+   "clinical": "Hamstring strains most often involve the long head of biceps femoris, usually near the ischial tuberosity."
+  },
+  "short_head_of_biceps_femoris": {
+   "origin": "Lateral lip of the linea aspera and lateral supracondylar line of the femur",
+   "insertion": "Head of the fibula",
+   "action": "Flexes the knee",
+   "nerve": "Sciatic nerve (common fibular division, L5-S1)",
+   "artery": "Deep femoral artery",
+   "clinical": "The only hamstring that does not cross the hip. The common fibular nerve runs behind the biceps tendon at the fibular neck."
+  },
+  "semimembranosus_muscle": {
+   "origin": "Ischial tuberosity",
+   "insertion": "Posterior part of the medial condyle of the tibia (and oblique popliteal ligament)",
+   "action": "Extends the hip; flexes the knee and medially rotates the flexed knee",
+   "nerve": "Sciatic nerve (tibial division, L5-S2)",
+   "artery": "Deep femoral artery, inferior gluteal artery",
+   "clinical": "Hamstring group. All hamstrings except the short head of biceps femoris are supplied by the tibial division."
+  },
+  "semitendinosus_muscle": {
+   "origin": "Ischial tuberosity",
+   "insertion": "Upper medial surface of the tibia (pes anserinus)",
+   "action": "Extends the hip; flexes the knee and medially rotates the flexed knee",
+   "nerve": "Sciatic nerve (tibial division, L5-S2)",
+   "artery": "Deep femoral artery, inferior gluteal artery",
+   "clinical": "Its tendon is often taken as a graft for anterior cruciate ligament reconstruction."
+  },
+  "adductor_longus": {
+   "origin": "Body of the pubis, below the pubic crest",
+   "insertion": "Middle third of the linea aspera of the femur",
+   "action": "Adducts and flexes the thigh",
+   "nerve": "Obturator nerve (anterior division, L2-L4)",
+   "artery": "Deep femoral artery, obturator artery",
+   "clinical": "Common site of groin strain in sprinters and footballers. Forms the medial border of the femoral triangle."
+  },
+  "adductor_brevis": {
+   "origin": "Body and inferior ramus of the pubis",
+   "insertion": "Pectineal line and upper part of the linea aspera",
+   "action": "Adducts the thigh",
+   "nerve": "Obturator nerve (L2-L4)",
+   "artery": "Obturator artery, deep femoral artery",
+   "clinical": "Lies between adductor longus and adductor magnus; the anterior division of the obturator nerve passes in front of it."
+  },
+  "adductor_magnus": {
+   "origin": "Inferior pubic ramus, ischial ramus (adductor part) and ischial tuberosity (hamstring part)",
+   "insertion": "Linea aspera, medial supracondylar line and adductor tubercle of the femur",
+   "action": "Adducts the thigh; the hamstring part extends the hip",
+   "nerve": "Obturator nerve (adductor part), sciatic nerve (tibial division, hamstring part)",
+   "artery": "Deep femoral artery, obturator artery",
+   "clinical": "The adductor hiatus, a gap in its tendon, lets the femoral vessels pass into the popliteal fossa."
+  },
+  "gracilis_muscle": {
+   "origin": "Body and inferior ramus of the pubis",
+   "insertion": "Upper medial surface of the tibia (pes anserinus)",
+   "action": "Adducts the thigh; flexes the knee and medially rotates the leg",
+   "nerve": "Obturator nerve (anterior division, L2-L3)",
+   "artery": "Medial circumflex femoral artery, obturator artery",
+   "clinical": "The only adductor that crosses the knee. Its tendon can be used as a graft, and the muscle as a flap in reconstructive surgery."
+  },
+  "pectineus_muscle": {
+   "origin": "Pectineal line of the pubis",
+   "insertion": "Pectineal line of the femur, below the lesser trochanter",
+   "action": "Flexes and adducts the thigh",
+   "nerve": "Femoral nerve (L2-L3); sometimes the obturator nerve",
+   "artery": "Medial circumflex femoral artery, obturator artery",
+   "clinical": "Forms part of the floor of the femoral triangle."
+  },
+  "popliteus_muscle": {
+   "origin": "Lateral surface of the lateral femoral condyle and the lateral meniscus",
+   "insertion": "Posterior surface of the tibia above the soleal line",
+   "action": "Unlocks the extended knee by laterally rotating the femur on the tibia; weakly flexes the knee",
+   "nerve": "Tibial nerve (L4-S1)",
+   "artery": "Popliteal artery, posterior tibial artery",
+   "clinical": "Called the key that unlocks the knee at the start of flexion."
+  },
+  "tibialis_anterior_muscle": {
+   "origin": "Lateral surface of the tibia (upper two thirds) and interosseous membrane",
+   "insertion": "Medial cuneiform and base of the first metatarsal",
+   "action": "Dorsiflexes and inverts the foot",
+   "nerve": "Deep fibular nerve (L4-L5)",
+   "artery": "Anterior tibial artery",
+   "clinical": "Weakness gives foot drop and a high-stepping gait, often from a common fibular nerve injury at the fibular neck. Overuse causes shin splints."
+  },
+  "tibialis_posterior_muscle": {
+   "origin": "Interosseous membrane and adjacent posterior surfaces of the tibia and fibula",
+   "insertion": "Navicular tuberosity, the cuneiforms, cuboid and bases of metatarsals 2-4",
+   "action": "Plantarflexes and inverts the foot; supports the medial longitudinal arch",
+   "nerve": "Tibial nerve (L4-L5)",
+   "artery": "Posterior tibial artery, fibular artery",
+   "clinical": "Tendon dysfunction leads to an acquired flat foot. The tendon passes behind the medial malleolus."
+  },
+  "fibularis_longus_muscle": {
+   "origin": "Head and upper two thirds of the lateral surface of the fibula",
+   "insertion": "Medial cuneiform and base of the first metatarsal",
+   "action": "Everts the foot; weakly plantarflexes; supports the transverse arch",
+   "nerve": "Superficial fibular nerve (L5-S1)",
+   "artery": "Fibular artery, anterior tibial artery",
+   "clinical": "Its tendon runs under the foot in a groove of the cuboid. Protects against inversion ankle sprains."
+  },
+  "fibularis_brevis_muscle": {
+   "origin": "Lower two thirds of the lateral surface of the fibula",
+   "insertion": "Tuberosity at the base of the fifth metatarsal",
+   "action": "Everts the foot; weakly plantarflexes",
+   "nerve": "Superficial fibular nerve (L5-S1)",
+   "artery": "Fibular artery",
+   "clinical": "A sudden inversion injury can avulse the base of the fifth metatarsal where this tendon attaches."
+  },
+  "fibularis_tertius_muscle": {
+   "origin": "Lower third of the anterior surface of the fibula and interosseous membrane",
+   "insertion": "Dorsal surface of the base of the fifth metatarsal",
+   "action": "Dorsiflexes and everts the foot",
+   "nerve": "Deep fibular nerve (L5-S1)",
+   "artery": "Anterior tibial artery",
+   "clinical": "Absent in some people; it lies in the anterior compartment with the extensors."
+  },
+  "medial_head_of_gastrocnemius": {
+   "origin": "Posterior surface of the femur above the medial condyle",
+   "insertion": "Posterior surface of the calcaneus through the calcaneal tendon",
+   "action": "Plantarflexes the foot; flexes the knee",
+   "nerve": "Tibial nerve (S1-S2)",
+   "artery": "Popliteal artery, posterior tibial artery",
+   "clinical": "Tennis leg is a partial tear of this head near the musculotendinous junction."
+  },
+  "lateral_head_of_gastrocnemius": {
+   "origin": "Lateral surface of the lateral femoral condyle",
+   "insertion": "Posterior surface of the calcaneus through the calcaneal tendon",
+   "action": "Plantarflexes the foot; flexes the knee",
+   "nerve": "Tibial nerve (S1-S2)",
+   "artery": "Popliteal artery, posterior tibial artery",
+   "clinical": "The two heads form the lower border of the popliteal fossa; the common fibular nerve runs along the biceps tendon above the lateral head."
+  },
+  "soleus_muscle": {
+   "origin": "Posterior surface of the head and upper fibula, soleal line and medial border of the tibia",
+   "insertion": "Posterior surface of the calcaneus through the calcaneal tendon",
+   "action": "Plantarflexes the foot; keeps the body from tipping forward when standing",
+   "nerve": "Tibial nerve (S1-S2)",
+   "artery": "Posterior tibial artery, fibular artery",
+   "clinical": "Called the peripheral heart because its contraction pumps venous blood upward. Its veins are a common site of deep vein thrombosis."
+  },
+  "calcaneal_tendon": {
+   "origin": "Gastrocnemius and soleus",
+   "insertion": "Middle part of the posterior surface of the calcaneus",
+   "action": "Transmits plantarflexion to the heel",
+   "nerve": "Tibial nerve (S1-S2)",
+   "artery": "Posterior tibial artery, fibular artery",
+   "clinical": "The strongest tendon in the body. The ankle jerk (S1-S2) tests it. A rupture gives a gap above the heel and a positive Thompson (calf squeeze) test."
+  },
+  "extensor_digitorum_longus": {
+   "origin": "Lateral condyle of the tibia, upper three quarters of the fibula and interosseous membrane",
+   "insertion": "Middle and distal phalanges of the lateral four toes",
+   "action": "Extends the lateral four toes; dorsiflexes the foot",
+   "nerve": "Deep fibular nerve (L5-S1)",
+   "artery": "Anterior tibial artery",
+   "clinical": "Part of the anterior compartment, where raised pressure can cause anterior compartment syndrome."
+  },
+  "extensor_hallucis_longus": {
+   "origin": "Middle part of the anterior surface of the fibula and interosseous membrane",
+   "insertion": "Distal phalanx of the great toe",
+   "action": "Extends the great toe; dorsiflexes the foot",
+   "nerve": "Deep fibular nerve (L5-S1)",
+   "artery": "Anterior tibial artery",
+   "clinical": "Great toe extension is the usual bedside test of the L5 myotome."
+  },
+  "flexor_digitorum_longus": {
+   "origin": "Posterior surface of the tibia, below the soleal line",
+   "insertion": "Bases of the distal phalanges of the lateral four toes",
+   "action": "Flexes the lateral four toes; plantarflexes the foot; supports the arches",
+   "nerve": "Tibial nerve (S2-S3)",
+   "artery": "Posterior tibial artery",
+   "clinical": "Its tendon passes behind the medial malleolus through the tarsal tunnel, where tibial nerve compression is called tarsal tunnel syndrome."
+  },
+  "flexor_hallucis_longus": {
+   "origin": "Lower two thirds of the posterior surface of the fibula and interosseous membrane",
+   "insertion": "Base of the distal phalanx of the great toe",
+   "action": "Flexes the great toe; plantarflexes the foot; important for push-off in walking",
+   "nerve": "Tibial nerve (S2-S3)",
+   "artery": "Fibular artery, posterior tibial artery",
+   "clinical": "Its tendon passes behind the talus; irritation there is common in dancers."
+  },
+  "sternocleidomastoid_muscle": {
+   "origin": "Manubrium of the sternum (sternal head) and medial third of the clavicle (clavicular head)",
+   "insertion": "Mastoid process and lateral part of the superior nuchal line",
+   "action": "One side turns the face to the opposite side and tilts the head to the same side; both sides flex the neck",
+   "nerve": "Accessory nerve (CN XI); C2-C3 for proprioception",
+   "artery": "Occipital artery, superior thyroid artery",
+   "clinical": "Congenital torticollis comes from fibrosis of this muscle. It is the key landmark dividing the anterior and posterior triangles of the neck."
+  },
+  "platysma": {
+   "origin": "Fascia over the upper pectoralis major and deltoid",
+   "insertion": "Lower border of the mandible and skin and muscles of the lower face",
+   "action": "Depresses the mandible and lower lip; tenses the skin of the neck",
+   "nerve": "Facial nerve (cervical branch)",
+   "artery": "Facial artery, submental artery",
+   "clinical": "A thin sheet in the superficial fascia of the neck; neck incisions are closed in layers to include it."
+  },
+  "omohyoid_muscle": {
+   "origin": "Superior border of the scapula (inferior belly)",
+   "insertion": "Body of the hyoid bone (superior belly)",
+   "action": "Depresses and steadies the hyoid bone",
+   "nerve": "Ansa cervicalis (C1-C3)",
+   "artery": "Superior thyroid artery, lingual artery",
+   "clinical": "Its inferior belly crosses the posterior triangle and divides it into occipital and supraclavicular parts."
+  },
+  "sternohyoid_muscle": {
+   "origin": "Posterior surface of the manubrium and medial end of the clavicle",
+   "insertion": "Body of the hyoid bone",
+   "action": "Depresses the hyoid bone after swallowing",
+   "nerve": "Ansa cervicalis (C1-C3)",
+   "artery": "Superior thyroid artery",
+   "clinical": "One of the infrahyoid (strap) muscles in front of the thyroid gland."
+  },
+  "mylohyoid_muscle": {
+   "origin": "Mylohyoid line of the mandible",
+   "insertion": "Body of the hyoid bone and the median raphe",
+   "action": "Elevates the hyoid bone and the floor of the mouth; helps depress the mandible",
+   "nerve": "Nerve to mylohyoid, from the inferior alveolar nerve (CN V3)",
+   "artery": "Submental artery, inferior alveolar artery",
+   "clinical": "Forms the muscular floor of the mouth. Infection of the lower molars can spread above or below it, as in Ludwig angina."
+  },
+  "longus_capitis_muscle": {
+   "origin": "Anterior tubercles of the transverse processes of C3-C6",
+   "insertion": "Basilar part of the occipital bone",
+   "action": "Flexes the head and upper neck",
+   "nerve": "Anterior rami of C1-C3",
+   "artery": "Ascending pharyngeal artery, vertebral artery",
+   "clinical": "Lies in the prevertebral fascia in front of the cervical spine."
+  },
+  "longus_colli_muscle": {
+   "origin": "Bodies of C5-T3 and transverse processes of C3-C6",
+   "insertion": "Anterior arch of the atlas, bodies of C2-C4 and transverse processes of C5-C6",
+   "action": "Flexes the neck",
+   "nerve": "Anterior rami of C2-C6",
+   "artery": "Vertebral artery, ascending cervical artery",
+   "clinical": "Prevertebral swelling on a lateral neck X-ray can point to a retropharyngeal abscess or a cervical fracture."
+  },
+  "scalenus_anterior_muscle": {
+   "origin": "Anterior tubercles of the transverse processes of C3-C6",
+   "insertion": "Scalene tubercle of the first rib",
+   "action": "Elevates the first rib during inspiration; flexes the neck to the same side",
+   "nerve": "Anterior rami of C4-C6",
+   "artery": "Ascending cervical artery, inferior thyroid artery",
+   "clinical": "The phrenic nerve runs down its anterior surface. The subclavian artery passes behind it and the subclavian vein in front."
+  },
+  "scalenus_medius_muscle": {
+   "origin": "Posterior tubercles of the transverse processes of C2-C7",
+   "insertion": "Upper surface of the first rib, behind the groove for the subclavian artery",
+   "action": "Elevates the first rib; flexes the neck to the same side",
+   "nerve": "Anterior rami of C3-C8",
+   "artery": "Ascending cervical artery, deep cervical artery",
+   "clinical": "The roots of the brachial plexus and the subclavian artery pass between this muscle and scalenus anterior; a tight gap causes thoracic outlet syndrome."
+  },
+  "scalenus_posterior_muscle": {
+   "origin": "Posterior tubercles of the transverse processes of C4-C6",
+   "insertion": "Outer surface of the second rib",
+   "action": "Elevates the second rib; tilts the neck to the same side",
+   "nerve": "Anterior rami of C6-C8",
+   "artery": "Ascending cervical artery, deep cervical artery",
+   "clinical": "The smallest scalene muscle; it can be mistaken for part of scalenus medius."
+  },
+  "temporalis_muscle": {
+   "origin": "Temporal fossa and the deep surface of the temporal fascia",
+   "insertion": "Coronoid process and anterior border of the ramus of the mandible",
+   "action": "Elevates the mandible; posterior fibres retract it",
+   "nerve": "Deep temporal nerves (mandibular nerve, CN V3)",
+   "artery": "Deep temporal arteries, superficial temporal artery",
+   "clinical": "Tension headaches and jaw pain can come from clenching the teeth (bruxism). The muscle is the origin of the temporal fascia over the pterion."
+  },
+  "frontalis_muscle": {
+   "origin": "Epicranial aponeurosis",
+   "insertion": "Skin and subcutaneous tissue of the eyebrows and forehead",
+   "action": "Raises the eyebrows and wrinkles the forehead",
+   "nerve": "Facial nerve (temporal branch)",
+   "artery": "Superficial temporal artery, supraorbital artery",
+   "clinical": "A facial nerve lesion at the nucleus or peripheral nerve (Bell palsy) paralyses the forehead; an upper motor neuron lesion spares it because of bilateral cortical supply."
+  },
+  "occipitalis_muscle": {
+   "origin": "Lateral two thirds of the superior nuchal line",
+   "insertion": "Epicranial aponeurosis",
+   "action": "Retracts the scalp",
+   "nerve": "Facial nerve (posterior auricular branch)",
+   "artery": "Occipital artery",
+   "clinical": "Forms the posterior belly of the occipitofrontalis muscle."
+  },
+  "splenius_capitis_muscle": {
+   "origin": "Ligamentum nuchae and spinous processes of C7-T3",
+   "insertion": "Mastoid process and lateral part of the superior nuchal line",
+   "action": "Extends the head and neck; rotates the face to the same side",
+   "nerve": "Dorsal rami of the middle cervical nerves",
+   "artery": "Occipital artery, transverse cervical artery",
+   "clinical": "Forms the floor of the posterior triangle with levator scapulae."
+  },
+  "superficial_part_of_masseter": {
+   "origin": "Anterior two thirds of the lower border of the zygomatic arch",
+   "insertion": "Angle and lateral surface of the ramus of the mandible",
+   "action": "Elevates and protrudes the mandible",
+   "nerve": "Masseteric nerve (mandibular nerve, CN V3)",
+   "artery": "Masseteric artery, transverse facial artery",
+   "clinical": "Trismus (lockjaw) in tetanus is spasm of the masseter. Masseter hypertrophy is common with bruxism."
+  },
+  "deep_part_of_masseter": {
+   "origin": "Posterior third and deep surface of the zygomatic arch",
+   "insertion": "Upper ramus and coronoid process of the mandible",
+   "action": "Elevates and retracts the mandible",
+   "nerve": "Masseteric nerve (mandibular nerve, CN V3)",
+   "artery": "Masseteric artery",
+   "clinical": "The parotid gland and duct lie over the masseter; the duct turns inward at its anterior border."
+  },
+  "medial_pterygoid_muscle": {
+   "origin": "Medial surface of the lateral pterygoid plate and tuberosity of the maxilla",
+   "insertion": "Medial surface of the angle of the mandible",
+   "action": "Elevates the mandible; with the lateral pterygoid, moves it sideways",
+   "nerve": "Nerve to medial pterygoid (mandibular nerve, CN V3)",
+   "artery": "Pterygoid branches of the maxillary artery",
+   "clinical": "Forms a sling with the masseter around the angle of the mandible."
+  },
+  "superior_head_of_lateral_pterygoid_muscle": {
+   "origin": "Infratemporal surface of the greater wing of the sphenoid",
+   "insertion": "Articular disc and capsule of the temporomandibular joint",
+   "action": "Controls the disc during jaw closing",
+   "nerve": "Nerve to lateral pterygoid (mandibular nerve, CN V3)",
+   "artery": "Pterygoid branches of the maxillary artery",
+   "clinical": "Dysfunction contributes to clicking of the temporomandibular joint."
+  },
+  "inferior_head_of_lateral_pterygoid_muscle": {
+   "origin": "Lateral surface of the lateral pterygoid plate",
+   "insertion": "Pterygoid fovea on the neck of the mandible",
+   "action": "Opens the mouth by pulling the mandible forward; moves it side to side",
+   "nerve": "Nerve to lateral pterygoid (mandibular nerve, CN V3)",
+   "artery": "Pterygoid branches of the maxillary artery",
+   "clinical": "The only muscle of mastication that opens the mouth. Overstretching can dislocate the jaw forward."
+  },
+  "zygomaticus_major_muscle": {
+   "origin": "Zygomatic bone",
+   "insertion": "Angle of the mouth",
+   "action": "Draws the angle of the mouth up and back, as in smiling",
+   "nerve": "Facial nerve (zygomatic and buccal branches)",
+   "artery": "Facial artery, superior labial artery",
+   "clinical": "In facial nerve palsy the smile droops on the affected side."
+  },
+  "zygomaticus_minor_muscle": {
+   "origin": "Zygomatic bone, in front of the major",
+   "insertion": "Skin of the upper lip",
+   "action": "Raises the upper lip",
+   "nerve": "Facial nerve (zygomatic and buccal branches)",
+   "artery": "Facial artery, superior labial artery",
+   "clinical": "Helps form the nasolabial fold."
+  },
+  "orbicularis_oris_muscle": {
+   "origin": "Muscles around the mouth, modiolus and the maxilla and mandible",
+   "insertion": "Skin and mucous membrane of the lips",
+   "action": "Closes and purses the lips; used in whistling and speech",
+   "nerve": "Facial nerve (buccal and marginal mandibular branches)",
+   "artery": "Superior labial artery, inferior labial artery",
+   "clinical": "Paralysis gives drooling and difficulty keeping a seal around a drinking straw or whistling."
+  },
+  "orbital_part_of_orbicularis_oculi": {
+   "origin": "Medial orbital margin and medial palpebral ligament",
+   "insertion": "Skin around the orbit and lateral palpebral raphe",
+   "action": "Closes the eyelids tightly",
+   "nerve": "Facial nerve (temporal and zygomatic branches)",
+   "artery": "Facial artery, superficial temporal artery",
+   "clinical": "In Bell palsy the eye cannot close, risking corneal drying and ulceration."
+  },
+  "palpebral_part_of_orbicularis_oculi": {
+   "origin": "Medial palpebral ligament",
+   "insertion": "Lateral palpebral raphe",
+   "action": "Closes the eyelids gently, as in blinking",
+   "nerve": "Facial nerve (temporal and zygomatic branches)",
+   "artery": "Facial artery, superficial temporal artery",
+   "clinical": "Assists tear drainage by compressing the lacrimal sac."
+  },
+  "mentalis_muscle": {
+   "origin": "Incisive fossa of the mandible",
+   "insertion": "Skin of the chin",
+   "action": "Raises and protrudes the lower lip",
+   "nerve": "Facial nerve (marginal mandibular branch)",
+   "artery": "Inferior labial artery",
+   "clinical": "The marginal mandibular branch can be injured by incisions along the lower border of the mandible."
+  },
+  "risorius_muscle": {
+   "origin": "Parotid fascia and skin over the masseter",
+   "insertion": "Modiolus at the angle of the mouth",
+   "action": "Draws the angle of the mouth sideways",
+   "nerve": "Facial nerve (buccal branch)",
+   "artery": "Facial artery",
+   "clinical": "Variable in size, sometimes absent."
+  },
+  "depressor_anguli_oris": {
+   "origin": "Oblique line of the mandible",
+   "insertion": "Modiolus at the angle of the mouth",
+   "action": "Draws the angle of the mouth down",
+   "nerve": "Facial nerve (marginal mandibular branch)",
+   "artery": "Inferior labial artery",
+   "clinical": "Paralysis leaves the corner of the mouth elevated on the affected side."
+  },
+  "depressor_labii_inferioris": {
+   "origin": "Oblique line of the mandible, between the mental foramen and symphysis",
+   "insertion": "Skin and mucous membrane of the lower lip",
+   "action": "Draws the lower lip down and sideways",
+   "nerve": "Facial nerve (marginal mandibular branch)",
+   "artery": "Inferior labial artery",
+   "clinical": "Used for expressions of irony and doubt."
+  },
+  "levator_labii_superioris": {
+   "origin": "Infraorbital margin of the maxilla",
+   "insertion": "Skin of the upper lip and the alar part of the nose",
+   "action": "Raises the upper lip and flares the nostril",
+   "nerve": "Facial nerve (buccal branch)",
+   "artery": "Facial artery, infraorbital artery",
+   "clinical": "Lies just above the infraorbital foramen, a site for infraorbital nerve block."
+  },
+  "nasalis_muscle": {
+   "origin": "Maxilla, above the lateral incisor",
+   "insertion": "Nasal cartilages and the bridge of the nose",
+   "action": "Flares the nostrils",
+   "nerve": "Facial nerve (buccal branch)",
+   "artery": "Facial artery",
+   "clinical": "Flaring of the nostrils is a visible sign of respiratory distress."
+  },
+  "procerus_muscle": {
+   "origin": "Nasal bone and the upper lateral nasal cartilage",
+   "insertion": "Skin between the eyebrows",
+   "action": "Draws the medial eyebrows down and wrinkles the bridge of the nose",
+   "nerve": "Facial nerve (temporal and buccal branches)",
+   "artery": "Facial artery, supratrochlear artery",
+   "clinical": "Gives the frown line between the eyebrows."
+  },
+  "corrugator_supercilii": {
+   "origin": "Medial end of the superciliary arch",
+   "insertion": "Skin above the middle of the eyebrow",
+   "action": "Draws the eyebrows together, as in frowning",
+   "nerve": "Facial nerve (temporal branch)",
+   "artery": "Superficial temporal artery, supraorbital artery",
+   "clinical": "The muscle of frowning; it makes the vertical lines between the brows."
+  },
+  "buccinator_muscle": {
+   "origin": "Maxilla, mandible and the pterygomandibular raphe",
+   "insertion": "Modiolus and the lips",
+   "action": "Presses the cheek against the teeth, keeping food between the molars; helps blowing",
+   "nerve": "Facial nerve (buccal branch)",
+   "artery": "Buccal artery, facial artery",
+   "clinical": "Paralysis lets food collect in the vestibule of the mouth. The sensory nerve of the cheek is the buccal nerve of CN V3, not the facial nerve."
+  }
+ }
+}
