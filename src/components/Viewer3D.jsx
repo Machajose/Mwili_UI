@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { boundingBoxOf, structureIdFromObject } from '../lib/atlas.js';
 import { inferSystem } from '../lib/systems.js';
@@ -14,11 +15,37 @@ const isThin = (id) => {
   return sys === 'Nervous' || sys === 'Cardiovascular';
 };
 
+const SURFACE = {
+  Skeletal: { rough: 0.66, coat: 0 },
+  Muscular: { rough: 0.5, coat: 0.25, coatRough: 0.5 },
+  Nervous: { rough: 0.42, coat: 0.35, coatRough: 0.35 },
+  Cardiovascular: { rough: 0.38, coat: 0.55, coatRough: 0.3 },
+  Respiratory: { rough: 0.55, coat: 0.15, coatRough: 0.5 },
+  Digestive: { rough: 0.45, coat: 0.4, coatRough: 0.35 },
+  Lymphatic: { rough: 0.5, coat: 0.25, coatRough: 0.45 },
+};
+function polish(o, id, fancy) {
+  o.userData.polished = true;
+  const old = o.material;
+  if (!old || !old.isMeshStandardMaterial) return;
+  const spec = SURFACE[o.userData.sys ?? inferSystem(id)] || { rough: 0.55, coat: 0 };
+  if (fancy && spec.coat > 0 && !old.isMeshPhysicalMaterial) {
+    o.material = new THREE.MeshPhysicalMaterial({
+      color: old.color, map: old.map, side: old.side, vertexColors: old.vertexColors, flatShading: old.flatShading,
+      roughness: spec.rough, metalness: 0, clearcoat: spec.coat, clearcoatRoughness: spec.coatRough,
+    });
+  } else {
+    old.roughness = spec.rough;
+    old.metalness = 0;
+  }
+}
+
 function applyAppearance(s, p) {
   const focusId = p.highlightId || p.selectedId;
   s.content.traverse((o) => {
     if (!o.isMesh) return;
     const id = structureIdFromObject(o, p.knownIds);
+    if (id && !o.userData.polished) polish(o, id, s.fancy);
     o.visible = !(id && p.hiddenIds.has(id)) && !o.userData.poseHide;
     const mat = o.material;
     const isHighlight = id && id === p.highlightId;
@@ -222,13 +249,15 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
     const mount = mountRef.current;
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: !lowPower, powerPreference: 'default' });
+      renderer = new THREE.WebGLRenderer({ antialias: !lowPower, alpha: true, powerPreference: 'default' });
     } catch {
       setError('Your browser or device could not start 3D graphics (WebGL). Try updating your browser, turning on hardware acceleration, or using another browser. The structure list still works.');
       return undefined;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2));
-    renderer.setClearColor(0x0f1720, 1);
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
     renderer.localClippingEnabled = false;
     const el = renderer.domElement;
     el.tabIndex = 0;
@@ -239,10 +268,18 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
     scene.add(camera);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.15));
-    const headlight = new THREE.DirectionalLight(0xffffff, 1.6);
-    headlight.position.set(0.4, 0.8, 1);
-    camera.add(headlight);
+   const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose();
+scene.environment = envTex;
+scene.environmentIntensity = 0.75;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.55));
+const headlight = new THREE.DirectionalLight(0xffffff, 1.5);
+headlight.position.set(0.4, 0.8, 1);
+camera.add(headlight);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 0.9);
+rim.position.set(-0.7, 0.4, -1);
+camera.add(rim);
     const content = new THREE.Group();
     scene.add(content);
 
@@ -255,7 +292,7 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
 
-    const s = { renderer, scene, camera, content, controls, plane, box: new THREE.Box3(), raf: 0, disposed: false, groupsKey: '' };
+    const s = { renderer, scene, camera, content, controls, plane, box: new THREE.Box3(), raf: 0, disposed: false, groupsKey: '', fancy: !lowPower};
     s.requestRender = () => {
       if (s.raf || s.disposed) return;
       s.raf = requestAnimationFrame(() => {
@@ -356,6 +393,7 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
       controls.dispose();
       // groups are owned by the app (they are re-added if this effect re-runs), so only detach them here
       content.clear();
+      envTex.dispose();
       renderer.dispose();
       if (el.parentNode === mount) mount.removeChild(el);
       sRef.current = null;
