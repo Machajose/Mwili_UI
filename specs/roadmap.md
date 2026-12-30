@@ -17,7 +17,7 @@ Small phases. Tick a box only after seeing it work on your own build.
 
 ## Phase 2: System layers
 - [ ] Add Urinary, Reproductive, Endocrine, Sensory
-- [ ] Add natural tissue colours (written, not in the repo yet)
+- [ ] Natural tissue colours (in the repo; check on your build)
 
 ## Phase 3: Structure details
 - [ ] Muscles (drafts written)
@@ -34,7 +34,7 @@ Small phases. Tick a box only after seeing it work on your own build.
 - [ ] 3 to 5 students use it unaided; fix the top 3 problems
 
 ## Later
-- Venepuncture view (written, not in the repo yet), then check it on real data
+- Venepuncture view: check on your build, then lecturer review
 - Disease modules (hypertension, diabetes, haemolytic anaemia)
 - Lecturer review
 - Mirror and Hand modes

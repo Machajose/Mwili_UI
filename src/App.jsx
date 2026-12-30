@@ -4,13 +4,14 @@ import StructureCard from './components/StructureCard.jsx';
 import Quiz from './components/Quiz.jsx';
 import About from './components/About.jsx';
 import HandMode from './components/HandMode.jsx';
+import MirrorMode from './components/MirrorMode.jsx';
+import Diagnostics from './components/Diagnostics.jsx';
 import { CONFIG } from './config.js';
 import { QUALITY_LABEL, autoQuality, disposeGroup, fetchJson, formatBytes, loadRegionGroup, pickFile } from './lib/atlas.js';
 import { load, save } from './lib/storage.js';
 import { eligible } from './lib/quiz.js';
 import { LAYERS, inferSystem } from './lib/systems.js';
 import { HAND_COLORS } from './lib/hand.js';
-import MirrorMode from './components/MirrorMode.jsx';
 
 const VIEWS = [
   ['front', 'Front'],
@@ -33,12 +34,12 @@ export default function App() {
   const [hiddenIds, setHiddenIds] = useState(() => new Set());
   const [hiddenLayers, setHiddenLayers] = useState(() => new Set()); // body systems switched off
   const [focus, setFocus] = useState(false);
-  const [mirrorOpen, setMirrorOpen] = useState(false);
+  const [mirrorOpen, setMirrorOpen] = useState(false); // mirror mode: bones drawn over the live camera image
   const [handOpen, setHandOpen] = useState(false); // live hand mode (camera) panel
   const [handMap, setHandMap] = useState(null); // structure id -> colour for the muscles leading the current pose
   const [handSide, setHandSide] = useState('r');
-  const poseApi = useRef(null);
-const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) ?? false, []);
+  const poseApi = useRef(null); // the viewer fills this so the live hand can bend the 3D finger bones without re-rendering the app
+  const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) ?? false, []);
   const [handIsolate, setHandIsolate] = useState(true);
   const [xray, setXray] = useState(false); // muscles see-through, so bones and organs under them show
   const [isolateIds, setIsolateIds] = useState(null); // 'show only these' filter from the search box (null = off)
@@ -47,6 +48,8 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
   const [showSupply, setShowSupply] = useState(false); // light up the nerves / arteries linked to the selected structure
   const [viewCmd, setViewCmd] = useState({ name: '', n: 0 });
+  const [dxMap, setDxMap] = useState(null); // colours for the Diagnostics view (first choice, backup, avoid)
+  const onFrame = useCallback((ids) => setViewCmd((v) => ({ name: 'frame', ids, n: v.n + 1 })), []);
   const [slice, setSlice] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
   const [query, setQuery] = useState('');
@@ -349,9 +352,9 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
           <span>{CONFIG.appName}</span>
         </h1>
         <nav aria-label="Sections">
-          {['explore', 'quiz', 'about'].map((t) => (
+          {['explore', 'quiz', 'diagnostics', 'about'].map((t) => (
             <button key={t} className={tab === t ? 'tab active' : 'tab'} aria-pressed={tab === t} onClick={() => setTab(t)}>
-              {t === 'explore' ? 'Explore' : t === 'quiz' ? 'Quiz' : 'About'}
+              {t === 'explore' ? 'Explore' : t === 'quiz' ? 'Quiz' : t === 'diagnostics' ? 'Diagnostics' : 'About'}
             </button>
           ))}
         </nav>
@@ -514,10 +517,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               </button>
             )}
             {tab === 'explore' && (
-  <button className={mirrorOpen ? 'primary' : ''} onClick={() => { setHandOpen(false); setHandMap(null); setMirrorOpen((v) => !v); }} aria-pressed={mirrorOpen}>
-    Mirror
-  </button>
-)}
+              <button className={mirrorOpen ? 'primary' : ''} onClick={() => { setHandOpen(false); setHandMap(null); setMirrorOpen((v) => !v); }} aria-pressed={mirrorOpen}>
+                Mirror
+              </button>
+            )}
             <button onClick={() => setHiddenIds(new Set())} disabled={hiddenIds.size === 0}>
               Show all
             </button>
@@ -532,11 +535,11 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             selectedId={tab === 'quiz' ? null : selectedId}
             highlightId={tab === 'quiz' ? highlightId : null}
             hiddenIds={effectiveHidden}
-            relatedMap={tab === 'quiz' ? null : activeRelated}
+            relatedMap={tab === 'quiz' ? null : tab === 'diagnostics' ? dxMap : activeRelated}
             xray={(xray || handOpen) && tab !== 'quiz'}
             poseApi={poseApi}
             viewCmd={viewCmd}
-            focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap || (handOpen && handIsolate && !!handMap?.size)}
+            focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap || (tab === 'diagnostics' && !!dxMap?.size) || (handOpen && handIsolate && !!handMap?.size)}
             slice={slice}
             resetSignal={resetSignal}
             lowPower={lowPower}
@@ -593,21 +596,20 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               )}
             </div>
           )}
-
           {mirrorOpen && tab === 'explore' && (
-  <MirrorMode
-    groups={groupObjects}
-    known={loadedNodes}
-    side={handSide}
-    onSide={setHandSide}
-    regionLoaded={['flexor_digitorum_profundus_r', 'flexor_digitorum_profundus_l'].some((id) => loadedNodes.has(id))}
-    onLoadRegion={() => {
-      const r = regionById.get('upper-limb');
-      if (r) loadRegion(r);
-    }}
-    onClose={() => setMirrorOpen(false)}
-  />
-)}
+            <MirrorMode
+              groups={groupObjects}
+              known={loadedNodes}
+              side={handSide}
+              onSide={setHandSide}
+              regionLoaded={['flexor_digitorum_profundus_r', 'flexor_digitorum_profundus_l'].some((id) => loadedNodes.has(id))}
+              onLoadRegion={() => {
+                const r = regionById.get('upper-limb');
+                if (r) loadRegion(r);
+              }}
+              onClose={() => setMirrorOpen(false)}
+            />
+          )}
           {handOpen && tab === 'explore' && (
             <HandMode
               known={loadedNodes}
@@ -653,7 +655,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
           <p className="small muted slice-note">The slice only hides parts above a level. It is not real cross-sectional imaging.</p>
         </section>
 
-        <aside className={sheetOpen ? 'detail open' : 'detail'} aria-label="Details">
+        <aside className={sheetOpen || tab === 'diagnostics' ? 'detail open' : 'detail'} aria-label="Details">
           {tab === 'explore' && !selectedId && (
             <section className="card">
               <h2>How to use</h2>
@@ -693,6 +695,17 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               lastPick={lastPick}
               onHighlight={setHighlightId}
               onActive={setQuizActive}
+            />
+          )}
+          {tab === 'diagnostics' && (
+            <Diagnostics
+              loadedNodes={loadedNodes}
+              regions={data?.regions ?? []}
+              loading={Object.values(status).some((s) => s?.state === 'loading')}
+              onLoadRegion={loadRegion}
+              nameOf={(id) => structuresById.get(id)?.name_en || id}
+              onMap={setDxMap}
+              onFrame={onFrame}
             />
           )}
           {tab === 'about' && <About onClose={() => setTab('explore')} anyPlaceholder={anyPlaceholder} />}

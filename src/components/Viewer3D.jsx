@@ -4,17 +4,18 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { boundingBoxOf, structureIdFromObject } from '../lib/atlas.js';
 import { inferSystem } from '../lib/systems.js';
+import { organTint, jitter } from '../lib/tint.js';
 import { FINGER_BONES, boneId, buildFinger, fingerMatrices } from '../lib/pose.js';
 
 const SELECT_COLOR = '#ffb000';
 const QUIZ_COLOR = '#00c2ff';
-
 const RING = [[6, 0], [-6, 0], [0, 6], [0, -6]]; // extra pointer samples (pixels) so thin nerves and vessels are easy to hit
 const isThin = (id) => {
   const sys = inferSystem(id);
   return sys === 'Nervous' || sys === 'Cardiovascular';
 };
 
+// Surface feel per system: moist organs and muscle get a thin glossy coat, bone stays matte.
 const SURFACE = {
   Skeletal: { rough: 0.66, coat: 0 },
   Muscular: { rough: 0.5, coat: 0.25, coatRough: 0.5 },
@@ -28,16 +29,26 @@ function polish(o, id, fancy) {
   o.userData.polished = true;
   const old = o.material;
   if (!old || !old.isMeshStandardMaterial) return;
-  const spec = SURFACE[o.userData.sys ?? inferSystem(id)] || { rough: 0.55, coat: 0 };
-  if (fancy && spec.coat > 0 && !old.isMeshPhysicalMaterial) {
-    o.material = new THREE.MeshPhysicalMaterial({
-      color: old.color, map: old.map, side: old.side, vertexColors: old.vertexColors, flatShading: old.flatShading,
-      roughness: spec.rough, metalness: 0, clearcoat: spec.coat, clearcoatRoughness: spec.coatRough,
+  const sys = o.userData.sys ?? inferSystem(id);
+  const spec = SURFACE[sys] || { rough: 0.55, coat: 0 };
+  // natural colour by name (red arteries, blue veins, pale tendons, brown liver...) or a small stable shade change
+  const named = organTint(id);
+  const colour = named ? jitter(named, id, 0.03) : sys === 'Skeletal' ? jitter('#d9cdb0', id, 0.04) : sys === 'Muscular' ? jitter('#' + old.color.getHexString(), id, 0.05) : old.color.clone();
+  const tendon = named === '#e6dcc6';
+  const coat = tendon ? 0.1 : spec.coat;
+  let m;
+  if (fancy && coat > 0) {
+    m = new THREE.MeshPhysicalMaterial({
+      map: old.map, side: old.side, vertexColors: old.vertexColors, flatShading: old.flatShading,
+      metalness: 0, clearcoat: coat, clearcoatRoughness: spec.coatRough ?? 0.5,
     });
   } else {
-    old.roughness = spec.rough;
-    old.metalness = 0;
+    m = old.clone();
+    m.metalness = 0;
   }
+  m.color.copy(colour);
+  m.roughness = tendon ? 0.6 : spec.rough;
+  o.material = m;
 }
 
 function applyAppearance(s, p) {
@@ -50,12 +61,12 @@ function applyAppearance(s, p) {
     const mat = o.material;
     const isHighlight = id && id === p.highlightId;
     const isSelected = id && id === p.selectedId && !p.highlightId;
-        if (id && o.userData.sys === undefined) o.userData.sys = inferSystem(id);
-        const related = id ? p.relatedMap?.get(id) : undefined; // supply view: colour of the linked nerve / artery / supplied structure
-        const dim = !!(p.focus && (focusId || p.relatedMap?.size) && id !== focusId && !related && !o.userData.posed);
-        // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
+    if (id && o.userData.sys === undefined) o.userData.sys = inferSystem(id);
+    const related = id ? p.relatedMap?.get(id) : undefined; // supply view: colour of the linked nerve / artery / supplied structure
+    const dim = !!(p.focus && (focusId || p.relatedMap?.size) && id !== focusId && !related && !o.userData.posed);
+    // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
     const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
-          o.userData.dim = dim || fade; // faded structures must not catch the pointer
+    o.userData.dim = dim || fade; // faded structures must not catch the pointer
     const targetOpacity = dim ? 0.1 : fade ? 0.22 : o.userData.baseOpacity ?? 1;
     const transparent = dim || fade || (o.userData.baseOpacity ?? 1) < 1;
     if (mat.opacity !== targetOpacity || mat.transparent !== transparent) {
@@ -64,10 +75,16 @@ function applyAppearance(s, p) {
       mat.depthWrite = !(dim || fade);
       mat.needsUpdate = true;
     }
+    // linked structures take the legend colour itself; adding a glow on top of the natural colour washed it out
+    if (mat.color) {
+      o.userData.naturalColor ??= mat.color.clone();
+      if (related && !isSelected && !isHighlight) mat.color.set(related);
+      else mat.color.copy(o.userData.naturalColor);
+    }
     if (mat.emissive) {
-            if (related && !isSelected && !isHighlight) {
+      if (related && !isSelected && !isHighlight) {
         mat.emissive.set(related);
-        mat.emissiveIntensity = 0.7;
+        mat.emissiveIntensity = 0.25;
       } else if (isHighlight || isSelected) {
         mat.emissive.set(isHighlight ? QUIZ_COLOR : SELECT_COLOR);
         mat.emissiveIntensity = 0.55;
@@ -95,6 +112,7 @@ function fit(s) {
   s.controls.update();
   s.requestRender();
 }
+
 // ---- live hand: bend the finger bones ----
 function clearPose(s) {
   if (!s.pose) return;
@@ -165,6 +183,7 @@ function buildPose(s, side, knownIds) {
     found++;
   }
   if (!found) return null;
+  // muscles, tendons and vessels in the hand do not bend with the bones, so keep them out of the way
   const grown = box.clone().expandByScalar(box.getSize(new THREE.Vector3()).length() * 0.08);
   s.content.traverse((o) => {
     if (!o.isMesh || o.userData.posed) return;
@@ -213,6 +232,7 @@ function applyPose(s, p, side, curls) {
   movePose(s, curls);
   return true;
 }
+
 const VIEW_DIRS = {
   front: [0, 0, 1],
   back: [0, 0, -1],
@@ -235,6 +255,27 @@ function setView(s, name) {
   s.requestRender();
 }
 
+function frameIds(s, ids, knownIds) {
+  const want = new Set(ids);
+  const box = new THREE.Box3();
+  s.content.traverse((o) => {
+    if (!o.isMesh) return;
+    const id = structureIdFromObject(o, knownIds);
+    if (id && want.has(id)) box.expandByObject(o);
+  });
+  if (box.isEmpty()) return;
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 0.01);
+  const dist = (maxDim / 2 / Math.tan((s.camera.fov * Math.PI) / 360)) * 1.8;
+  s.camera.position.copy(center).add(new THREE.Vector3(0, 0, 1).multiplyScalar(dist)); // looking at the front of the body
+  s.controls.target.copy(center);
+  s.camera.near = Math.min(s.camera.near, dist / 50);
+  s.camera.updateProjectionMatrix();
+  s.controls.update();
+  s.requestRender();
+}
+
 export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, poseApi, lowPower, onPick, onHover }) {
   const mountRef = useRef(null);
   const sRef = useRef(null);
@@ -242,7 +283,7 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
 
-    propsRef.current = { groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, onPick, onHover };
+  propsRef.current = { groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, onPick, onHover };
 
   // ---- one-time setup ----
   useEffect(() => {
@@ -255,7 +296,7 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
       return undefined;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2));
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(0x000000, 0); // the stage gradient is drawn by CSS behind the canvas
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
     renderer.localClippingEnabled = false;
@@ -268,18 +309,20 @@ export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hi
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
     scene.add(camera);
-   const pmrem = new THREE.PMREMGenerator(renderer);
-const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-pmrem.dispose();
-scene.environment = envTex;
-scene.environmentIntensity = 0.75;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.55));
-const headlight = new THREE.DirectionalLight(0xffffff, 1.5);
-headlight.position.set(0.4, 0.8, 1);
-camera.add(headlight);
-const rim = new THREE.DirectionalLight(0x9fc4ff, 0.9);
-rim.position.set(-0.7, 0.4, -1);
-camera.add(rim);
+    // soft image-based light (built in code, no file to download) gives the surfaces depth
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.75;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.55));
+    const headlight = new THREE.DirectionalLight(0xffffff, 1.5);
+    headlight.position.set(0.4, 0.8, 1);
+    camera.add(headlight);
+    // a cool light from behind the model traces the edges so shapes separate from the background
+    const rim = new THREE.DirectionalLight(0x9fc4ff, 0.9);
+    rim.position.set(-0.7, 0.4, -1);
+    camera.add(rim);
     const content = new THREE.Group();
     scene.add(content);
 
@@ -292,7 +335,7 @@ camera.add(rim);
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
 
-    const s = { renderer, scene, camera, content, controls, plane, box: new THREE.Box3(), raf: 0, disposed: false, groupsKey: '', fancy: !lowPower};
+    const s = { renderer, scene, camera, content, controls, plane, box: new THREE.Box3(), raf: 0, disposed: false, groupsKey: '', fancy: !lowPower };
     s.requestRender = () => {
       if (s.raf || s.disposed) return;
       s.raf = requestAnimationFrame(() => {
@@ -317,7 +360,7 @@ camera.add(rim);
     ro.observe(mount);
     resize();
 
-        const castOne = (clientX, clientY) => {
+    const castOne = (clientX, clientY) => {
       const p = propsRef.current;
       const rect = el.getBoundingClientRect();
       ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
@@ -397,6 +440,7 @@ camera.add(rim);
       renderer.dispose();
       if (el.parentNode === mount) mount.removeChild(el);
       sRef.current = null;
+      if (poseApi) poseApi.current = null;
       setReady(false);
     };
     // lowPower is read once on purpose; changing it needs a reload
@@ -445,10 +489,11 @@ camera.add(rim);
     if (s && ready) fit(s);
   }, [resetSignal, ready]);
 
-    // ---- view buttons (front, back, sides, top) ----
+  // ---- view buttons (front, back, sides, top) ----
   useEffect(() => {
     const s = sRef.current;
-    if (s && ready && viewCmd?.name) setView(s, viewCmd.name);
+    if (s && ready && viewCmd?.name === 'frame') frameIds(s, viewCmd.ids ?? [], propsRef.current.knownIds);
+    else if (s && ready && viewCmd?.name) setView(s, viewCmd.name);
   }, [viewCmd, ready]);
 
   return (

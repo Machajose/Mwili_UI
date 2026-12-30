@@ -3,7 +3,7 @@
 ## Stack
 - React 19, Vite 8, three.js, plain CSS
 - Models: Z-Anatomy, processed by tools/build-models.mjs (high, low and lite GLB per region)
-- Tests: node --test. Model check: gltf-validator (not in the repo yet)
+- Tests: node --test. Model check: gltf-validator
 - Hosting: Vercel, from GitHub (Machajose/Mwili_UI)
 
 ## Rules
@@ -16,5 +16,5 @@
 ## Before merging any change
 - npm test
 - npm run build
-- npm run models:check (when models changed, once added)
+- npm run models:check (when models changed)
 - Open it on a real phone
