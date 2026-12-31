@@ -30,6 +30,31 @@ function Chips({ label, items, onSelect }) {
   );
 }
 
+// One half of the blood's journey, in the order the blood flows. The dot shows the oxygen colour.
+function RouteList({ label, steps, onSelect }) {
+  if (!steps.length) return null;
+  return (
+    <div className="field">
+      <dt>{label}</dt>
+      <dd>
+        <ol className="route">
+          {steps.map((step) => (
+            <li key={step[0].id}>
+              {step.map((x) => (
+                <button key={x.id} className="link" onClick={() => onSelect(x.id)} disabled={!x.loaded}>
+                  <i className={x.rich ? 'rich' : 'poor'} />
+                  {x.name}
+                  {x.via && <span className="muted small"> (gives the {x.via})</span>}
+                </button>
+              ))}
+            </li>
+          ))}
+        </ol>
+      </dd>
+    </div>
+  );
+}
+
 // Lights up the vessels or bones of the open tab. Says how much it will download when something is missing.
 function LensButton({ lens, active, onShow, onShowAll }) {
   if (lens.loading) return <button disabled>Downloading… {lens.percent}%</button>;
@@ -50,7 +75,7 @@ function LensButton({ lens, active, onShow, onShowAll }) {
   );
 }
 
-export default function StructureCard({ structure, nodeId, hidden, isolated, onToggleHidden, onIsolate, onShowAll, onClose, placeholder, connections, attachedTo, lens, activeLens, onLens, download, onSelect }) {
+export default function StructureCard({ structure, nodeId, hidden, isolated, onToggleHidden, onIsolate, onShowAll, onClose, placeholder, connections, route, playing, onPlay, attachedTo, lens, activeLens, onLens, download, onSelect }) {
   const [tab, setTab] = useState('overview');
   useEffect(() => setTab('overview'), [nodeId]); // a new structure always opens on Overview
   const openTab = (id) => {
@@ -76,7 +101,7 @@ export default function StructureCard({ structure, nodeId, hidden, isolated, onT
   const tabs = [
     { id: 'overview', label: 'Overview', show: true },
     { id: 'attachments', label: 'Attachments', show: !!(att && (att.origin || att.insertion || att.action)) },
-    { id: 'supply', label: 'Supply', show: !!(sup && (sup.nerve || sup.artery)) || !!connections },
+    { id: 'supply', label: 'Supply', show: !!(sup && (sup.nerve || sup.artery)) || !!connections || !!route },
     { id: 'clinical', label: 'Clinical', show: !!structure.clinical_note },
   ].filter((t) => t.show);
   const active = tabs.some((t) => t.id === tab) ? tab : 'overview';
@@ -148,12 +173,20 @@ export default function StructureCard({ structure, nodeId, hidden, isolated, onT
       )}
       {active === 'supply' && (
         <>
-        {connections && <LensButton lens={lens} active={activeLens === 'supply'} onShow={() => onLens('supply')} onShowAll={onShowAll} />}
+        <div className="row">
+          {(connections || route) && <LensButton lens={lens} active={activeLens === 'supply'} onShow={() => onLens('supply')} onShowAll={onShowAll} />}
+          {route && activeLens === 'supply' && !lens.bytes && !lens.loading && (
+            <button className="primary" onClick={onPlay}>
+              {playing ? 'Stop' : 'Follow the blood'}
+            </button>
+          )}
+        </div>
         <dl className="fields">
           <Field label="Nerve supply" value={sup?.nerve} />
           <Field label="Blood supply" value={sup?.artery} />
           <Chips label="Nerves in the model" items={connections?.nerves} onSelect={onSelect} />
-          <Chips label="Arteries in the model" items={connections?.arteries} onSelect={onSelect} />
+          {route && <RouteList label="From the heart" steps={route.out} onSelect={onSelect} />}
+          {route && <RouteList label="Back to the heart" steps={route.back} onSelect={onSelect} />}
           <Chips label="Supplies" items={connections?.supplies} onSelect={onSelect} />
         </dl>
         </>

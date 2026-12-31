@@ -14,6 +14,7 @@ import MirrorMode from './components/MirrorMode.jsx';
 import BodyMap from './components/BodyMap.jsx';
 import { BODY_PARTS } from './lib/bodyParts.js';
 import { SEARCH_EXAMPLES, searchAtlas } from './lib/search.js';
+import { isOxygenRich, routeOf } from './lib/circulation.js';
 
 const VIEWS = [
   ['front', 'Front'],
@@ -69,9 +70,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const [immLayers, setImmLayers] = useState(false); // layers popover inside full screen
   const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
   const [lens, setLens] = useState(null); // 'supply' or 'attachments': light those up for the selected structure and dim the rest
+  const [tour, setTour] = useState(null); // number of steps of the blood's journey lit so far, null = show the whole route
   const [patches, setPatches] = useState(null); // shapes of all muscle attachment areas, downloaded on first use
   const [patchState, setPatchState] = useState(''); // '' | 'loading' | 'error'
-  const [frame, setFrame] = useState(null); // { id, pad }: structure the camera should go to
+  const [frame, setFrame] = useState(null); // { ids, pad }: structures the camera should go to
   const [viewCmd, setViewCmd] = useState({ name: '', n: 0 });
   const [slice, setSlice] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
@@ -193,18 +195,36 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
     const mk = (id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id) });
     return { origin: site.originBones.map(mk), insertion: site.insertionBones.map(mk) };
   }, [site, structuresById, loadedNodes]);
+  // the blood's whole way from the heart to the selected structure and back
+  const route = useMemo(() => (selectedId ? routeOf(selectedId, structuresById.get(selectedId)?.links?.arteries ?? [], knownIds) : null), [selectedId, structuresById, knownIds]);
+  const journey = useMemo(() => {
+    if (!route) return [];
+    const middle = [...route.out, ...route.back].some((step) => step.includes(selectedId)) ? [] : [[selectedId]];
+    return [...route.out, ...middle, ...route.back];
+  }, [route, selectedId]);
+  useEffect(() => setTour(null), [selectedId, lens]);
+  useEffect(() => {
+    if (tour === null) return undefined;
+    const t = setTimeout(() => setTour(tour < journey.length ? tour + 1 : null), tour < journey.length ? 1000 : 2500);
+    return () => clearTimeout(t);
+  }, [tour, journey]);
   const relatedMap = useMemo(() => {
     if (lens === 'attachments' && attachedTo && patches) return new Map([...attachedTo.origin, ...attachedTo.insertion].map((x) => [x.id, 'plain']));
-    if (lens !== 'supply' || !connections) return null;
-    if (![...connections.supplies, ...connections.arteries, ...connections.nerves].some((x) => x.loaded)) return null; // nothing to show yet
+    if (lens !== 'supply') return null;
     const m = new Map();
-    connections.supplies.forEach((x) => m.set(x.id, '#5ad1c0'));
-    connections.arteries.forEach((x) => m.set(x.id, /_vein/.test(x.id) ? '#6f84ee' : '#ff4d4d'));
-    connections.nerves.forEach((x) => m.set(x.id, '#ffd400'));
-    return m;
-  }, [lens, connections, attachedTo, patches]);
+    if (tour === null) {
+      connections?.supplies.forEach((x) => m.set(x.id, '#5ad1c0'));
+      connections?.nerves.forEach((x) => m.set(x.id, '#ffd400'));
+    }
+    journey.slice(0, tour ?? undefined).flat().forEach((id) => m.set(id, isOxygenRich(id) ? '#ff4d4d' : '#4f7dff'));
+    if (tour === null) route?.bridges.forEach((id) => m.has(id) || m.set(id, isOxygenRich(id) ? '#ff4d4d' : '#4f7dff'));
+    m.delete(selectedId);
+    return tour !== null || [...m.keys()].some((id) => loadedNodes.has(id)) ? m : null; // null = nothing to show yet
+  }, [lens, connections, attachedTo, patches, route, journey, tour, selectedId, loadedNodes]);
   useEffect(() => {
-    if (relatedMap && lens) setFrame({ id: selectedId, pad: lens === 'supply' ? 1.9 : 1.4 });
+    if (!relatedMap || !lens || tour !== null) return;
+    if (lens === 'supply' && route) setFrame({ ids: [selectedId, ...journey.flat()], pad: phone ? 1.35 : 1.2, lift: phone ? 0.25 : -0.08 });
+    else setFrame({ ids: [selectedId], pad: lens === 'supply' ? 1.9 : 1.4 });
   }, [relatedMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const activeRelated = handOpen && handMap && handMap.size ? handMap : relatedMap; // what the viewer lights up
   const effectiveHidden = useMemo(() => {
@@ -392,12 +412,12 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
     setHome(false);
     selectStructure(id);
     setFocus(true);
-    setFrame({ id, pad: 1.9 });
+    setFrame({ ids: [id], pad: 1.9 });
     if (!loadedNodes.has(id)) loadRegion(regionOf.get(id));
   }
 
   // what the open Supply / Attachments tab still has to download
-  const lensIds = lens === 'attachments' ? [...(site?.originBones ?? []), ...(site?.insertionBones ?? [])] : lens === 'supply' ? [...(connections?.nerves ?? []), ...(connections?.arteries ?? [])].map((x) => x.id) : [];
+  const lensIds = lens === 'attachments' ? [...(site?.originBones ?? []), ...(site?.insertionBones ?? [])] : lens === 'supply' ? [...(connections?.nerves ?? []).map((x) => x.id), ...journey.flat(), ...(route?.bridges ?? [])] : [];
   const lensRegions = [...new Set(lensIds.map((id) => regionOf.get(id)))].filter((r) => r && status[r.id]?.state !== 'ready');
   const needPatches = lens === 'attachments' && !!site && !patches;
   const lensLoading = lensRegions.filter((r) => status[r.id]?.state === 'loading');
@@ -419,6 +439,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
       );
     },
   };
+  const routeStep = (ids) => ids.map((id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id), via: selected?.links?.via?.[id], rich: isOxygenRich(id) }));
   const selectedLoad = selectedRegion ? status[selectedRegion.id] : null;
 
   function toggleHidden(id) {
@@ -723,7 +744,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             hiddenIds={effectiveHidden}
             relatedMap={tab === 'quiz' ? null : activeRelated}
             xray={(xray || handOpen) && tab !== 'quiz'}
-            ghost={lens === 'attachments' && !!patches && tab !== 'quiz'}
+            ghost={(lens === 'attachments' && !!patches && tab !== 'quiz') || (lens === 'supply' && /Digestive|Respiratory|Lymphatic/.test(inferSystem(selectedId)))}
             patches={patches}
             site={lens === 'attachments' && tab !== 'quiz' ? site : null}
             frame={tab === 'quiz' ? null : frame}
@@ -847,11 +868,16 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               <span><i style={{ background: '#ffb000' }} />Selected</span>
               {lens === 'attachments' && site.origin.length > 0 && <span><i style={{ background: '#e5383b' }} />Origin</span>}
               {lens === 'attachments' && site.insertion.length > 0 && <span><i style={{ background: '#3a86ff' }} />Insertion</span>}
-              {lens === 'supply' && connections.arteries.length > 0 && <span><i style={{ background: '#ff4d4d' }} />Artery</span>}
-              {lens === 'supply' && connections.arteries.some((x) => /_vein/.test(x.id)) && <span><i style={{ background: '#6f84ee' }} />Vein</span>}
-              {lens === 'supply' && connections.nerves.length > 0 && <span><i style={{ background: '#ffd400' }} />Nerve</span>}
-              {lens === 'supply' && connections.supplies.length > 0 && <span><i style={{ background: '#5ad1c0' }} />Supplied</span>}
+              {lens === 'supply' && route && <span><i style={{ background: '#ff4d4d' }} />Oxygen-rich blood</span>}
+              {lens === 'supply' && route && <span><i style={{ background: '#4f7dff' }} />Oxygen-poor blood</span>}
+              {tour === null && lens === 'supply' && connections?.nerves.length > 0 && <span><i style={{ background: '#ffd400' }} />Nerve</span>}
+              {tour === null && lens === 'supply' && connections?.supplies.length > 0 && <span><i style={{ background: '#5ad1c0' }} />Supplied</span>}
             </div>
+          )}
+          {tour !== null && (
+            <p className="journey" role="status">
+              {tour} of {journey.length}: {journey[tour - 1].map((id) => structuresById.get(id)?.name_en || id).join(', ')}
+            </p>
           )}
           {hover && tab !== 'quiz' && (
             <div className="tooltip" style={{ left: hover.x + 12, top: hover.y + 12 }}>
@@ -884,6 +910,9 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               hidden={hiddenIds.has(selectedId)}
               isolated={focus && !lens}
               connections={connections}
+              route={route && { out: route.out.map(routeStep), back: route.back.map(routeStep) }}
+              playing={tour !== null}
+              onPlay={() => setTour((t) => (t === null ? 1 : null))}
               attachedTo={attachedTo}
               lens={lensInfo}
               activeLens={lens}

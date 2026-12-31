@@ -47,6 +47,7 @@ function polish(o, id, fancy) {
     m.metalness = 0;
   }
   m.color.copy(colour);
+  o.userData.baseColor = colour;
   m.roughness = tendon ? 0.6 : spec.rough;
   o.material = m;
 }
@@ -63,7 +64,7 @@ function applyAppearance(s, p) {
     const isSelected = id && id === p.selectedId && !p.highlightId;
         if (id && o.userData.sys === undefined) o.userData.sys = inferSystem(id);
         const related = id ? p.relatedMap?.get(id) : undefined; // colour of a linked nerve / artery, or 'plain' = just keep it solid
-        const ghost = isSelected && p.ghost; // attachments view: see through the muscle to the bone under it
+        const ghost = (isSelected && p.ghost) || (related && o.userData.sys === 'Digestive'); // see through to the bones or vessels behind it (the liver is on the way back from the gut)
         const dim = !!(p.focus && (focusId || p.relatedMap?.size) && id !== focusId && !related && !o.userData.posed);
         // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
     const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
@@ -76,6 +77,7 @@ function applyAppearance(s, p) {
       mat.depthWrite = !(dim || fade || ghost);
       mat.needsUpdate = true;
     }
+    if (o.userData.baseColor) mat.color.set(related && related !== 'plain' && !isSelected ? related : o.userData.baseColor);
     if (mat.emissive) {
             if (related && related !== 'plain' && !isSelected && !isHighlight) {
         mat.emissive.set(related);
@@ -125,17 +127,21 @@ function bestSide(center, size) {
   return new THREE.Vector3(outward * (fromSide ? 1 : Math.abs(center.x) > 0.02 ? 0.3 : 0), 0.05, front * (fromSide ? 0.45 : 1)).normalize();
 }
 
-// Move the camera to one structure. False if it is not loaded.
-function frameOn(s, { id, pad }) {
-  const obj = s.content.getObjectByName(id);
-  if (!obj) return false;
-  const box = new THREE.Box3().setFromObject(obj);
+// Move the camera to one or more structures (the first one must be loaded). False if it is not.
+// lift moves the subject down the screen (as a share of its size), clear of bars over the top of the model.
+function frameOn(s, { ids, pad, lift = 0 }) {
+  const objs = ids.map((id) => s.content.getObjectByName(id));
+  if (!objs[0]) return false;
+  const box = new THREE.Box3();
+  objs.forEach((o) => o && box.expandByObject(o));
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   const radius = Math.max(size.length() / 2, 0.05); // small structures keep some surroundings
   const dist = (radius * pad) / Math.tan((s.camera.fov * Math.PI) / 360) / Math.min(1, s.camera.aspect);
+  const side = bestSide(center, size);
+  center.y += radius * lift;
   s.controls.target.copy(center);
-  s.camera.position.copy(center).addScaledVector(bestSide(center, size), dist);
+  s.camera.position.copy(center).addScaledVector(side, dist);
   s.camera.near = dist / 100;
   s.camera.updateProjectionMatrix();
   s.controls.update();

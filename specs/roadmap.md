@@ -15,6 +15,8 @@ Agreed order. The numbered phases below continue after or alongside these.
 1. Built, tick after checking on your own phone:
    - [ ] Search the whole atlas from the first screen (everyday words, spelling help, examples)
    - [ ] Supply on the 3D model: the structure, its arteries and nerves stay lit, the rest is dimmed
+   - [ ] The blood's whole journey, heart to structure and back, with "Follow the blood" step by step
+   - [ ] Veins added: head and neck, lower limb, abdomen, chest wall, shoulder
    - [ ] Attachments on the 3D model: origin red, insertion blue, on the bones
    - [ ] Vessels and nerves added: head and neck, lower limb, abdomen, chest wall
 2. [ ] Tendons that fade into muscle, and soft shadows (upper limb first)
@@ -57,5 +59,7 @@ No kidney (licence). Oesophagus, ileum, rectum and female reproductive organs ar
 missing from the model.
 Inferior gluteal nerve, phrenic nerve and ansa cervicalis are missing from the model.
 Cranial nerve VIII is left out until the inner ear's licence is clear.
+Supply routes follow the usual textbook pattern, not the variations. Where a vein is not in the model (e.g. the
+obturator vein), the larger vein it joins is shown. Confirm the routes at lecturer review.
 Some muscles have no marked attachment areas; bones have no supply notes yet.
 Trapezius part names were swapped in the source model; corrected here, confirm at lecturer review.

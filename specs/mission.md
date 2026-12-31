@@ -11,6 +11,7 @@ course modules (e.g. Medical Laboratory Sciences).
 1. Anatomy for everyone: regions, systems, structure details, nerve and blood supply, quiz.
    - Two ways in: tap a part of the body, or search the whole atlas in everyday words ("kneecap").
    - Supply and Attachments are shown on the 3D model, with everything else dimmed.
+   - Supply shows the blood's whole journey: from the heart to the structure and back.
 2. Modules per course, built on the same model. First: venepuncture (Diagnostics tab).
 
 ## Success

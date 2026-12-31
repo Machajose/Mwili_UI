@@ -7,7 +7,6 @@
     "metacarpal_arteries",
     "collateral_artery",
     "recurrent_",
-    "_interosseous_artery",
     "_division_of_",
     "venous_network",
     "palmar_carpal",
@@ -40,7 +39,8 @@
         "^(axillary_nerve|musculocutaneous_nerve|median_nerve|ulnar_nerve|radial_nerve|anterior_interosseous_nerve_of_forearm|posterior_interosseous_nerve_of_forearm|muscular_branches_of_(axillary|median|radial|ulnar)_nerve|(common|proper)_palmar_digital_branches_of_(median|ulnar)_nerve|communicating_branch_of_median_nerve_with_ulnar_nerve|(deep|superficial)_branch_of_(radial|ulnar)_nerve|dorsal_branch_of_ulnar_nerve|palmar_branch_of_(median|ulnar)_nerve|dorsal_digital_branches_of_(radial|ulnar)_nerve|(anterior_branch_of_|posterior_branch_of_)?medial_antebrachial_cutaneous_nerve|lateral_antebrachial_cutaneous_nerve|posterior_antebrachial_cutaneous_nerve|medial_brachial_cutaneous_nerve|(inferior|superior)_lateral_brachial_cutaneous_nerve|suprascapular_nerve|dorsal_scapular_nerve|long_thoracic_nerve|thoracodorsal_nerve|(superior|inferior)_subscapular_nerve|(lateral|medial)_pectoral_nerve|[a-z_]*brachial_plexus)_[lr]$",
         "^(axillary_artery|brachial_artery|deep_brachial_artery|radial_artery|ulnar_artery|common_interosseous_artery|posterior_interosseous_artery|recurrent_interosseous_artery|radial_collateral_artery|middle_collateral_artery|(superior|inferior)_ulnar_collateral_artery|ulnar_recurrent_artery|(anterior|posterior)_circumflex_humeral_artery|circumflex_scapular_artery|subscapular_artery|suprascapular_artery|thoraco_acromial_artery|pectoral_branches_of_thoraco_acromial_artery|lateral_thoracic_artery|dorsal_carpal_branch_of_ulnar_artery|palmar_carpal_branch_of_radial_artery|(dorsal|palmar)_metacarpal_arteries|common_palmar_digital_arteries|proper_palmar_digital_arteries|dorsal_digital_arteries_of_hand|(deep|superficial)_palmar_arch)_[lr]$",
         "^(axillary_vein|brachial_veins|radial_veins|ulnar_veins|cephalic_vein|basilic_vein|median_cubital_vein|median_antebrachial_vein|palmar_digital_veins|dorsal_digital_veins_of_hand|dorsal_venous_network_of_hand|(deep|superficial)_venous_palmar_arch)_[lr]$",
-        "^(left|right)_subclavian_(artery|vein)$"
+        "^(left|right)_subclavian_(artery|vein)$",
+        "^(anterior_circumflex_humeral|posterior_circumflex_humeral|subscapular|circumflex_scapular|lateral_thoracic|suprascapular)_vein_[lr]$"
       ]
     },
     {
@@ -226,49 +226,53 @@
     },
     {
       "id": "head-neck-vessels-nerves",
-      "label": "Head and neck: arteries and nerves",
+      "label": "Head and neck: arteries, veins and nerves",
       "order": 16,
       "placeholder": false,
       "liteKeepAll": true,
       "nodes": [],
       "patterns": [
         "^((external|internal)_carotid_artery|(facial|angular|submental|occipital|maxillary|buccal|vertebral|ophthalmic|supra_orbital|supratrochlear|infra_orbital|inferior_alveolar|superficial_temporal|transverse_facial|ascending_pharyngeal|middle_meningeal|inferior_thyroid|transverse_cervical|deep_cervical|superior_labial|inferior_labial|anterior_deep_temporal|posterior_deep_temporal)_artery|(superficial|deep)_branch_of_transverse_cervical_artery|frontal_branch_of_superficial_temporal_artery|mylohyoid_branch_of_inferior_alveolar_artery|thyrocervical_trunk|costocervical_trunk)_[lr]$",
-        "^(trigeminal_nerve_v|facial_nerve_vii|glossopharyngeal_nerve_ix|vagus_nerve_x|accessory_nerve_xi|hypoglossal_nerve_xii|ophthalmic_nerve|maxillary_nerve|(anterior|posterior)_division_of_mandibular_nerve|buccal_nerve|mental_nerve|nerve_to_mylohyoid_muscle|inferior_alveolar_nerve|lingual_nerve)_[lr]$"
+        "^(trigeminal_nerve_v|facial_nerve_vii|glossopharyngeal_nerve_ix|vagus_nerve_x|accessory_nerve_xi|hypoglossal_nerve_xii|ophthalmic_nerve|maxillary_nerve|(anterior|posterior)_division_of_mandibular_nerve|buccal_nerve|mental_nerve|nerve_to_mylohyoid_muscle|inferior_alveolar_nerve|lingual_nerve)_[lr]$",
+        "^((internal|external|anterior)_jugular_vein|(common_facial|facial|angular|submental|superior_labial|lingual|superior_thyroid|posterior_auricular|occipital|vertebral)_vein|(inferior_labial|maxillary|superficial_temporal)_veins|((anterior|posterior)_division_of_)?retromandibular_vein)_[lr]$"
       ]
     },
     {
       "id": "lower-limb-vessels-nerves",
-      "label": "Lower limb: arteries and nerves",
+      "label": "Lower limb: arteries, veins and nerves",
       "order": 17,
       "placeholder": false,
       "liteKeepAll": true,
       "nodes": [],
       "patterns": [
         "^((common|external|internal)_iliac_artery|(anterior|posterior)_division_of_internal_iliac_artery|(superior|inferior)_gluteal_artery|iliolumbar_artery|iliacus_branch_of_iliolumbar_artery|lumbar_arteries|obturator_artery|femoral_artery|deep_femoral_artery|perforating_femoral_arteries|(lateral|medial)_circumflex_femoral_artery|descending_branch_of_lateral_circumflex_femoral_artery|popliteal_artery|(anterior|posterior)_tibial_artery|fibular_artery|dorsalis_pedis_artery|(medial|lateral)_plantar_artery)_[lr]$",
-        "^(femoral_nerve|saphenous_nerve|obturator_nerve|(anterior|posterior)_branch_of_obturator_nerve|sciatic_nerve|tibial_nerve|common_fibular_nerve|deep_fibular_nerve|muscular_branches_of_deep_fibular_nerve|superficial_fibular_nerve|superior_gluteal_nerve|nerve_to_piriformis_muscle|nerve_to_quadratus_femoris_muscle|(medial|lateral)_plantar_nerve|sural_nerve)_[lr]$"
+        "^(femoral_nerve|saphenous_nerve|obturator_nerve|(anterior|posterior)_branch_of_obturator_nerve|sciatic_nerve|tibial_nerve|common_fibular_nerve|deep_fibular_nerve|muscular_branches_of_deep_fibular_nerve|superficial_fibular_nerve|superior_gluteal_nerve|nerve_to_piriformis_muscle|nerve_to_quadratus_femoris_muscle|(medial|lateral)_plantar_nerve|sural_nerve)_[lr]$",
+        "^((common|external|internal)_iliac_vein|iliolumbar_vein|lumbar_veins|(superior|inferior)_gluteal_veins|(deep_)?femoral_vein|popliteal_vein|(lateral|medial)_circumflex_femoral_veins|(anterior_tibial|posterior_tibial|fibular|medial_plantar|lateral_plantar)_veins|(great|small)_saphenous_vein|dorsal_venous_arch_of_foot)_[lr]$|^(left|right)_ascending_lumbar_vein$"
       ]
     },
     {
       "id": "abdominal-vessels",
-      "label": "Abdominal organs: arteries and portal vein",
+      "label": "Abdominal organs: arteries and veins",
       "order": 18,
       "placeholder": false,
       "liteKeepAll": true,
       "nodes": [],
       "patterns": [
-        "^(coeliac_trunk|common_hepatic_artery|proper_hepatic_artery|splenic_artery|(superior|inferior)_mesenteric_artery|(anterior_)?inferior_pancreaticoduodenal_artery|(middle|right|left)_colic_artery|(ascending|descending)_branch_of_left_colic_artery|marginal_artery|ileocolic_artery|(colic|ileal)_branch_of_ileocolic_artery|appendicular_artery|sigmoid_arteries|superior_anorectal_artery|hepatic_portal_vein)$"
+        "^(coeliac_trunk|common_hepatic_artery|proper_hepatic_artery|splenic_artery|(superior|inferior)_mesenteric_artery|(anterior_)?inferior_pancreaticoduodenal_artery|(middle|right|left)_colic_artery|(ascending|descending)_branch_of_left_colic_artery|marginal_artery|ileocolic_artery|(colic|ileal)_branch_of_ileocolic_artery|appendicular_artery|sigmoid_arteries|superior_anorectal_artery|hepatic_portal_vein)$",
+        "^(splenic_vein|(superior|inferior)_mesenteric_vein|(middle|right)_colic_vein|sigmoid_veins|right_gastro_omental_vein|hepatic_veins)$"
       ]
     },
     {
       "id": "chest-wall-vessels-nerves",
-      "label": "Chest wall and diaphragm: arteries and nerves",
+      "label": "Chest wall and diaphragm: vessels and nerves",
       "order": 19,
       "placeholder": false,
       "liteKeepAll": true,
       "nodes": [],
       "patterns": [
         "^(posterior_intercostal_arteries|(first|second)_posterior_intercostal_artery|supreme_intercostal_artery|subcostal_artery|internal_thoracic_artery|musculophrenic_artery|thoracodorsal_artery|intercostal_nerves|subclavian_nerve)_[lr]$",
-        "^(inferior_phrenic_artery|superior_phrenic_arteries)$"
+        "^(inferior_phrenic_artery|superior_phrenic_arteries)$",
+        "^((thoracodorsal_vein|internal_thoracic_veins|musculophrenic_veins)_[lr]|(left|right)_subcostal_vein)$"
       ]
     }
   ]

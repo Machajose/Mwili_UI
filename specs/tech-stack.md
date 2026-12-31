@@ -5,6 +5,8 @@
 - Models: Z-Anatomy, processed by tools/build-models.mjs (high, low and lite GLB per region)
 - Muscle attachment areas: made from Z-Anatomy's own markers by tools/build-attachments.mjs, one file
   (about 250 KB) downloaded the first time a student opens Attachments
+- Blood's journey: src/lib/circulation.js says which vessel flows into which. When a vessel is added to a region,
+  add it there too: tests/circulation.test.mjs fails if a vessel is missing or a route has a hole in 3D
 - Search: src/lib/search.js, in the browser, over every structure (built regions only)
 - Tests: node --test. Model check: gltf-validator (npm run models:check)
 - Hosting: Vercel, from GitHub (Machajose/Mwili_UI)
