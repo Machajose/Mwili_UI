@@ -872,7 +872,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
                 <li>Load a region on the left (the size is shown first, so you control data use).</li>
                 <li>Drag to rotate, scroll or pinch to zoom, right-drag to pan.</li>
                 <li>Click a structure or pick it from the list.</li>
-                <li>Orange glow = selected. Use Isolate to dim everything else.</li>
+                <li>Orange glow = selected. Use Isolate to fade everything else.</li>
               </ul>
               <p className="small muted">{CONFIG.disclaimer}</p>
             </section>
@@ -882,7 +882,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               structure={selected}
               nodeId={selectedId}
               hidden={hiddenIds.has(selectedId)}
-              focus={focus}
+              isolated={focus && !lens}
               connections={connections}
               attachedTo={attachedTo}
               lens={lensInfo}
@@ -892,7 +892,14 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               onSelect={selectStructure}
               placeholder={!!selectedRegion?.placeholder}
               onToggleHidden={() => toggleHidden(selectedId)}
-              onToggleFocus={() => setFocus((f) => !f)}
+              onIsolate={() => {
+                setLens(null); // the supply and attachments views also dim, so only one can be on
+                setFocus(true);
+              }}
+              onShowAll={() => {
+                setLens(null);
+                setFocus(false);
+              }}
               onClose={() => {
                 setSelectedId(null);
                 setFocus(false);

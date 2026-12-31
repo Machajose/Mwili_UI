@@ -31,7 +31,7 @@ function Chips({ label, items, onSelect }) {
 }
 
 // Lights up the vessels or bones of the open tab. Says how much it will download when something is missing.
-function LensButton({ lens, active, onLens }) {
+function LensButton({ lens, active, onShow, onShowAll }) {
   if (lens.loading) return <button disabled>Downloading… {lens.percent}%</button>;
   if (lens.bytes > 0) {
     return (
@@ -44,13 +44,13 @@ function LensButton({ lens, active, onLens }) {
     );
   }
   return (
-    <button className={active ? '' : 'primary'} onClick={() => onLens(!active)} aria-pressed={active}>
+    <button className={active ? '' : 'primary'} onClick={active ? onShowAll : onShow}>
       {active ? 'Stop dimming the rest' : 'Show in 3D'}
     </button>
   );
 }
 
-export default function StructureCard({ structure, nodeId, hidden, focus, onToggleHidden, onToggleFocus, onClose, placeholder, connections, attachedTo, lens, activeLens, onLens, download, onSelect }) {
+export default function StructureCard({ structure, nodeId, hidden, isolated, onToggleHidden, onIsolate, onShowAll, onClose, placeholder, connections, attachedTo, lens, activeLens, onLens, download, onSelect }) {
   const [tab, setTab] = useState('overview');
   useEffect(() => setTab('overview'), [nodeId]); // a new structure always opens on Overview
   const openTab = (id) => {
@@ -114,6 +114,11 @@ export default function StructureCard({ structure, nodeId, hidden, focus, onTogg
         </p>
       )}
 
+      <div className="row">
+        <button onClick={isolated ? onShowAll : onIsolate}>{isolated ? 'Show everything' : 'Isolate'}</button>
+        <button onClick={onToggleHidden}>{hidden ? 'Show' : 'Hide'} structure</button>
+      </div>
+
       {tabs.length > 1 && (
         <div className="subtabs" role="tablist" aria-label="Structure details">
           {tabs.map((t) => (
@@ -128,7 +133,7 @@ export default function StructureCard({ structure, nodeId, hidden, focus, onTogg
       {active === 'attachments' && (
         <>
         {attachedTo ? (
-          <LensButton lens={lens} active={activeLens === 'attachments'} onLens={(on) => onLens(on ? 'attachments' : null)} />
+          <LensButton lens={lens} active={activeLens === 'attachments'} onShow={() => onLens('attachments')} onShowAll={onShowAll} />
         ) : (
           <p className="small muted">The 3D model has no marked attachment areas for this muscle.</p>
         )}
@@ -143,7 +148,7 @@ export default function StructureCard({ structure, nodeId, hidden, focus, onTogg
       )}
       {active === 'supply' && (
         <>
-        {connections && <LensButton lens={lens} active={activeLens === 'supply'} onLens={(on) => onLens(on ? 'supply' : null)} />}
+        {connections && <LensButton lens={lens} active={activeLens === 'supply'} onShow={() => onLens('supply')} onShowAll={onShowAll} />}
         <dl className="fields">
           <Field label="Nerve supply" value={sup?.nerve} />
           <Field label="Blood supply" value={sup?.artery} />
@@ -160,12 +165,6 @@ export default function StructureCard({ structure, nodeId, hidden, focus, onTogg
         </div>
       )}
 
-      <div className="row">
-        <button onClick={onToggleHidden}>{hidden ? 'Show' : 'Hide'} structure</button>
-        <button onClick={onToggleFocus} aria-pressed={focus}>
-          {focus ? 'Show everything' : 'Isolate (dim others)'}
-        </button>
-      </div>
       <p className="small muted">
         <a href={mailto}>Report an error or suggest a fix</a>
       </p>

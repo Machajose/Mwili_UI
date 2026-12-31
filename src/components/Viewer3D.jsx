@@ -68,7 +68,7 @@ function applyAppearance(s, p) {
         // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
     const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
           o.userData.dim = dim || fade; // faded structures must not catch the pointer
-    const targetOpacity = dim ? (p.relatedMap?.size ? 0.04 : 0.1) : fade ? 0.22 : ghost ? 0.35 : o.userData.baseOpacity ?? 1;
+    const targetOpacity = dim ? (p.highlightId ? 0.1 : 0.04) : fade ? 0.22 : ghost ? 0.35 : o.userData.baseOpacity ?? 1;
     const transparent = dim || fade || ghost || (o.userData.baseOpacity ?? 1) < 1;
     if (mat.opacity !== targetOpacity || mat.transparent !== transparent) {
       mat.opacity = targetOpacity;
