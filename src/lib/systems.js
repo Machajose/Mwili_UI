@@ -11,7 +11,7 @@ export function inferSystem(id) {
   const n = String(id || '').toLowerCase();
   if (!n) return '';
   if (/^(lateral|third|fourth)_ventricle(_|$)/.test(n)) return 'Nervous'; // brain, not heart: must come before the heart rule
-  if (/(^|_)(vein|veins|venous|artery|arteries)(_|$)|palmar_arch|atrium|ventricle|leaflet|papillary_muscle|coronary_sinus|aorta|aortic_arch|vena_cava|pulmonary_trunk|brachiocephalic_trunk|azygos/.test(n)) return 'Cardiovascular';
+  if (/(^|_)(vein|veins|venous|artery|arteries)(_|$)|palmar_arch|atrium|ventricle|leaflet|papillary_muscle|coronary_sinus|aorta|aortic_arch|vena_cava|pulmonary_trunk|(brachiocephalic|coeliac|thyrocervical|costocervical)_trunk|azygos/.test(n)) return 'Cardiovascular';
   if (/(^|_)(trachea|pleura|epiglottis)(_|$)|bronchus|bronchi|lobe_of_(left|right)_lung|^(cricoid|thyroid)_cartilage$|^arytenoid_cartilage_[lr]$/.test(n)) return 'Respiratory';
   if (/^(stomach|duodenum|jejunum|ileum|caecum|vermiform_appendix|ascending_colon|transverse_colon|descending_colon|sigmoid_colon|rectum|anal_canal|oesophagus|liver|gallbladder|pancreas|bile_duct|pancreatic_duct|accessory_pancreatic_duct)$|hepatic_duct|cystic_duct/.test(n)) return 'Digestive';
   if (/^spleen$/.test(n)) return 'Lymphatic';

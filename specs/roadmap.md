@@ -8,11 +8,24 @@ Small phases. Tick a box only after seeing it work on your own build.
       lower limb bones, lower limb muscles, spine and pelvis, head and neck, heart, lungs, digestive
 - [x] Nerve and blood supply view
 - [x] Lighting upgrade
+- [x] Phone layout: body picture to start, model on most of the screen, sliding panels
 
-## Phase 1: Remaining regions  <- current
+## Improvements  <- current
+Agreed order. The numbered phases below continue after or alongside these.
+1. Built, tick after checking on your own phone:
+   - [ ] Search the whole atlas from the first screen (everyday words, spelling help, examples)
+   - [ ] Supply on the 3D model: the structure, its arteries and nerves stay lit, the rest is dimmed
+   - [ ] Attachments on the 3D model: origin red, insertion blue, on the bones
+   - [ ] Vessels and nerves added: head and neck, lower limb, abdomen, chest wall
+2. [ ] Tendons that fade into muscle, and soft shadows (upper limb first)
+3. [ ] Spotter mode and spaced review
+4. [ ] Kidneys and other missing organs (Human Reference Atlas, CC BY 4.0)
+5. [ ] Swahili names and local examples, once there is a reviewer
+
+## Phase 1: Remaining regions
 - [ ] Trunk muscles
 - [ ] Brain
-- [ ] Cranial nerves, eye, ear
+- [ ] Eye, middle ear and their cranial nerves (the other cranial nerves are in the head and neck region)
 - [ ] Urogenital and endocrine
 
 ## Phase 2: System layers
@@ -42,3 +55,7 @@ Small phases. Tick a box only after seeing it work on your own build.
 ## Known gaps
 No kidney (licence). Oesophagus, ileum, rectum and female reproductive organs are
 missing from the model.
+Inferior gluteal nerve, phrenic nerve and ansa cervicalis are missing from the model.
+Cranial nerve VIII is left out until the inner ear's licence is clear.
+Some muscles have no marked attachment areas; bones have no supply notes yet.
+Trapezius part names were swapped in the source model; corrected here, confirm at lecturer review.

@@ -28,6 +28,9 @@ export default function About({ onClose, anyPlaceholder }) {
           contributors), licensed <strong>CC BY-SA 4.0</strong>, which is itself based on <strong>BodyParts3D</strong>, © The Database Center for Life
           Science (DBCLS). Changes were made (split into regions, compressed, renamed).
         </li>
+        <li>
+          Cranial nerves: adapted in part by Z-Anatomy from <strong>Cranial Nerves and Foramina</strong>, University of Dundee CAHID, <strong>CC BY-SA 4.0</strong>.
+        </li>
         <li>Anatomical terminology follows Terminologia Anatomica where available.</li>
         <li>Built with React and three.js (MIT licences).</li>
         <li>Demo placeholder shapes were generated for this project; they are not from any atlas.</li>

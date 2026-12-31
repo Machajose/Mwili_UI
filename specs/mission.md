@@ -9,10 +9,12 @@ course modules (e.g. Medical Laboratory Sciences).
 
 ## What
 1. Anatomy for everyone: regions, systems, structure details, nerve and blood supply, quiz.
+   - Two ways in: tap a part of the body, or search the whole atlas in everyday words ("kneecap").
+   - Supply and Attachments are shown on the 3D model, with everything else dimmed.
 2. Modules per course, built on the same model. First: venepuncture (Diagnostics tab).
 
 ## Success
-- A student finds and learns a structure without help.
+- A student finds and learns a structure without help, even if they misspell it or only know its everyday name.
 - A region loads on a mid-range Android phone on mobile data in under about 15 s (Data saver).
 
 ## Not now

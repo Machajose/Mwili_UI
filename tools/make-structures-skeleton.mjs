@@ -71,11 +71,11 @@ if (detailsPaths.length) {
   }
   console.log(`Added draft attachments/supply details to ${withDetails} structure(s).`);
 }
-// Turn the supply text into real links (which nerves / arteries to light up in 3D). Fills only structures with no links yet.
+// Turn the supply text into real links (which nerves / arteries to light up in 3D). Links are worked out from the text, so drafts are refreshed every time.
 const allNodes = new Set(regions.regions.flatMap((r) => r.nodes));
 let linked = 0;
 for (const s of data.structures) {
-  if (s.links || !s.supply) continue;
+  if (!s.supply || (s.links && s.status === 'reviewed')) continue;
   const l = resolveLinks(s.id, s.supply, allNodes);
   if (l.nerves.length || l.arteries.length) {
     s.links = l;

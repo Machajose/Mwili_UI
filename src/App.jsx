@@ -13,6 +13,7 @@ import { HAND_COLORS } from './lib/hand.js';
 import MirrorMode from './components/MirrorMode.jsx';
 import BodyMap from './components/BodyMap.jsx';
 import { BODY_PARTS } from './lib/bodyParts.js';
+import { SEARCH_EXAMPLES, searchAtlas } from './lib/search.js';
 
 const VIEWS = [
   ['front', 'Front'],
@@ -21,6 +22,8 @@ const VIEWS = [
   ['right', 'Right'],
   ['top', 'Top'],
 ];
+
+const percentOf = (list) => Math.min(99, Math.round((100 * list.reduce((n, s) => n + s.loaded, 0)) / Math.max(1, list.reduce((n, s) => n + s.total, 0))));
 
 const PANEL_TITLES = { layers: 'Layers', view: 'View', tools: 'Tools', structures: 'Find a structure' };
 
@@ -37,7 +40,7 @@ function usePhone() {
 }
 
 export default function App() {
-  const [data, setData] = useState(null); // { regions, structures }
+  const [data, setData] = useState(null); // { regions, structures, attachments }
   const [loadError, setLoadError] = useState('');
   const [quality, setQuality] = useState(() => load('quality', 'auto')); // auto | high | low | lite
   const [status, setStatus] = useState({}); // regionId -> { state, progress, error }
@@ -65,7 +68,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const [cardMin, setCardMin] = useState(false); // phone: details sheet folded down to its title
   const [immLayers, setImmLayers] = useState(false); // layers popover inside full screen
   const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
-  const [showSupply, setShowSupply] = useState(false); // light up the nerves / arteries linked to the selected structure
+  const [lens, setLens] = useState(null); // 'supply' or 'attachments': light those up for the selected structure and dim the rest
+  const [patches, setPatches] = useState(null); // shapes of all muscle attachment areas, downloaded on first use
+  const [patchState, setPatchState] = useState(''); // '' | 'loading' | 'error'
+  const [frame, setFrame] = useState(null); // { id, pad }: structure the camera should go to
   const [viewCmd, setViewCmd] = useState({ name: '', n: 0 });
   const [slice, setSlice] = useState(1);
   const [resetSignal, setResetSignal] = useState(0);
@@ -79,9 +85,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([fetchJson('data/regions.json'), fetchJson('data/structures.json')])
-      .then(([r, s]) => {
-        if (!cancelled) setData({ regions: r.regions, structures: s.structures });
+    // demo models have no attachment areas, so that file may be missing
+    Promise.all([fetchJson('data/regions.json'), fetchJson('data/structures.json'), fetchJson('data/attachments.json').catch(() => null)])
+      .then(([r, s, attachments]) => {
+        if (!cancelled) setData({ regions: r.regions, structures: s.structures, attachments });
       })
       .catch((e) => !cancelled && setLoadError(e.message || 'Could not load atlas data.'));
     return () => {
@@ -130,6 +137,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const structuresById = useMemo(() => new Map((data?.structures ?? []).map((s) => [s.id, s])), [data]);
   const knownIds = useMemo(() => new Set((data?.regions ?? []).flatMap((r) => r.nodes)), [data]);
   const regionById = useMemo(() => new Map((data?.regions ?? []).map((r) => [r.id, r])), [data]);
+  const regionOf = useMemo(() => new Map((data?.regions ?? []).flatMap((r) => r.nodes.map((n) => [n, r]))), [data]);
   const effectiveQuality = quality === 'auto' ? autoQuality() : quality;
   const anyPlaceholder = (data?.regions ?? []).some((r) => r.placeholder);
   const loadedNodes = useMemo(() => {
@@ -137,13 +145,12 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
     for (const { ids } of groups) ids.forEach((n) => set.add(n)); // only structures really present in the loaded file
     return set;
   }, [groups]);
+  const searching = query.trim() !== '';
+  const found = useMemo(() => searchAtlas(data?.structures ?? [], query), [data, query]); // the whole atlas, loaded or not
   const visibleStructures = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return (data?.structures ?? [])
-      .filter((s) => loadedNodes.has(s.id))
-      .filter((s) => !q || s.name_en.toLowerCase().includes(q) || (s.name_la || '').toLowerCase().includes(q) || (s.system || '').toLowerCase().includes(q))
-      .sort((a, b) => a.name_en.localeCompare(b.name_en));
-  }, [data, loadedNodes, query]);
+    if (searching) return found.results.filter((s) => loadedNodes.has(s.id));
+    return (data?.structures ?? []).filter((s) => loadedNodes.has(s.id)).sort((a, b) => a.name_en.localeCompare(b.name_en));
+  }, [data, loadedNodes, searching, found]);
   const shownCount = useMemo(() => visibleStructures.length, [visibleStructures]);
   const quizPool = useMemo(() => {
     const pool = eligible(data?.structures ?? [], loadedNodes);
@@ -176,18 +183,29 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const connections = useMemo(() => {
     const s = selectedId ? structuresById.get(selectedId) : null;
     if (!selectedId) return null;
-    const mk = (id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id) });
+    const mk = (id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id), via: s?.links?.via?.[id] });
     const c = { nerves: (s?.links?.nerves ?? []).map(mk), arteries: (s?.links?.arteries ?? []).map(mk), supplies: (suppliesMap.get(selectedId) ?? []).map(mk) };
     return c.nerves.length || c.arteries.length || c.supplies.length ? c : null;
   }, [selectedId, structuresById, loadedNodes, suppliesMap]);
+  const site = data?.attachments?.sites[selectedId] ?? null; // where the selected muscle starts and ends
+  const attachedTo = useMemo(() => {
+    if (!site) return null;
+    const mk = (id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id) });
+    return { origin: site.originBones.map(mk), insertion: site.insertionBones.map(mk) };
+  }, [site, structuresById, loadedNodes]);
   const relatedMap = useMemo(() => {
-    if (!showSupply || !connections) return null;
+    if (lens === 'attachments' && attachedTo && patches) return new Map([...attachedTo.origin, ...attachedTo.insertion].map((x) => [x.id, 'plain']));
+    if (lens !== 'supply' || !connections) return null;
+    if (![...connections.supplies, ...connections.arteries, ...connections.nerves].some((x) => x.loaded)) return null; // nothing to show yet
     const m = new Map();
     connections.supplies.forEach((x) => m.set(x.id, '#5ad1c0'));
-    connections.arteries.forEach((x) => m.set(x.id, '#ff4d4d'));
+    connections.arteries.forEach((x) => m.set(x.id, /_vein/.test(x.id) ? '#6f84ee' : '#ff4d4d'));
     connections.nerves.forEach((x) => m.set(x.id, '#ffd400'));
     return m;
-  }, [showSupply, connections]);
+  }, [lens, connections, attachedTo, patches]);
+  useEffect(() => {
+    if (relatedMap && lens) setFrame({ id: selectedId, pad: lens === 'supply' ? 1.9 : 1.4 });
+  }, [relatedMap]); // eslint-disable-line react-hooks/exhaustive-deps
   const activeRelated = handOpen && handMap && handMap.size ? handMap : relatedMap; // what the viewer lights up
   const effectiveHidden = useMemo(() => {
     let set = hiddenIds;
@@ -280,7 +298,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
         setLastPick({ id, n: pickCounter.current });
       } else {
         setSelectedId(id);
-        setShowSupply(false);
+        setLens(null);
         if (!id) setFocus(false);
       }
     },
@@ -365,9 +383,43 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
     setSelectedId(id);
     setPanel(null);
     setCardMin(false);
-    setShowSupply(false);
+    setLens(null);
     setImmDetails(false);
   }
+
+  // search result: open its card, download its region if needed, then go to it with everything else dimmed
+  function openStructure(id) {
+    setHome(false);
+    selectStructure(id);
+    setFocus(true);
+    setFrame({ id, pad: 1.9 });
+    if (!loadedNodes.has(id)) loadRegion(regionOf.get(id));
+  }
+
+  // what the open Supply / Attachments tab still has to download
+  const lensIds = lens === 'attachments' ? [...(site?.originBones ?? []), ...(site?.insertionBones ?? [])] : lens === 'supply' ? [...(connections?.nerves ?? []), ...(connections?.arteries ?? [])].map((x) => x.id) : [];
+  const lensRegions = [...new Set(lensIds.map((id) => regionOf.get(id)))].filter((r) => r && status[r.id]?.state !== 'ready');
+  const needPatches = lens === 'attachments' && !!site && !patches;
+  const lensLoading = lensRegions.filter((r) => status[r.id]?.state === 'loading');
+  const lensInfo = {
+    bytes: lensRegions.reduce((n, r) => n + pickFile(r, effectiveQuality).bytes, 0) + (needPatches ? data.attachments.bytes : 0),
+    loading: lensLoading.length > 0 || patchState === 'loading',
+    percent: percentOf(lensLoading.map((r) => status[r.id])),
+    error: patchState === 'error' || lensRegions.some((r) => status[r.id]?.state === 'error') ? 'Download failed. Check your connection and try again.' : '',
+    onLoad: () => {
+      lensRegions.forEach((r) => loadRegion(r));
+      if (!needPatches) return;
+      setPatchState('loading');
+      fetchJson(data.attachments.path).then(
+        (p) => {
+          setPatches(p);
+          setPatchState('');
+        },
+        () => setPatchState('error')
+      );
+    },
+  };
+  const selectedLoad = selectedRegion ? status[selectedRegion.id] : null;
 
   function toggleHidden(id) {
     setHiddenIds((h) => {
@@ -466,11 +518,11 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
       )}
 
       <main className={compact && tab === 'about' ? 'layout reading' : 'layout'}>
-        <aside className={compact && panel ? 'side open' : 'side'} aria-label="Regions and structures">
+        <aside className={`side${compact && panel ? ' open' : ''}${compact && panel === 'structures' ? ' full' : ''}`} aria-label="Regions and structures">
           {compact && panel && (
             <div className="sheet-head">
               <h2>{part ? part.label : PANEL_TITLES[panel]}</h2>
-              <button className="icon" onClick={() => setPanel(null)} aria-label="Close panel" autoFocus>
+              <button className="icon" onClick={() => setPanel(null)} aria-label="Close panel" autoFocus={panel !== 'structures'}>
                 ×
               </button>
             </div>
@@ -589,8 +641,17 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
 
           {!compact && <h2>Structures</h2>}
           {show('structures') && <>
-          <input type="search" placeholder="Search name or system" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search structures" />
-          {tab !== 'quiz' && query.trim() && visibleStructures.length > 0 && (
+          <input type="search" placeholder="Muscle, bone, nerve, organ or topic" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search the whole atlas" autoFocus={compact} />
+          {tab !== 'quiz' && !searching && (
+            <div className="chips examples" role="group" aria-label="Example searches">
+              {SEARCH_EXAMPLES.map((x) => (
+                <button key={x} className="chip" onClick={() => setQuery(x)}>
+                  {x}
+                </button>
+              ))}
+            </div>
+          )}
+          {tab !== 'quiz' && searching && visibleStructures.length > 0 && (
             <button className="small" onClick={() => setIsolateIds(new Set(visibleStructures.map((s) => s.id)))}>
               Show only these {shownCount} in 3D
             </button>
@@ -604,9 +665,36 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             </p>
           )}
           {tab === 'quiz' && <p className="small muted">The list is hidden during the quiz so it does not give away answers.</p>}
-          {tab !== 'quiz' && (
+          {tab !== 'quiz' && searching && (
+            <>
+              <p className="small muted" role="status">
+                {found.results.length === 0
+                  ? `Nothing found for “${query.trim()}”. Try another word; it may not be in the atlas yet.`
+                  : found.corrected
+                    ? `Showing results for “${found.corrected}”.`
+                    : `${found.results.length} found${found.results.length > 60 ? ', showing the first 60' : ''}.`}
+              </p>
+              <ul className="list">
+                {found.results.slice(0, 60).map((s) => (
+                  <li key={s.id}>
+                    <button className={s.id === selectedId ? 'item active' : 'item'} onClick={() => openStructure(s.id)}>
+                      <span className="found-name">
+                        {s.name_en}
+                        <span className="muted small">
+                          {regionOf.get(s.id).label.replace(/ \(.*/, '')}
+                          {loadedNodes.has(s.id) ? '' : ` · downloads ${formatBytes(pickFile(regionOf.get(s.id), effectiveQuality).bytes)}`}
+                        </span>
+                      </span>
+                      {s.status !== 'reviewed' && <span className="dot" title="Draft – not yet reviewed" aria-label="draft" />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {tab !== 'quiz' && !searching && (
             <ul className="list">
-              {visibleStructures.length === 0 && <li className="muted small">Load a region to see its structures.</li>}
+              {!compact && visibleStructures.length === 0 && <li className="muted small">Search above, or load a region to see its structures.</li>}
               {visibleStructures.map((s) => (
                 <li key={s.id}>
                   <button className={s.id === selectedId ? 'item active' : 'item'} onClick={() => selectStructure(s.id)}>
@@ -635,6 +723,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             hiddenIds={effectiveHidden}
             relatedMap={tab === 'quiz' ? null : activeRelated}
             xray={(xray || handOpen) && tab !== 'quiz'}
+            ghost={lens === 'attachments' && !!patches && tab !== 'quiz'}
+            patches={patches}
+            site={lens === 'attachments' && tab !== 'quiz' ? site : null}
+            frame={tab === 'quiz' ? null : frame}
             poseApi={poseApi}
             viewCmd={viewCmd}
             focus={tab === 'quiz' ? quizFocus : focus || !!relatedMap || (handOpen && handIsolate && !!handMap?.size)}
@@ -650,14 +742,14 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             </div>
           )}
           {atHome && (
-            <BodyMap loading={downloading} hasModel={groups.length > 0} showParts={!panel} onPart={setPanel} onOpenModel={() => { setHome(false); setPanel(null); }} />
+            <BodyMap loading={downloading} hasModel={groups.length > 0} showParts={!panel} onPart={setPanel} onSearch={() => setPanel('structures')} onOpenModel={() => { setHome(false); setPanel(null); }} />
           )}
           {compact && tab === 'explore' && !atHome && !cameraOpen && (
             <>
               <div className="phone-top">
                 <button onClick={() => { setHome(true); setPanel(null); }}>‹ Body</button>
                 <button className="phone-search" onClick={() => setPanel('structures')}>
-                  Search {loadedNodes.size} structures
+                  Search {data.structures.length} structures
                 </button>
               </div>
               {!panel && (!sheetOpen || folded) && (
@@ -753,9 +845,12 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
           {!(handOpen && handMap && handMap.size > 0) && relatedMap && (
             <div className="legend" role="note">
               <span><i style={{ background: '#ffb000' }} />Selected</span>
-              {connections.arteries.length > 0 && <span><i style={{ background: '#ff4d4d' }} />Artery</span>}
-              {connections.nerves.length > 0 && <span><i style={{ background: '#ffd400' }} />Nerve</span>}
-              {connections.supplies.length > 0 && <span><i style={{ background: '#5ad1c0' }} />Supplied</span>}
+              {lens === 'attachments' && site.origin.length > 0 && <span><i style={{ background: '#e5383b' }} />Origin</span>}
+              {lens === 'attachments' && site.insertion.length > 0 && <span><i style={{ background: '#3a86ff' }} />Insertion</span>}
+              {lens === 'supply' && connections.arteries.length > 0 && <span><i style={{ background: '#ff4d4d' }} />Artery</span>}
+              {lens === 'supply' && connections.arteries.some((x) => /_vein/.test(x.id)) && <span><i style={{ background: '#6f84ee' }} />Vein</span>}
+              {lens === 'supply' && connections.nerves.length > 0 && <span><i style={{ background: '#ffd400' }} />Nerve</span>}
+              {lens === 'supply' && connections.supplies.length > 0 && <span><i style={{ background: '#5ad1c0' }} />Supplied</span>}
             </div>
           )}
           {hover && tab !== 'quiz' && (
@@ -789,8 +884,11 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               hidden={hiddenIds.has(selectedId)}
               focus={focus}
               connections={connections}
-              showSupply={showSupply}
-              onToggleSupply={() => setShowSupply((v) => !v)}
+              attachedTo={attachedTo}
+              lens={lensInfo}
+              activeLens={lens}
+              onLens={setLens}
+              download={selectedLoad && { ...selectedLoad, percent: percentOf([{ loaded: 0, total: 0, ...selectedLoad }]), onRetry: () => loadRegion(selectedRegion) }}
               onSelect={selectStructure}
               placeholder={!!selectedRegion?.placeholder}
               onToggleHidden={() => toggleHidden(selectedId)}
@@ -798,7 +896,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               onClose={() => {
                 setSelectedId(null);
                 setFocus(false);
-                setShowSupply(false);
+                setLens(null);
               }}
             />
           )}

@@ -62,21 +62,22 @@ function applyAppearance(s, p) {
     const isHighlight = id && id === p.highlightId;
     const isSelected = id && id === p.selectedId && !p.highlightId;
         if (id && o.userData.sys === undefined) o.userData.sys = inferSystem(id);
-        const related = id ? p.relatedMap?.get(id) : undefined; // supply view: colour of the linked nerve / artery / supplied structure
+        const related = id ? p.relatedMap?.get(id) : undefined; // colour of a linked nerve / artery, or 'plain' = just keep it solid
+        const ghost = isSelected && p.ghost; // attachments view: see through the muscle to the bone under it
         const dim = !!(p.focus && (focusId || p.relatedMap?.size) && id !== focusId && !related && !o.userData.posed);
         // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
     const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
           o.userData.dim = dim || fade; // faded structures must not catch the pointer
-    const targetOpacity = dim ? 0.1 : fade ? 0.22 : o.userData.baseOpacity ?? 1;
-    const transparent = dim || fade || (o.userData.baseOpacity ?? 1) < 1;
+    const targetOpacity = dim ? (p.relatedMap?.size ? 0.04 : 0.1) : fade ? 0.22 : ghost ? 0.35 : o.userData.baseOpacity ?? 1;
+    const transparent = dim || fade || ghost || (o.userData.baseOpacity ?? 1) < 1;
     if (mat.opacity !== targetOpacity || mat.transparent !== transparent) {
       mat.opacity = targetOpacity;
       mat.transparent = transparent;
-      mat.depthWrite = !(dim || fade);
+      mat.depthWrite = !(dim || fade || ghost);
       mat.needsUpdate = true;
     }
     if (mat.emissive) {
-            if (related && !isSelected && !isHighlight) {
+            if (related && related !== 'plain' && !isSelected && !isHighlight) {
         mat.emissive.set(related);
         mat.emissiveIntensity = 0.7;
       } else if (isHighlight || isSelected) {
@@ -113,6 +114,51 @@ function fit(s) {
   s.controls.target.copy(center);
   s.controls.update();
   s.requestRender();
+}
+
+// The side a structure shows best from: across its thinnest direction, from outside the body, turned a little to keep depth.
+// (+X is the patient's left, +Z the front.)
+function bestSide(center, size) {
+  const outward = center.x < 0 ? -1 : 1;
+  const front = center.z < -0.03 ? -1 : 1;
+  const fromSide = size.x < size.z * 0.8 && Math.abs(center.x) > 0.02;
+  return new THREE.Vector3(outward * (fromSide ? 1 : Math.abs(center.x) > 0.02 ? 0.3 : 0), 0.05, front * (fromSide ? 0.45 : 1)).normalize();
+}
+
+// Move the camera to one structure. False if it is not loaded.
+function frameOn(s, { id, pad }) {
+  const obj = s.content.getObjectByName(id);
+  if (!obj) return false;
+  const box = new THREE.Box3().setFromObject(obj);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const radius = Math.max(size.length() / 2, 0.05); // small structures keep some surroundings
+  const dist = (radius * pad) / Math.tan((s.camera.fov * Math.PI) / 360) / Math.min(1, s.camera.aspect);
+  s.controls.target.copy(center);
+  s.camera.position.copy(center).addScaledVector(bestSide(center, size), dist);
+  s.camera.near = dist / 100;
+  s.camera.updateProjectionMatrix();
+  s.controls.update();
+  s.requestRender();
+  return true;
+}
+
+// Coloured areas on the bones where a muscle starts and ends (data from tools/build-attachments.mjs)
+const PATCH_COLORS = { origin: '#e5383b', insertion: '#3a86ff' };
+function patchMeshes({ unit, shapes }, site) {
+  const group = new THREE.Group();
+  for (const end of ['origin', 'insertion']) {
+    for (const name of site[end]) {
+      const { at, p, i } = shapes[name];
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(p.map((v, k) => (v + at[k % 3]) * unit), 3));
+      geo.setIndex(i);
+      // the patch lies exactly on the bone, so pull it slightly towards the camera
+      const mat = new THREE.MeshBasicMaterial({ color: PATCH_COLORS[end], side: THREE.DoubleSide, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+      group.add(new THREE.Mesh(geo, mat));
+    }
+  }
+  return group;
 }
 // ---- live hand: bend the finger bones ----
 function clearPose(s) {
@@ -253,14 +299,14 @@ function setView(s, name) {
   s.requestRender();
 }
 
-export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, poseApi, lowPower, onPick, onHover }) {
+export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, poseApi, lowPower, ghost, frame, patches, site, onPick, onHover }) {
   const mountRef = useRef(null);
   const sRef = useRef(null);
   const propsRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
 
-    propsRef.current = { groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, onPick, onHover };
+    propsRef.current = { groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, ghost, slice, onPick, onHover };
 
   // ---- one-time setup ----
   useEffect(() => {
@@ -442,7 +488,31 @@ camera.add(rim);
     if (!s || !ready) return;
     applyAppearance(s, propsRef.current);
     s.requestRender();
-  }, [selectedId, highlightId, hiddenIds, relatedMap, xray, focus, ready, groups]);
+  }, [selectedId, highlightId, hiddenIds, relatedMap, xray, focus, ghost, ready, groups]);
+
+  // ---- muscle attachment areas ----
+  useEffect(() => {
+    const s = sRef.current;
+    if (!s || !ready || !patches || !site) return undefined;
+    const group = patchMeshes(patches, site);
+    s.scene.add(group);
+    s.requestRender();
+    return () => {
+      s.scene.remove(group);
+      group.children.forEach((m) => {
+        m.geometry.dispose();
+        m.material.dispose();
+      });
+      if (!s.disposed) s.requestRender();
+    };
+  }, [patches, site, ready]);
+
+  // ---- go to one structure (waits until its region has arrived) ----
+  const framed = useRef(null);
+  useEffect(() => {
+    const s = sRef.current;
+    if (s && ready && frame && framed.current !== frame && frameOn(s, frame)) framed.current = frame;
+  }, [frame, groups, ready]);
 
   // ---- slice (cross-section style clipping) ----
   useEffect(() => {

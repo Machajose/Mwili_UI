@@ -13,6 +13,7 @@
     "build:release": "node tools/setup-hand.mjs && node tools/validate-content.mjs --release && node tools/validate-glb.mjs && vite build",
     "preview": "vite preview",
     "setup:demo": "node tools/make-sample-models.mjs && node tools/build-models.mjs --input raw/placeholder-body.glb --map data-src/region-map.json && node tools/make-structures-skeleton.mjs",
+    "models:attachments": "node tools/build-attachments.mjs",
     "models:sample": "node tools/make-sample-models.mjs",
     "models:build": "node tools/build-models.mjs --input raw/body.glb --map data-src/region-map.json",
     "models:inspect": "node tools/inspect-glb.mjs raw/body.glb",

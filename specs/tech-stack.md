@@ -3,6 +3,9 @@
 ## Stack
 - React 19, Vite 8, three.js, plain CSS
 - Models: Z-Anatomy, processed by tools/build-models.mjs (high, low and lite GLB per region)
+- Muscle attachment areas: made from Z-Anatomy's own markers by tools/build-attachments.mjs, one file
+  (about 250 KB) downloaded the first time a student opens Attachments
+- Search: src/lib/search.js, in the browser, over every structure (built regions only)
 - Tests: node --test. Model check: gltf-validator (npm run models:check)
 - Hosting: Vercel, from GitHub (Machajose/Mwili_UI)
 
@@ -12,6 +15,15 @@
 3. Never commit raw/body.glb.
 4. Credit Z-Anatomy and BodyParts3D (CC BY-SA). Do not ship non-commercial (CC BY-NC) parts.
 5. Security headers must be set in vercel.json (Vercel ignores public/_headers).
+6. On a phone the 3D model gets most of the screen; panels slide over it and can be closed.
+7. Say the download size before a student downloads anything.
+8. Be honest about gaps. If a small branch is not in the model, light the vessel it comes from and say so
+   ("gives the masseteric artery"). If a marker contradicts the textbooks, leave it out.
+
+## Rebuilding models (needs raw/body.glb)
+1. `npm run models:build` for all regions, or add `-- --only id1,id2` to rebuild some and keep the rest
+2. `npm run content:skeleton` (structure list, and which nerves and vessels supply what)
+3. `npm run models:attachments` (muscle attachment areas)
 
 ## Before merging any change
 - npm test

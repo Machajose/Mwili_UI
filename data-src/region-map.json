@@ -1,8 +1,28 @@
 {
   "_readme": "Which structures go into which downloadable region. 'patterns' are regular expressions tested against the cleaned node names (lowercase, _l/_r for left/right). A node may belong to only ONE region. 'excludeNodePatterns' drops nodes from every build (licence safety).",
-    "liteExcludePatterns": ["_branches?_of_", "_(antebrachial|brachial)_cutaneous_nerve_", "digital_", "metacarpal_arteries", "collateral_artery", "recurrent_", "_interosseous_artery", "_division_of_", "venous_network", "palmar_carpal","_segmental_bronchus_", "dorsal_carpal"],
+  "liteExcludePatterns": [
+    "_branches?_of_",
+    "_(antebrachial|brachial)_cutaneous_nerve_",
+    "digital_",
+    "metacarpal_arteries",
+    "collateral_artery",
+    "recurrent_",
+    "_interosseous_artery",
+    "_division_of_",
+    "venous_network",
+    "palmar_carpal",
+    "_segmental_bronchus_",
+    "dorsal_carpal"
+  ],
   "_liteNote": "Thin structures left out of the lightest download only. High and low downloads keep them.",
-  "excludeNodePatterns": ["^kidney_[lr]$", "^renal_pelvis_[lr]$", "^intrarenal_", "^cochlea_[lr]$", "^vestibule_[lr]$", "semicircular_canal"],
+  "excludeNodePatterns": [
+    "^kidney_[lr]$",
+    "^renal_pelvis_[lr]$",
+    "^intrarenal_",
+    "^cochlea_[lr]$",
+    "^vestibule_[lr]$",
+    "semicircular_canal"
+  ],
   "_excludeNote": "Z-Anatomy says its kidney and inner-ear models are NON-COMMERCIAL (CC BY-NC). These patterns are my best guess from the names. Confirm against Z-Anatomy's attribution list before publishing anything commercial.",
   "regions": [
     {
@@ -60,7 +80,7 @@
         "^levatores_(breves|longi)_costarum_[lr]$"
       ]
     },
-        {
+    {
       "id": "lower-limb-bones",
       "label": "Lower limb bones (hip to toes)",
       "order": 5,
@@ -137,72 +157,119 @@
       ]
     },
     {
-  "id": "lower-limb-muscles",
-  "label": "Lower limb muscles (gluteal, thigh, leg)",
-  "order": 10,
-  "placeholder": false,
-  "nodes": [],
-  "patterns": [
-    "^(gluteus_(maximus|medius|minimus)_muscle|piriformis_muscle|iliacus_muscle|psoas_major|tensor_fasciae_latae_muscle|sartorius_muscle|rectus_femoris_muscle|vastus_(lateralis|medialis|intermedius)_muscle|(long|short)_head_of_biceps_femoris|semi(membranosus|tendinosus)_muscle|adductor_(longus|brevis|magnus)|gracilis_muscle|pectineus_muscle|popliteus_muscle|tibialis_(anterior|posterior)_muscle|fibularis_(longus|brevis|tertius)_muscle|(medial|lateral)_head_of_gastrocnemius|soleus_muscle|calcaneal_tendon|extensor_(digitorum|hallucis)_longus|flexor_(digitorum|hallucis)_longus)_[lr]$"
-  ]
-},
-{
-  "id": "head-neck",
-  "label": "Head and neck (skull bones, jaw muscles, face, neck)",
-  "order": 11,
-  "placeholder": false,
-  "nodes": [],
-  "patterns": [
-    "^(mandible|sphenoid_bone|ethmoid_bone|frontal_bone|occipital_bone|vomer|hyoid_bone)$",
-    "^(temporal_bone|parietal_bone|zygomatic_bone|palatine_bone|nasal_bone|lacrimal_bone|inferior_nasal_concha_bone|maxilla)_[lr]$",
-    "^(sternocleidomastoid_muscle|platysma|omohyoid_muscle|sternohyoid_muscle|mylohyoid_muscle|longus_capitis_muscle|longus_colli_muscle|scalenus_(anterior|medius|posterior)_muscle|temporalis_muscle|frontalis_muscle|occipitalis_muscle|splenius_capitis_muscle|semispinalis_capitis_muscle)_[lr]$",
-    "^(superficial_part_of_masseter|deep_part_of_masseter|medial_pterygoid_muscle|(superior|inferior)_head_of_lateral_pterygoid_muscle|zygomaticus_(major|minor)_muscle|orbicularis_oris_muscle|(orbital|palpebral)_part_of_orbicularis_oculi|mentalis_muscle|risorius_muscle|depressor_anguli_oris|depressor_labii_inferioris|levator_labii_superioris|nasalis_muscle|procerus_muscle|corrugator_supercilii|buccinator_muscle)_[lr]$"
-  ]
-},
-{
-  "id": "trunk-muscles",
-  "label": "Trunk muscles (abdominal wall and back)",
-  "order": 12,
-  "placeholder": false,
-  "nodes": [],
-  "patterns": [
-    "^(rectus_abdominis_muscle|transversus_abdominis_muscle|quadratus_lumborum_muscle|pyramidalis_muscle|multifidus_(lumborum|thoracis|colli)_muscle|spinalis_(thoracis|capitis|colli)_muscle|iliocostalis_(lumborum|thoracis|colli)_muscle|longissimus_(capitis|colli)_muscle|rotatores|interspinales_(lumborum|thoracis|colli)_muscles)_[lr]$",
-    "^(external|internal)_abdominal_oblique_muscle_[lr]$",
-    "^linea_alba$"
-  ]
-},
-{
-  "id": "brain-cns",
-  "label": "Brain (gyri, nuclei, brainstem, ventricles)",
-  "order": 13,
-  "placeholder": false,
-  "nodes": [],
-  "patterns": [
-    "^(?!.*(artery|vein|nerve|branch|tract|region|node|ligament|fascia|bursa|canal|foramen|fissure|sulcus_of|lobe_of))(.*gyrus.*|.*nucleus_[lr]$|hippocampus_[lr]|amygdala.*|thalamus_[lr]|hypothalamus|insula.*|.*cerebell.*)$",
-    "^(corpus_callosum|midbrain_[lr]|pons_[lr]|medulla_oblongata_[lr]|pineal_gland|lateral_ventricle_[lr]|third_ventricle|fourth_ventricle|cauda_equina)$"
-  ]
-},
-{
-  "id": "cranial-nerves-eye-ear",
-  "label": "Cranial nerves, eye and middle ear",
-  "order": 14,
-  "placeholder": false,
-  "nodes": [],
-  "patterns": [
-    "^(olfactory_nerve_i|optic_nerve_ii|oculomotor_nerve_iii|trochlear_nerve_iv|trigeminal_nerve_v|abducens_nerve_vi|facial_nerve_vii|vestibulocochlear_nerve_viii|glossopharyngeal_nerve_ix|vagus_nerve_x|accessory_nerve_xi|hypoglossal_nerve_xii|optic_chiasm|optic_tract)_[lr]$",
-    "^(cornea|iris|lens|retina)_[lr]$",
-    "^(malleus|incus|stapes|tympanic_membrane)_[lr]$"
-  ]
-},
-{
-  "id": "urogenital-endocrine",
-  "label": "Bladder, reproductive organs and endocrine glands",
-  "order": 15,
-  "placeholder": false,
-  "nodes": [],
-  "patterns": [
-    "^(urinary_bladder|urethra|prostate|ureter_[lr]|testis_[lr]|epididymis_[lr]|ductus_deferens_[lr]|thyroid_gland|suprarenal_gland_[lr]|thymus)$"
-  ]
-}
+      "id": "lower-limb-muscles",
+      "label": "Lower limb muscles (gluteal, thigh, leg)",
+      "order": 10,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(gluteus_(maximus|medius|minimus)_muscle|piriformis_muscle|iliacus_muscle|psoas_major|tensor_fasciae_latae_muscle|sartorius_muscle|rectus_femoris_muscle|vastus_(lateralis|medialis|intermedius)_muscle|(long|short)_head_of_biceps_femoris|semi(membranosus|tendinosus)_muscle|adductor_(longus|brevis|magnus)|gracilis_muscle|pectineus_muscle|popliteus_muscle|tibialis_(anterior|posterior)_muscle|fibularis_(longus|brevis|tertius)_muscle|(medial|lateral)_head_of_gastrocnemius|soleus_muscle|calcaneal_tendon|extensor_(digitorum|hallucis)_longus|flexor_(digitorum|hallucis)_longus)_[lr]$"
+      ]
+    },
+    {
+      "id": "head-neck",
+      "label": "Head and neck (skull bones, jaw muscles, face, neck)",
+      "order": 11,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(mandible|sphenoid_bone|ethmoid_bone|frontal_bone|occipital_bone|vomer|hyoid_bone)$",
+        "^(temporal_bone|parietal_bone|zygomatic_bone|palatine_bone|nasal_bone|lacrimal_bone|inferior_nasal_concha_bone|maxilla)_[lr]$",
+        "^(sternocleidomastoid_muscle|platysma|omohyoid_muscle|sternohyoid_muscle|mylohyoid_muscle|longus_capitis_muscle|longus_colli_muscle|scalenus_(anterior|medius|posterior)_muscle|temporalis_muscle|frontalis_muscle|occipitalis_muscle|splenius_capitis_muscle|semispinalis_capitis_muscle)_[lr]$",
+        "^(superficial_part_of_masseter|deep_part_of_masseter|medial_pterygoid_muscle|(superior|inferior)_head_of_lateral_pterygoid_muscle|zygomaticus_(major|minor)_muscle|orbicularis_oris_muscle|(orbital|palpebral)_part_of_orbicularis_oculi|mentalis_muscle|risorius_muscle|depressor_anguli_oris|depressor_labii_inferioris|levator_labii_superioris|nasalis_muscle|procerus_muscle|corrugator_supercilii|buccinator_muscle)_[lr]$"
+      ]
+    },
+    {
+      "id": "trunk-muscles",
+      "label": "Trunk muscles (abdominal wall and back)",
+      "order": 12,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(rectus_abdominis_muscle|transversus_abdominis_muscle|quadratus_lumborum_muscle|pyramidalis_muscle|multifidus_(lumborum|thoracis|colli)_muscle|spinalis_(thoracis|capitis|colli)_muscle|iliocostalis_(lumborum|thoracis|colli)_muscle|longissimus_(capitis|colli)_muscle|rotatores|interspinales_(lumborum|thoracis|colli)_muscles)_[lr]$",
+        "^(external|internal)_abdominal_oblique_muscle_[lr]$",
+        "^linea_alba$"
+      ]
+    },
+    {
+      "id": "brain-cns",
+      "label": "Brain (gyri, nuclei, brainstem, ventricles)",
+      "order": 13,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(?!.*(artery|vein|nerve|branch|tract|region|node|ligament|fascia|bursa|canal|foramen|fissure|sulcus_of|lobe_of))(.*gyrus.*|.*nucleus_[lr]$|hippocampus_[lr]|amygdala.*|thalamus_[lr]|hypothalamus|insula.*|.*cerebell.*)$",
+        "^(corpus_callosum|midbrain_[lr]|pons_[lr]|medulla_oblongata_[lr]|pineal_gland|lateral_ventricle_[lr]|third_ventricle|fourth_ventricle|cauda_equina)$"
+      ]
+    },
+    {
+      "id": "cranial-nerves-eye-ear",
+      "label": "Eye, middle ear and their cranial nerves",
+      "order": 14,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(olfactory_nerve_i|optic_nerve_ii|oculomotor_nerve_iii|trochlear_nerve_iv|abducens_nerve_vi|vestibulocochlear_nerve_viii|optic_chiasm|optic_tract)_[lr]$",
+        "^(cornea|iris|lens|retina)_[lr]$",
+        "^(malleus|incus|stapes|tympanic_membrane)_[lr]$"
+      ]
+    },
+    {
+      "id": "urogenital-endocrine",
+      "label": "Bladder, reproductive organs and endocrine glands",
+      "order": 15,
+      "placeholder": false,
+      "nodes": [],
+      "patterns": [
+        "^(urinary_bladder|urethra|prostate|ureter_[lr]|testis_[lr]|epididymis_[lr]|ductus_deferens_[lr]|thyroid_gland|suprarenal_gland_[lr]|thymus)$"
+      ]
+    },
+    {
+      "id": "head-neck-vessels-nerves",
+      "label": "Head and neck: arteries and nerves",
+      "order": 16,
+      "placeholder": false,
+      "liteKeepAll": true,
+      "nodes": [],
+      "patterns": [
+        "^((external|internal)_carotid_artery|(facial|angular|submental|occipital|maxillary|buccal|vertebral|ophthalmic|supra_orbital|supratrochlear|infra_orbital|inferior_alveolar|superficial_temporal|transverse_facial|ascending_pharyngeal|middle_meningeal|inferior_thyroid|transverse_cervical|deep_cervical|superior_labial|inferior_labial|anterior_deep_temporal|posterior_deep_temporal)_artery|(superficial|deep)_branch_of_transverse_cervical_artery|frontal_branch_of_superficial_temporal_artery|mylohyoid_branch_of_inferior_alveolar_artery|thyrocervical_trunk|costocervical_trunk)_[lr]$",
+        "^(trigeminal_nerve_v|facial_nerve_vii|glossopharyngeal_nerve_ix|vagus_nerve_x|accessory_nerve_xi|hypoglossal_nerve_xii|ophthalmic_nerve|maxillary_nerve|(anterior|posterior)_division_of_mandibular_nerve|buccal_nerve|mental_nerve|nerve_to_mylohyoid_muscle|inferior_alveolar_nerve|lingual_nerve)_[lr]$"
+      ]
+    },
+    {
+      "id": "lower-limb-vessels-nerves",
+      "label": "Lower limb: arteries and nerves",
+      "order": 17,
+      "placeholder": false,
+      "liteKeepAll": true,
+      "nodes": [],
+      "patterns": [
+        "^((common|external|internal)_iliac_artery|(anterior|posterior)_division_of_internal_iliac_artery|(superior|inferior)_gluteal_artery|iliolumbar_artery|iliacus_branch_of_iliolumbar_artery|lumbar_arteries|obturator_artery|femoral_artery|deep_femoral_artery|perforating_femoral_arteries|(lateral|medial)_circumflex_femoral_artery|descending_branch_of_lateral_circumflex_femoral_artery|popliteal_artery|(anterior|posterior)_tibial_artery|fibular_artery|dorsalis_pedis_artery|(medial|lateral)_plantar_artery)_[lr]$",
+        "^(femoral_nerve|saphenous_nerve|obturator_nerve|(anterior|posterior)_branch_of_obturator_nerve|sciatic_nerve|tibial_nerve|common_fibular_nerve|deep_fibular_nerve|muscular_branches_of_deep_fibular_nerve|superficial_fibular_nerve|superior_gluteal_nerve|nerve_to_piriformis_muscle|nerve_to_quadratus_femoris_muscle|(medial|lateral)_plantar_nerve|sural_nerve)_[lr]$"
+      ]
+    },
+    {
+      "id": "abdominal-vessels",
+      "label": "Abdominal organs: arteries and portal vein",
+      "order": 18,
+      "placeholder": false,
+      "liteKeepAll": true,
+      "nodes": [],
+      "patterns": [
+        "^(coeliac_trunk|common_hepatic_artery|proper_hepatic_artery|splenic_artery|(superior|inferior)_mesenteric_artery|(anterior_)?inferior_pancreaticoduodenal_artery|(middle|right|left)_colic_artery|(ascending|descending)_branch_of_left_colic_artery|marginal_artery|ileocolic_artery|(colic|ileal)_branch_of_ileocolic_artery|appendicular_artery|sigmoid_arteries|superior_anorectal_artery|hepatic_portal_vein)$"
+      ]
+    },
+    {
+      "id": "chest-wall-vessels-nerves",
+      "label": "Chest wall and diaphragm: arteries and nerves",
+      "order": 19,
+      "placeholder": false,
+      "liteKeepAll": true,
+      "nodes": [],
+      "patterns": [
+        "^(posterior_intercostal_arteries|(first|second)_posterior_intercostal_artery|supreme_intercostal_artery|subcostal_artery|internal_thoracic_artery|musculophrenic_artery|thoracodorsal_artery|intercostal_nerves|subclavian_nerve)_[lr]$",
+        "^(inferior_phrenic_artery|superior_phrenic_arteries)$"
+      ]
+    }
   ]
 }

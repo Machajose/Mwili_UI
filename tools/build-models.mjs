@@ -5,6 +5,7 @@
  *
  * Usage:
  *   node tools/build-models.mjs --input raw/body.glb --map data-src/region-map.json [--out public] [--low-ratio 0.35]
+ *   Add --only id1,id2 to build just those regions and keep every other built region as it is.
  *
  * Input expectations (see docs/GETTING-REAL-MODELS.md):
  *   - one glTF node per anatomical structure, with a mesh, named after the structure
@@ -25,6 +26,7 @@ const mapPath = args.map || 'data-src/region-map.json';
 const outRoot = args.out || 'public';
 const lowRatio = Number(args['low-ratio'] ?? 0.35);
 const liteRatio = Number(args['lite-ratio'] ?? 0.12); // the lightest tier: much coarser
+const only = args.only ? String(args.only).split(',') : null;
 const keepMaterials = !!args['keep-materials']; // by default materials are flattened
 // --rotate "x,y,z" in degrees: fixes a body that exports facing the wrong way / lying down.
 // Target orientation: +Y up (head), +Z anterior (face/chest), +X = patient's LEFT.
@@ -57,6 +59,11 @@ const map = JSON.parse(readFileSync(mapPath, 'utf8'));
 const excludeRes = (map.excludeNodePatterns || []).map((p) => new RegExp(p));
 const liteRes = (map.liteExcludePatterns || []).map((p) => new RegExp(p)); // thin structures left out of the lightest tier only
 const regionDefs = [...map.regions].sort((a, b) => a.order - b.order);
+const badOnly = (only ?? []).filter((id) => !regionDefs.some((r) => r.id === id));
+if (badOnly.length) {
+  console.error(`--only names regions that are not in the map: ${badOnly.join(', ')}`);
+  process.exit(1);
+}
 for (const r of regionDefs) r._res = (r.patterns || []).map((p) => new RegExp(p));
 
 /** Keep only base colour: drop textures and shiny-surface extensions (smaller, faster on phones). */
@@ -147,15 +154,21 @@ mkdirSync(modelsDir, { recursive: true });
 mkdirSync(dataDir, { recursive: true });
 const keepFiles = new Set();
 const outRegions = [];
+if (only) {
+  const built = JSON.parse(readFileSync(join(dataDir, 'regions.json'), 'utf8')).regions.filter((r) => !only.includes(r.id));
+  outRegions.push(...built);
+  for (const r of built) for (const f of Object.values(r.files)) keepFiles.add(f.path.replace('models/', ''));
+}
 
 for (const r of regionDefs) {
+  if (only && !only.includes(r.id)) continue;
   const members = [...assignment.entries()].filter(([, rid]) => rid === r.id).map(([slug]) => slug);
   if (members.length === 0) {
     console.warn(`Region "${r.id}" has no nodes in this input; skipped.`);
     continue;
   }
   const files = {};
-  const liteOmitted = members.filter((slug) => liteRes.some((re) => re.test(slug))).sort();
+  const liteOmitted = r.liteKeepAll ? [] : members.filter((slug) => liteRes.some((re) => re.test(slug))).sort();
   for (const quality of ['high', 'low', 'lite']) {
     const { doc, nodes } = await prepare();
     for (const { node, slug } of nodes) {
@@ -182,6 +195,13 @@ for (const r of regionDefs) {
     files,
   });
   console.log(`${r.id}: ${members.length} structures, high ${(files.high.bytes / 1024).toFixed(1)} KB, low ${(files.low.bytes / 1024).toFixed(1)} KB, lite ${(files.lite.bytes / 1024).toFixed(1)} KB (${liteOmitted.length} thin structures left out of lite)`);
+}
+
+outRegions.sort((a, b) => a.order - b.order);
+if (only) {
+  // regions that are planned but not built yet still count as unassigned
+  const built = new Set(outRegions.flatMap((r) => r.nodes));
+  unassigned.push(...[...assignment.keys()].filter((n) => !built.has(n)));
 }
 
 // remove stale generated models (only files that look like ours)

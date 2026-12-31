@@ -5,7 +5,7 @@ const RULES = [
   [/tooth|teeth|enamel/, '#f2efe6'],
   [/tendon|aponeurosis|retinaculum|ligament|fascia|raphe|linea_alba/, '#e6dcc6'],
   [/cartilage/, '#d4dde0'],
-  [/artery|aorta|arteri/, '#c23a34'],
+  [/artery|aorta|arteri|(coeliac|thyrocervical|costocervical)_trunk/, '#c23a34'],
   [/vein|vena_cava|venous|sinus_of_dura/, '#4f62c9'],
   [/liver/, '#8a3b2e'],
   [/gallbladder|gall_bladder/, '#6f8f3c'],

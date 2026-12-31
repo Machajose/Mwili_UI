@@ -1,5 +1,5 @@
 {
- "_note": "DRAFT teaching content for lower-limb muscles and head-and-neck structures. Keys are structure ids without the _l/_r/_g suffix. Have a lecturer check every entry before marking it reviewed.",
+ "_note": "DRAFT teaching content for the lower limb, head and neck, the hand and shoulder muscles missing from details.json, the chest wall and the organs. Keys are structure ids without the _l/_r/_g suffix. Have a lecturer check every entry before marking it reviewed.",
  "entries": {
   "gluteus_maximus_muscle": {
    "origin": "Posterior gluteal line of the ilium, dorsal surface of the sacrum and coccyx, sacrotuberous ligament",
@@ -536,6 +536,386 @@
    "nerve": "Facial nerve (buccal branch)",
    "artery": "Buccal artery, facial artery",
    "clinical": "Paralysis lets food collect in the vestibule of the mouth. The sensory nerve of the cheek is the buccal nerve of CN V3, not the facial nerve."
+  },
+  "abductor_digiti_minimi_of_hand": {
+   "origin": "Pisiform and the tendon of flexor carpi ulnaris",
+   "insertion": "Medial side of the base of the proximal phalanx of the little finger",
+   "action": "Abducts the little finger",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Ulnar artery (deep palmar branch)",
+   "clinical": ""
+  },
+  "clavicular_part_of_deltoid_muscle": {
+   "origin": "Lateral third of the clavicle",
+   "insertion": "Deltoid tuberosity of the humerus",
+   "action": "Flexes and medially rotates the arm",
+   "nerve": "Axillary nerve (C5-C6)",
+   "artery": "Posterior circumflex humeral artery, thoracoacromial trunk (deltoid branch)",
+   "clinical": ""
+  },
+  "acromial_part_of_deltoid_muscle": {
+   "origin": "Acromion of the scapula",
+   "insertion": "Deltoid tuberosity of the humerus",
+   "action": "Abducts the arm after the first 15 degrees, which supraspinatus starts",
+   "nerve": "Axillary nerve (C5-C6)",
+   "artery": "Posterior circumflex humeral artery, thoracoacromial trunk (deltoid branch)",
+   "clinical": ""
+  },
+  "scapular_spinal_part_of_deltoid_muscle": {
+   "origin": "Spine of the scapula",
+   "insertion": "Deltoid tuberosity of the humerus",
+   "action": "Extends and laterally rotates the arm",
+   "nerve": "Axillary nerve (C5-C6)",
+   "artery": "Posterior circumflex humeral artery",
+   "clinical": ""
+  },
+  "superficial_head_of_flexor_pollicis_brevis": {
+   "origin": "Flexor retinaculum and tubercle of the trapezium",
+   "insertion": "Lateral side of the base of the proximal phalanx of the thumb",
+   "action": "Flexes the thumb at the metacarpophalangeal joint",
+   "nerve": "Median nerve (recurrent branch, C8-T1)",
+   "artery": "Radial artery (superficial palmar branch)",
+   "clinical": ""
+  },
+  "deep_head_of_flexor_pollicis_brevis": {
+   "origin": "Trapezoid and capitate",
+   "insertion": "Lateral side of the base of the proximal phalanx of the thumb",
+   "action": "Flexes the thumb at the metacarpophalangeal joint",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Radial artery (superficial palmar branch)",
+   "clinical": ""
+  },
+  "deep_head_of_pronator_teres": {
+   "origin": "Coronoid process of the ulna",
+   "insertion": "Middle of the lateral surface of the radius",
+   "action": "Pronates the forearm and helps to flex the elbow",
+   "nerve": "Median nerve (C6-C7)",
+   "artery": "Ulnar artery, radial artery",
+   "clinical": ""
+  },
+  "dorsal_interossei_muscles_of_hand": {
+   "origin": "Adjacent sides of two neighbouring metacarpals",
+   "insertion": "Bases of the proximal phalanges and extensor expansions of the 2nd-4th fingers",
+   "action": "Abduct the fingers away from the middle finger",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Deep palmar arch",
+   "clinical": ""
+  },
+  "palmar_interossei_muscles": {
+   "origin": "Palmar surfaces of the 2nd, 4th and 5th metacarpals",
+   "insertion": "Bases of the proximal phalanges and extensor expansions of the same fingers",
+   "action": "Adduct the fingers towards the middle finger",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Deep palmar arch",
+   "clinical": ""
+  },
+  "lumbrical_muscles_of_hand": {
+   "origin": "Tendons of flexor digitorum profundus",
+   "insertion": "Lateral sides of the extensor expansions of the 2nd-5th fingers",
+   "action": "Flex the metacarpophalangeal joints and extend the interphalangeal joints",
+   "nerve": "Median nerve (lateral two lumbricals); deep branch of ulnar nerve (medial two)",
+   "artery": "Superficial palmar arch, deep palmar arch",
+   "clinical": ""
+  },
+  "extensor_indicis": {
+   "origin": "Posterior surface of the distal third of the ulna and the interosseous membrane",
+   "insertion": "Extensor expansion of the index finger",
+   "action": "Extends the index finger on its own",
+   "nerve": "Posterior interosseous nerve (C7-C8)",
+   "artery": "Posterior interosseous artery",
+   "clinical": ""
+  },
+  "extensor_pollicis_brevis": {
+   "origin": "Posterior surface of the distal third of the radius and the interosseous membrane",
+   "insertion": "Base of the proximal phalanx of the thumb",
+   "action": "Extends the thumb at the metacarpophalangeal joint",
+   "nerve": "Posterior interosseous nerve (C7-C8)",
+   "artery": "Posterior interosseous artery",
+   "clinical": ""
+  },
+  "flexor_digiti_minimi_of_hand": {
+   "origin": "Hook of the hamate and the flexor retinaculum",
+   "insertion": "Medial side of the base of the proximal phalanx of the little finger",
+   "action": "Flexes the little finger at the metacarpophalangeal joint",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Ulnar artery (deep palmar branch)",
+   "clinical": ""
+  },
+  "opponens_digiti_minimi_muscle_of_hand": {
+   "origin": "Hook of the hamate and the flexor retinaculum",
+   "insertion": "Medial border of the 5th metacarpal",
+   "action": "Brings the little finger towards the thumb",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Ulnar artery (deep palmar branch)",
+   "clinical": ""
+  },
+  "humeral_head_of_extensor_carpi_ulnaris": {
+   "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+   "insertion": "Base of the 5th metacarpal",
+   "action": "Extends and adducts the wrist",
+   "nerve": "Posterior interosseous nerve (C7-C8)",
+   "artery": "Ulnar artery",
+   "clinical": ""
+  },
+  "ulnar_head_of_extensor_carpi_ulnaris": {
+   "origin": "Posterior border of the ulna",
+   "insertion": "Base of the 5th metacarpal",
+   "action": "Extends and adducts the wrist",
+   "nerve": "Posterior interosseous nerve (C7-C8)",
+   "artery": "Ulnar artery",
+   "clinical": ""
+  },
+  "ulnar_head_of_flexor_carpi_ulnaris": {
+   "origin": "Medial border of the olecranon and posterior border of the ulna",
+   "insertion": "Pisiform, hook of the hamate and base of the 5th metacarpal",
+   "action": "Flexes and adducts the wrist",
+   "nerve": "Ulnar nerve (C7-T1)",
+   "artery": "Ulnar artery",
+   "clinical": ""
+  },
+  "humero_ulnar_head_of_flexor_digitorum_superficialis": {
+   "origin": "Medial epicondyle of the humerus and coronoid process of the ulna",
+   "insertion": "Sides of the middle phalanges of the 2nd-5th fingers",
+   "action": "Flexes the proximal interphalangeal joints of the fingers",
+   "nerve": "Median nerve (C7-T1)",
+   "artery": "Ulnar artery, radial artery",
+   "clinical": ""
+  },
+  "radial_head_of_flexor_digitorum_superficialis": {
+   "origin": "Upper half of the anterior border of the radius",
+   "insertion": "Sides of the middle phalanges of the 2nd-5th fingers",
+   "action": "Flexes the proximal interphalangeal joints of the fingers",
+   "nerve": "Median nerve (C7-T1)",
+   "artery": "Ulnar artery, radial artery",
+   "clinical": ""
+  },
+  "transverse_head_of_adductor_pollicis": {
+   "origin": "Palmar surface of the shaft of the 3rd metacarpal",
+   "insertion": "Medial side of the base of the proximal phalanx of the thumb",
+   "action": "Adducts the thumb",
+   "nerve": "Deep branch of ulnar nerve (C8-T1)",
+   "artery": "Deep palmar arch",
+   "clinical": ""
+  },
+  "clavicular_head_of_pectoralis_major_muscle": {
+   "origin": "Medial half of the clavicle",
+   "insertion": "Lateral lip of the intertubercular sulcus of the humerus",
+   "action": "Flexes, adducts and medially rotates the arm",
+   "nerve": "Lateral pectoral nerve (C5-C7)",
+   "artery": "Pectoral branches of the thoracoacromial trunk",
+   "clinical": ""
+  },
+  "sternocostal_head_of_pectoralis_major_muscle": {
+   "origin": "Sternum and the upper six costal cartilages",
+   "insertion": "Lateral lip of the intertubercular sulcus of the humerus",
+   "action": "Adducts and medially rotates the arm; extends it from a flexed position",
+   "nerve": "Lateral and medial pectoral nerves (C6-T1)",
+   "artery": "Pectoral branches of the thoracoacromial trunk, internal thoracic artery",
+   "clinical": ""
+  },
+  "abdominal_part_of_pectoralis_major_muscle": {
+   "origin": "Aponeurosis of the external oblique and the lower costal cartilages",
+   "insertion": "Lateral lip of the intertubercular sulcus of the humerus",
+   "action": "Adducts and medially rotates the arm",
+   "nerve": "Medial pectoral nerve (C8-T1)",
+   "artery": "Pectoral branches of the thoracoacromial trunk",
+   "clinical": ""
+  },
+  "ascending_part_of_trapezius_muscle": {
+   "origin": "Medial third of the superior nuchal line, external occipital protuberance and ligamentum nuchae",
+   "insertion": "Lateral third of the clavicle",
+   "action": "Elevates the scapula (these are the upper fibres)",
+   "nerve": "Spinal accessory nerve (CN XI)",
+   "artery": "Superficial branch of the transverse cervical artery, occipital artery",
+   "clinical": ""
+  },
+  "transverse_part_of_trapezius_muscle": {
+   "origin": "Spinous processes of C7-T3",
+   "insertion": "Acromion and spine of the scapula",
+   "action": "Retracts the scapula (these are the middle fibres)",
+   "nerve": "Spinal accessory nerve (CN XI)",
+   "artery": "Superficial branch of the transverse cervical artery",
+   "clinical": ""
+  },
+  "descending_part_of_trapezius_muscle": {
+   "origin": "Spinous processes of T4-T12",
+   "insertion": "Medial end of the spine of the scapula",
+   "action": "Depresses the scapula (these are the lower fibres)",
+   "nerve": "Spinal accessory nerve (CN XI)",
+   "artery": "Dorsal scapular artery",
+   "clinical": ""
+  },
+  "external_intercostal_muscles": {
+   "origin": "Lower border of the rib above",
+   "insertion": "Upper border of the rib below",
+   "action": "Elevate the ribs during inspiration",
+   "nerve": "Intercostal nerves",
+   "artery": "Posterior intercostal arteries, internal thoracic artery (anterior intercostal branches)",
+   "clinical": ""
+  },
+  "internal_intercostal_muscles": {
+   "origin": "Costal groove of the rib above",
+   "insertion": "Upper border of the rib below",
+   "action": "Depress the ribs during forced expiration",
+   "nerve": "Intercostal nerves",
+   "artery": "Posterior intercostal arteries, internal thoracic artery (anterior intercostal branches)",
+   "clinical": ""
+  },
+  "innermost_intercostal_muscles": {
+   "origin": "Inner surface of the rib above, at the costal groove",
+   "insertion": "Upper border of the rib below",
+   "action": "Act with the internal intercostals",
+   "nerve": "Intercostal nerves",
+   "artery": "Posterior intercostal arteries, internal thoracic artery (anterior intercostal branches)",
+   "clinical": ""
+  },
+  "levatores_breves_costarum": {
+   "origin": "Transverse processes of C7-T11",
+   "insertion": "The rib just below",
+   "action": "Help to elevate the ribs",
+   "nerve": "Posterior rami of the C8-T11 spinal nerves",
+   "artery": "Posterior intercostal arteries",
+   "clinical": ""
+  },
+  "levatores_longi_costarum": {
+   "origin": "Transverse processes of the lower thoracic vertebrae",
+   "insertion": "The second rib below",
+   "action": "Help to elevate the ribs",
+   "nerve": "Posterior rami of the thoracic spinal nerves",
+   "artery": "Posterior intercostal arteries",
+   "clinical": ""
+  },
+  "serratus_posterior_superior_muscle": {
+   "origin": "Ligamentum nuchae and spinous processes of C7-T3",
+   "insertion": "Upper borders of ribs 2-5",
+   "action": "Thought to help elevate the ribs",
+   "nerve": "Intercostal nerves (T2-T5)",
+   "artery": "Posterior intercostal arteries",
+   "clinical": ""
+  },
+  "serratus_posterior_inferior_muscle": {
+   "origin": "Spinous processes of T11-L2",
+   "insertion": "Lower borders of ribs 9-12",
+   "action": "Thought to help depress the ribs",
+   "nerve": "Intercostal nerves (T9-T11) and subcostal nerve (T12)",
+   "artery": "Posterior intercostal arteries",
+   "clinical": ""
+  },
+  "transversus_thoracis_muscle": {
+   "origin": "Posterior surface of the lower sternum and xiphoid process",
+   "insertion": "Inner surfaces of costal cartilages 2-6",
+   "action": "Weakly depresses the ribs",
+   "nerve": "Intercostal nerves",
+   "artery": "Internal thoracic artery",
+   "clinical": ""
+  },
+  "diaphragm": {
+   "origin": "Xiphoid process, lower six costal cartilages, and the lumbar vertebrae (crura)",
+   "insertion": "Central tendon of the diaphragm",
+   "action": "Main muscle of inspiration: it contracts and moves down",
+   "nerve": "Phrenic nerves (C3-C5)",
+   "artery": "Inferior phrenic artery, superior phrenic arteries, musculophrenic artery",
+   "clinical": ""
+  },
+  "stomach": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the coeliac plexus",
+   "artery": "Left gastric artery, splenic artery (short gastric and left gastro-omental branches), gastroduodenal artery (right gastro-omental branch), proper hepatic artery (right gastric branch)"
+  },
+  "duodenum": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Gastroduodenal artery (upper part), inferior pancreaticoduodenal artery (lower part)"
+  },
+  "jejunum": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Superior mesenteric artery (jejunal branches)"
+  },
+  "vermiform_appendix": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Appendicular artery"
+  },
+  "ascending_colon": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Ileocolic artery, right colic artery"
+  },
+  "transverse_colon": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Middle colic artery"
+  },
+  "descending_colon": {
+   "nerve": "Pelvic splanchnic nerves (parasympathetic, S2-S4); sympathetic fibres through the inferior mesenteric plexus",
+   "artery": "Left colic artery"
+  },
+  "sigmoid_colon": {
+   "nerve": "Pelvic splanchnic nerves (parasympathetic, S2-S4); sympathetic fibres through the inferior mesenteric plexus",
+   "artery": "Sigmoid arteries"
+  },
+  "liver": {
+   "nerve": "Hepatic plexus",
+   "artery": "Proper hepatic artery, hepatic portal vein (brings most of the blood, from the gut and spleen)"
+  },
+  "gallbladder": {
+   "nerve": "Hepatic plexus",
+   "artery": "Cystic artery"
+  },
+  "bile_duct": {
+   "nerve": "Hepatic plexus",
+   "artery": "Proper hepatic artery, gastroduodenal artery"
+  },
+  "pancreas": {
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the coeliac plexus",
+   "artery": "Splenic artery, gastroduodenal artery, inferior pancreaticoduodenal artery"
+  },
+  "spleen": {
+   "nerve": "Coeliac plexus",
+   "artery": "Splenic artery"
+  },
+  "right_atrium": {
+   "nerve": "Cardiac plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Right coronary artery"
+  },
+  "left_atrium": {
+   "nerve": "Cardiac plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Circumflex artery, right coronary artery"
+  },
+  "right_ventricle": {
+   "nerve": "Cardiac plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Right coronary artery, anterior interventricular artery"
+  },
+  "left_ventricle": {
+   "nerve": "Cardiac plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Anterior interventricular artery, circumflex artery, right coronary artery (inferior wall in most people)"
+  },
+  "superior_lobe_of_left_lung": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries (feed the lung tissue), left pulmonary artery (brings blood to be oxygenated)"
+  },
+  "inferior_lobe_of_left_lung": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries (feed the lung tissue), left pulmonary artery (brings blood to be oxygenated)"
+  },
+  "superior_lobe_of_right_lung": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries (feed the lung tissue), right pulmonary artery (brings blood to be oxygenated)"
+  },
+  "middle_lobe_of_right_lung": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries (feed the lung tissue), right pulmonary artery (brings blood to be oxygenated)"
+  },
+  "inferior_lobe_of_right_lung": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries (feed the lung tissue), right pulmonary artery (brings blood to be oxygenated)"
+  },
+  "left_main_bronchus": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries"
+  },
+  "right_main_bronchus": {
+   "nerve": "Pulmonary plexus (vagus nerves and sympathetic trunks)",
+   "artery": "Bronchial arteries"
+  },
+  "trachea": {
+   "nerve": "Recurrent laryngeal nerves and sympathetic trunks",
+   "artery": "Inferior thyroid artery, bronchial arteries"
   }
  }
 }
