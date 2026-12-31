@@ -3,9 +3,15 @@ import * as THREE from 'three';
 const RULES = [
   [/pulmonary_(artery|vein|trunk)/, null], // keep the model's colours: these arteries carry deoxygenated blood, these veins oxygenated
   [/tooth|teeth|enamel/, '#f2efe6'],
-  [/tendon|aponeurosis|retinaculum|ligament|fascia|raphe|linea_alba/, '#e6dcc6'],
+  [/tendon|aponeurosis|retinaculum|ligament|fascia|raphe|linea_alba|falx|tentorium/, '#e6dcc6'],
   [/cartilage/, '#d4dde0'],
-  [/artery|aorta|arteri|(coeliac|thyrocervical|costocervical)_trunk/, '#c23a34'],
+  [/^(cornea|sclera|vitreous)/, '#e8eef0'],
+  [/^iris/, '#6b4a2f'],
+  [/^retina/, '#d98a5a'],
+  [/^lens$/, '#cfe3ea'],
+  [/_sinus$/, '#4f62c9'],
+  [/^kidney/, '#8f4034'],
+  [/artery|aorta|arteri|branch_to_angular|(temporal|occipital)_branch$|striate_branches|(coeliac|thyrocervical|costocervical)_trunk/, '#c23a34'],
   [/vein|vena_cava|venous|sinus_of_dura/, '#4f62c9'],
   [/liver/, '#8a3b2e'],
   [/gallbladder|gall_bladder/, '#6f8f3c'],
@@ -20,8 +26,9 @@ const RULES = [
   [/lung/, '#e3a5a0'],
   [/trachea|bronch|larynx/, '#e8c9c0'],
   [/bladder/, '#d9a090'],
-  [/thyroid|suprarenal|thymus|pineal/, '#b0524a'],
-  [/gyrus|cerebell|corpus_callosum|thalamus|midbrain|pons|medulla_oblongata/, '#d8b4a6'],
+  [/thyroid|suprarenal|thymus|pineal|hypophysis/, '#b0524a'],
+  [/sulcus|sulci/, '#c79f90'],
+  [/gyrus|gyri|lobule|vermis|_pole$|insula|hippocamp|cerebell|corpus_callosum|thalamus|midbrain|pons|medulla_oblongata/, '#d8b4a6'],
 ];
 
 export function organTint(id) {

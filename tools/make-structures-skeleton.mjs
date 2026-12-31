@@ -8,6 +8,14 @@ import { prettyFromSlug } from './lib/util.mjs';
 import { inferSystem } from '../src/lib/systems.js';
 import { resolveLinks } from './lib/links.mjs';
 
+const detailsPaths = ['data-src/details.json', 'data-src/details-extra.json', 'data-src/details-phase1.json'].filter((p) => existsSync(p));
+const details = Object.assign({}, ...detailsPaths.map((p) => JSON.parse(readFileSync(p, 'utf8')).entries || {}));
+// a better name than the one made from the node name, when details give one
+const nameOf = (node) => {
+  const better = details[node.replace(/_[lrg]$/, '')]?.name;
+  return better ? better + (prettyFromSlug(node).match(/ \((left|right)\)$/)?.[0] ?? '') : prettyFromSlug(node);
+};
+
 const regions = JSON.parse(readFileSync('public/data/regions.json', 'utf8'));
 const path = 'public/data/structures.json';
 const data = JSON.parse(readFileSync(path, 'utf8'));
@@ -18,7 +26,7 @@ for (const r of regions.regions) {
     if (have.has(node)) continue;
     data.structures.push({
       id: node,
-      name_en: prettyFromSlug(node),
+      name_en: nameOf(node),
       name_la: '',
             system: inferSystem(node),
       region: r.id,
@@ -47,9 +55,7 @@ for (const s of data.structures) {
 if (filled) console.log(`Filled the system for ${filled} existing structure(s).`);
 // Fill the Attachments / Supply / clinical fields from data-src/details.json, ONLY where they are still empty.
 // Keys in details.json have no _l/_r/_g suffix, so one entry covers both sides.
-const detailsPaths = ['data-src/details.json', 'data-src/details-extra.json'].filter((p) => existsSync(p));
 if (detailsPaths.length) {
-  const details = Object.assign({}, ...detailsPaths.map((p) => JSON.parse(readFileSync(p, 'utf8')).entries || {}));
   let withDetails = 0;
   for (const s of data.structures) {
     const d = details[s.id.replace(/_[lrg]$/, '')];
@@ -61,6 +67,10 @@ if (detailsPaths.length) {
     }
     if (!s.supply && (d.nerve || d.artery)) {
       s.supply = { nerve: d.nerve || '', artery: d.artery || '' };
+      touched = true;
+    }
+    if (!s.summary && d.summary) {
+      s.summary = d.summary;
       touched = true;
     }
     if (!s.clinical_note && d.clinical) {

@@ -5,6 +5,7 @@
  *
  * Usage:
  *   node tools/build-models.mjs --input raw/body.glb --map data-src/region-map.json [--out public] [--low-ratio 0.35]
+ *   Add --extra raw/extra.glb to replace or add parts (made by tools/make-extra-models.py; it wins over the same names in --input).
  *   Add --only id1,id2 to build just those regions and keep every other built region as it is.
  *
  * Input expectations (see docs/GETTING-REAL-MODELS.md):
@@ -13,7 +14,7 @@
  */
 import { NodeIO, PropertyType } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { flatten, prune, meshopt, simplify, weld, dedup } from '@gltf-transform/functions';
+import { flatten, prune, meshopt, simplify, weld, dedup, mergeDocuments, unpartition } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,6 +23,7 @@ import * as THREE from 'three';
 
 const args = parseArgs(process.argv.slice(2));
 const input = args.input;
+const extra = args.extra;
 const mapPath = args.map || 'data-src/region-map.json';
 const outRoot = args.out || 'public';
 const lowRatio = Number(args['low-ratio'] ?? 0.35);
@@ -42,6 +44,10 @@ if (args.rotate) {
 
 if (!input || !existsSync(input)) {
   console.error(`Input GLB not found: ${input ?? '(missing --input)'}\nSee docs/GETTING-REAL-MODELS.md for how to export one from Blender.`);
+  process.exit(1);
+}
+if (extra && !existsSync(extra)) {
+  console.error(`Extra GLB not found: ${extra}. Make it with tools/make-extra-models.py (see specs/tech-stack.md).`);
   process.exit(1);
 }
 if (!(lowRatio > 0 && lowRatio <= 1)) {
@@ -87,7 +93,19 @@ async function prepare() {
     console.error(`Could not read ${input}: ${e.message}\nIf the file uses Draco compression, re-export it from Blender with Compression turned OFF (this pipeline applies its own meshopt compression).`);
     process.exit(1);
   }
-  await doc.transform(flatten());
+  const extraSlugs = new Set();
+  if (extra) {
+    const more = await io.read(extra);
+    for (const n of more.getRoot().listNodes()) if (n.getMesh()) extraSlugs.add(slugify(n.getName()));
+    for (const n of doc.getRoot().listNodes()) if (n.getMesh() && extraSlugs.has(slugify(n.getName()))) n.setMesh(null);
+    mergeDocuments(doc, more);
+    const [scene, ...others] = doc.getRoot().listScenes();
+    for (const o of others) {
+      for (const child of o.listChildren()) scene.addChild(child);
+      o.dispose();
+    }
+  }
+  await doc.transform(flatten(), ...(extra ? [unpartition()] : []));
   if (rotation) {
     for (const node of doc.getRoot().listNodes()) {
       const m = new THREE.Matrix4().compose(
@@ -111,7 +129,7 @@ async function prepare() {
     const slug = uniqueName(slugify(orig), used);
     node.setName(slug);
     node.setExtras({ ...(node.getExtras() || {}), orig_name: orig });
-    nodes.push({ node, slug, orig });
+    nodes.push({ node, slug, orig, fromExtra: extraSlugs.has(slug) });
   }
   return { doc, nodes };
 }
@@ -127,8 +145,8 @@ const excluded = [];
 const assignment = new Map(); // slug -> region id
 const unassigned = [];
 const conflicts = [];
-for (const { slug, orig } of probe.nodes) {
-  if (excludeRes.some((re) => re.test(slug))) {
+for (const { slug, orig, fromExtra } of probe.nodes) {
+  if (!fromExtra && excludeRes.some((re) => re.test(slug))) {
     excluded.push({ node: slug, orig_name: orig, reason: 'matched excludeNodePatterns' });
     continue;
   }
@@ -175,6 +193,7 @@ for (const r of regionDefs) {
       if (!members.includes(slug) || (quality === 'lite' && liteOmitted.includes(slug))) node.dispose();
     }
     const steps = keepMaterials ? [prune()] : [flattenMaterials, dedup({ propertyTypes: [PropertyType.MATERIAL] }), prune()];
+    if (quality === 'high' && r.highRatio) steps.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: r.highRatio, error: 0.001 }));
     if (quality === 'low') steps.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: r.lowRatio ?? lowRatio, error: 0.01 }));
     if (quality === 'lite') steps.push(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: r.liteRatio ?? liteRatio, error: 0.02 }));
     steps.push(meshopt({ encoder: MeshoptEncoder, level: quality === 'high' ? 'medium' : 'high' }));

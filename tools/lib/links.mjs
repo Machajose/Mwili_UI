@@ -28,6 +28,14 @@ const ALIASES = [
   [/supraorbital artery/, ['supra_orbital_artery']],
   [/profunda brachii artery/, ['deep_brachial_artery']],
   [/thoracoacromial trunk/, ['thoraco_acromial_artery']],
+  [/middle cerebral artery/, ['middle_cerebral_artery_m3_segment']],
+  [/lenticulostriate arteries/, ['proximal_lateral_striate_branches', 'distal_lateral_striate_branches']],
+  [/pontine branches/, ['lateral_pontine_branches_of_basilar_artery', 'medial_pontine_branches_of_basilar_artery']],
+  [/(superior rectal|superior anorectal) artery/, ['superior_anorectal_artery']],
+  [/oculomotor nerve/, ['oculomotor_nerve_iii']],
+  [/trochlear nerve/, ['trochlear_nerve_iv']],
+  [/abducens nerve/, ['abducens_nerve_vi']],
+  [/optic nerve/, ['optic_nerve_ii']],
   [/circumflex artery/, ['circumflex_artery_of_heart']],
 ];
 
@@ -45,6 +53,13 @@ const PARENTS = [
   [/(anterior interosseous artery)/, 'common_interosseous_artery'],
   [/(cystic artery)/, 'proper_hepatic_artery'],
   [/(bronchial arteries)/, 'thoracic_aorta'],
+  [/(oesophageal branches) of the thoracic aorta/, 'thoracic_aorta'],
+  [/(superior hypophysial artery|inferior hypophysial artery|anterior choroidal artery)/, 'internal_carotid_artery'],
+  [/(posterior choroidal arteries|thalamoperforating arteries|quadrigeminal artery)/, 'posterior_cerebral_artery'],
+  [/(middle rectal artery|inferior vesical artery|artery to the ductus deferens|superior vesical artery)/, 'anterior_division_of_internal_iliac_artery'],
+  [/(inferior rectal artery|artery of the bulb of the penis)/, 'internal_pudendal_artery'],
+  [/(anterior tympanic artery|deep auricular artery)/, 'maxillary_artery'],
+  [/(muscular branches) of the ophthalmic artery/, 'ophthalmic_artery'],
 ];
 
 const LEAD = /^(deep branch of the|superficial branch of the|recurrent branch of the|superficial palmar branch of the|small lateral part by the|muscular branches of the|clavicular branch of the|deltoid branch of the)\s+/;
@@ -92,7 +107,7 @@ export function resolveLinks(id, supply, knownIds) {
     for (const name of namesFromText(rest)) {
       if (knownIds.has(name) && wantSystem(name)) found.push(name);
       for (const sd of sides) {
-        const cand = `${name}_${sd}`;
+        const cand = [`${name}_${sd}`, `${sd === 'l' ? 'left' : 'right'}_${name}`].find((c) => knownIds.has(c)) ?? `${name}_${sd}`;
         if (knownIds.has(cand) && wantSystem(cand)) found.push(cand);
         else if (knownIds.has(`${name}_g`) && wantSystem(`${name}_g`)) found.push(`${name}_g`);
       }
@@ -109,7 +124,7 @@ export function resolveLinks(id, supply, knownIds) {
   };
   const links = {
     nerves: pick(supply?.nerve, (c) => /nerve|plexus/.test(baseOf(c))),
-    arteries: pick(supply?.artery, (c) => /arter|trunk|aorta|_arch|portal_vein/.test(baseOf(c))),
+    arteries: pick(supply?.artery, (c) => /arter|striate|trunk|aorta|_arch|portal_vein/.test(baseOf(c))),
   };
   return Object.keys(via).length ? { ...links, via } : links;
 }

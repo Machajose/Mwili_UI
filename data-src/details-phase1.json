@@ -1,0 +1,1077 @@
+{
+ "_note": "Drafts for the regions of Phase 1 (trunk, brain, eye and ear, urogenital and endocrine) and the rest of the bowel. Written from general textbook knowledge; NOT reviewed by a lecturer.",
+ "entries": {
+  "external_abdominal_oblique_muscle": {
+   "origin": "Outer surfaces of ribs 5-12",
+   "insertion": "Linea alba, pubic tubercle and anterior half of the iliac crest",
+   "action": "Flexes the trunk, bends it to the same side and turns it to the opposite side; compresses the abdomen",
+   "nerve": "Thoraco-abdominal nerves (T7-T11), subcostal nerve (T12)",
+   "artery": "Posterior intercostal arteries, subcostal artery, lumbar arteries",
+   "clinical": "Its lower free edge forms the inguinal ligament. The superficial inguinal ring is an opening in its aponeurosis."
+  },
+  "internal_abdominal_oblique_muscle": {
+   "origin": "Thoracolumbar fascia, anterior two thirds of the iliac crest, lateral inguinal ligament",
+   "insertion": "Ribs 10-12, linea alba, pecten pubis through the conjoint tendon",
+   "action": "Flexes the trunk, bends and turns it to the same side; compresses the abdomen",
+   "nerve": "Thoraco-abdominal nerves (T7-T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)",
+   "artery": "Posterior intercostal arteries, subcostal artery, lumbar arteries",
+   "clinical": "With transversus abdominis it forms the conjoint tendon behind the superficial inguinal ring. Weakness here favours a direct inguinal hernia."
+  },
+  "transversus_abdominis_muscle": {
+   "origin": "Costal cartilages 7-12, thoracolumbar fascia, iliac crest, lateral inguinal ligament",
+   "insertion": "Linea alba, pubic crest and pecten pubis through the conjoint tendon",
+   "action": "Compresses and supports the abdominal contents",
+   "nerve": "Thoraco-abdominal nerves (T7-T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)",
+   "artery": "Posterior intercostal arteries, subcostal artery, lumbar arteries, inferior epigastric artery",
+   "clinical": "The nerves of the abdominal wall run between this muscle and the internal oblique: the target of a TAP block."
+  },
+  "rectus_abdominis_muscle": {
+   "origin": "Pubic symphysis and pubic crest",
+   "insertion": "Xiphoid process and costal cartilages 5-7",
+   "action": "Flexes the trunk; compresses the abdomen; tilts the pelvis back",
+   "nerve": "Thoraco-abdominal nerves (T7-T11), subcostal nerve (T12)",
+   "artery": "Superior epigastric artery, inferior epigastric artery",
+   "clinical": "Separation of the two muscles at the linea alba (diastasis recti) is common in pregnancy."
+  },
+  "pyramidalis_muscle": {
+   "origin": "Front of the pubis",
+   "insertion": "Linea alba",
+   "action": "Tenses the linea alba",
+   "nerve": "Subcostal nerve (T12)",
+   "artery": "Inferior epigastric artery",
+   "clinical": "Absent in some people."
+  },
+  "linea_alba": {
+   "summary": "A midline band of fused aponeuroses between the two rectus muscles, from the xiphoid process to the pubic symphysis.",
+   "artery": "Superior epigastric artery, inferior epigastric artery",
+   "clinical": "It has few blood vessels, so a midline incision bleeds little but heals more slowly."
+  },
+  "quadratus_lumborum_muscle": {
+   "origin": "Iliolumbar ligament and iliac crest",
+   "insertion": "Twelfth rib and lumbar transverse processes",
+   "action": "Bends the trunk to the same side; steadies the twelfth rib in breathing",
+   "nerve": "Subcostal nerve (T12) and anterior rami of L1-L4",
+   "artery": "Lumbar arteries, iliolumbar artery",
+   "clinical": "A common source of low back pain."
+  },
+  "iliocostalis_lumborum_muscle": {
+   "origin": "Sacrum, iliac crest and thoracolumbar fascia",
+   "insertion": "Angles of the lower six ribs",
+   "action": "Both sides extend the spine; one side bends it",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries, lumbar arteries"
+  },
+  "iliocostalis_thoracis_muscle": {
+   "origin": "Angles of the lower six ribs",
+   "insertion": "Angles of the upper six ribs and the transverse process of C7",
+   "action": "Both sides extend the spine; one side bends it",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries"
+  },
+  "iliocostalis_colli_muscle": {
+   "origin": "Angles of ribs 3-6",
+   "insertion": "Transverse processes of C4-C6",
+   "action": "Extends the neck and bends it to the same side",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery"
+  },
+  "longissimus_thoracis_muscle": {
+   "origin": "Sacrum, lumbar spinous and transverse processes",
+   "insertion": "Thoracic transverse processes and the lower ribs",
+   "action": "Both sides extend the spine; one side bends it",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries, lumbar arteries"
+  },
+  "longissimus_colli_muscle": {
+   "origin": "Transverse processes of T1-T5",
+   "insertion": "Transverse processes of C2-C6",
+   "action": "Extends the neck and bends it to the same side",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery"
+  },
+  "longissimus_capitis_muscle": {
+   "origin": "Transverse processes of the upper thoracic and articular processes of the lower cervical vertebrae",
+   "insertion": "Mastoid process",
+   "action": "Extends the head and turns the face to the same side",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery, occipital artery"
+  },
+  "spinalis_thoracis_muscle": {
+   "origin": "Spinous processes of T11-L2",
+   "insertion": "Spinous processes of the upper thoracic vertebrae",
+   "action": "Extends the spine",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries"
+  },
+  "spinalis_colli_muscle": {
+   "origin": "Spinous processes of C7-T2 and the nuchal ligament",
+   "insertion": "Spinous processes of C2-C4",
+   "action": "Extends the neck",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery"
+  },
+  "spinalis_capitis_muscle": {
+   "origin": "Blends with semispinalis capitis",
+   "insertion": "Occipital bone, with semispinalis capitis",
+   "action": "Extends the head",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery",
+   "clinical": "Often poorly developed."
+  },
+  "semispinalis_thoracis_muscle": {
+   "origin": "Transverse processes of T6-T10",
+   "insertion": "Spinous processes of C6-T4",
+   "action": "Extends the spine and turns it to the opposite side",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries"
+  },
+  "semispinalis_colli_muscle": {
+   "origin": "Transverse processes of T1-T6",
+   "insertion": "Spinous processes of C2-C5",
+   "action": "Extends the neck and turns it to the opposite side",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery"
+  },
+  "splenius_colli_muscle": {
+   "origin": "Spinous processes of T3-T6",
+   "insertion": "Transverse processes of C1-C3",
+   "action": "Extends the neck and turns the head to the same side",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery, occipital artery"
+  },
+  "multifidus_lumborum_muscle": {
+   "origin": "Sacrum, posterior superior iliac spine and lumbar mammillary processes",
+   "insertion": "Spinous processes two to four vertebrae above",
+   "action": "Steadies the lumbar spine",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Lumbar arteries",
+   "clinical": "It wastes away in long-standing low back pain."
+  },
+  "multifidus_thoracis_muscle": {
+   "origin": "Thoracic transverse processes",
+   "insertion": "Spinous processes two to four vertebrae above",
+   "action": "Steadies the thoracic spine",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries"
+  },
+  "multifidus_colli_muscle": {
+   "origin": "Articular processes of C4-C7",
+   "insertion": "Spinous processes two to four vertebrae above",
+   "action": "Steadies the neck",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery"
+  },
+  "rotatores": {
+   "origin": "Transverse processes",
+   "insertion": "Spinous process or lamina one or two vertebrae above",
+   "action": "Steady the spine and sense its position",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries"
+  },
+  "interspinales_lumborum_muscles": {
+   "origin": "Lumbar spinous processes",
+   "insertion": "The spinous process above",
+   "action": "Help extend the spine",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Lumbar arteries"
+  },
+  "interspinales_thoracis_muscles": {
+   "origin": "Thoracic spinous processes",
+   "insertion": "The spinous process above",
+   "action": "Help extend the spine",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Posterior intercostal arteries"
+  },
+  "interspinales_colli_muscles": {
+   "origin": "Cervical spinous processes",
+   "insertion": "The spinous process above",
+   "action": "Help extend the neck",
+   "nerve": "Posterior rami of the spinal nerves",
+   "artery": "Deep cervical artery"
+  },
+  "rectus_posterior_major_capitis_muscle": {
+   "origin": "Spinous process of the axis (C2)",
+   "insertion": "Lateral part of the inferior nuchal line",
+   "action": "Extends the head and turns it to the same side",
+   "nerve": "Suboccipital nerve (posterior ramus of C1)",
+   "artery": "Vertebral artery, occipital artery",
+   "clinical": "Forms the medial border of the suboccipital triangle."
+  },
+  "rectus_posterior_minor_capitis_muscle": {
+   "origin": "Posterior tubercle of the atlas (C1)",
+   "insertion": "Medial part of the inferior nuchal line",
+   "action": "Extends the head",
+   "nerve": "Suboccipital nerve (posterior ramus of C1)",
+   "artery": "Vertebral artery, occipital artery"
+  },
+  "obliquus_inferior_capitis_muscle": {
+   "origin": "Spinous process of the axis (C2)",
+   "insertion": "Transverse process of the atlas (C1)",
+   "action": "Turns the head to the same side",
+   "nerve": "Suboccipital nerve (posterior ramus of C1)",
+   "artery": "Vertebral artery, occipital artery"
+  },
+  "obliquus_superior_capitis_muscle": {
+   "origin": "Transverse process of the atlas (C1)",
+   "insertion": "Occipital bone between the nuchal lines",
+   "action": "Extends the head and bends it to the same side",
+   "nerve": "Suboccipital nerve (posterior ramus of C1)",
+   "artery": "Vertebral artery, occipital artery"
+  },
+  "pubococcygeus_muscle": {
+   "origin": "Back of the pubis",
+   "insertion": "Anococcygeal body and coccyx",
+   "action": "Supports the pelvic organs; helps hold urine and stool",
+   "nerve": "Nerve to levator ani (S4), pudendal nerve (S2-S4)",
+   "artery": "Inferior gluteal artery, internal pudendal artery",
+   "clinical": "Can be damaged in childbirth, which may lead to prolapse or incontinence. Trained by pelvic floor exercises."
+  },
+  "pubo_analis_muscle": {
+   "origin": "Back of the pubis",
+   "insertion": "Wall of the anal canal",
+   "action": "Lifts the anal canal",
+   "nerve": "Nerve to levator ani (S4), pudendal nerve (S2-S4)",
+   "artery": "Inferior gluteal artery, internal pudendal artery"
+  },
+  "iliococcygeus_muscle": {
+   "origin": "Tendinous arch of the obturator fascia and ischial spine",
+   "insertion": "Coccyx and anococcygeal body",
+   "action": "Lifts and supports the pelvic floor",
+   "nerve": "Nerve to levator ani (S4), pudendal nerve (S2-S4)",
+   "artery": "Inferior gluteal artery, internal pudendal artery"
+  },
+  "coccygeus_muscle": {
+   "origin": "Ischial spine",
+   "insertion": "Lateral edges of the coccyx and lower sacrum",
+   "action": "Supports the pelvic floor; pulls the coccyx forward",
+   "nerve": "Anterior rami of S4-S5",
+   "artery": "Inferior gluteal artery"
+  },
+  "external_anal_sphincter": {
+   "origin": "Perineal body",
+   "insertion": "Anococcygeal body and coccyx",
+   "action": "Closes the anal canal; under voluntary control",
+   "nerve": "Inferior rectal branch of the pudendal nerve (S2-S4)",
+   "artery": "Inferior rectal artery",
+   "clinical": "Its tears in childbirth can cause faecal incontinence."
+  },
+  "precentral_gyrus": {
+   "summary": "The primary motor cortex: it starts voluntary movement on the opposite side of the body.",
+   "artery": "Middle cerebral artery, anterior cerebral artery",
+   "clinical": "The leg area is on the medial side (anterior cerebral artery); face and arm are lateral (middle cerebral artery). So the site of a stroke decides which part is weak."
+  },
+  "postcentral_gyrus": {
+   "summary": "The primary sensory cortex: touch, position, pain and temperature from the opposite side of the body.",
+   "artery": "Middle cerebral artery, anterior cerebral artery",
+   "clinical": "Damage causes loss of sensation on the opposite side."
+  },
+  "paracentral_gyrus_and_sulcus": {
+   "summary": "The medial part of the motor and sensory cortex: the leg and foot of the opposite side.",
+   "artery": "Anterior cerebral artery",
+   "clinical": "An anterior cerebral artery stroke weakens the opposite leg more than the arm."
+  },
+  "paracentral_sulcus": {
+   "summary": "The medial part of the motor and sensory cortex: the leg and foot of the opposite side.",
+   "artery": "Anterior cerebral artery",
+   "clinical": "An anterior cerebral artery stroke weakens the opposite leg more than the arm."
+  },
+  "superior_frontal_gyrus": {
+   "summary": "Planning of movement, attention and working memory.",
+   "artery": "Anterior cerebral artery, middle cerebral artery"
+  },
+  "middle_frontal_gyrus": {
+   "summary": "Planning, attention and eye movements to the opposite side (frontal eye field).",
+   "artery": "Middle cerebral artery",
+   "clinical": "After a stroke here the eyes look towards the damaged side."
+  },
+  "opercular_part_of_inferior_frontal_gyrus": {
+   "summary": "On the dominant side (usually left) this is part of Broca's area, for producing speech.",
+   "artery": "Middle cerebral artery",
+   "clinical": "Damage on the dominant side causes Broca's aphasia: slow, broken speech with good understanding."
+  },
+  "triangular_part_of_inferior_frontal_gyrus": {
+   "summary": "On the dominant side (usually left) this is part of Broca's area, for producing speech.",
+   "artery": "Middle cerebral artery",
+   "clinical": "Damage on the dominant side causes Broca's aphasia: slow, broken speech with good understanding."
+  },
+  "orbital_part_of_inferior_frontal_gyrus": {
+   "summary": "Part of the orbitofrontal cortex: judgement, reward and social behaviour.",
+   "artery": "Anterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can change personality and remove inhibitions."
+  },
+  "orbital_gyri": {
+   "summary": "Part of the orbitofrontal cortex: judgement, reward and social behaviour.",
+   "artery": "Anterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can change personality and remove inhibitions."
+  },
+  "orbital_gyri_frontomarginal_gyrus_and_sulcus": {
+   "summary": "Part of the orbitofrontal cortex: judgement, reward and social behaviour.",
+   "artery": "Anterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can change personality and remove inhibitions.",
+   "name": "Frontomarginal gyrus and sulcus"
+  },
+  "orbital_sulci_h_shaped_orbital_sulci": {
+   "summary": "Part of the orbitofrontal cortex: judgement, reward and social behaviour.",
+   "artery": "Anterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can change personality and remove inhibitions.",
+   "name": "Orbital sulci (H-shaped)"
+  },
+  "orbital_sulci_lateral_orbital_sulcus": {
+   "summary": "Part of the orbitofrontal cortex: judgement, reward and social behaviour.",
+   "artery": "Anterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can change personality and remove inhibitions.",
+   "name": "Lateral orbital sulcus"
+  },
+  "straight_gyrus_gyrus_rectus": {
+   "summary": "On the underside of the frontal lobe; the olfactory tract runs beside it.",
+   "artery": "Anterior cerebral artery",
+   "name": "Straight gyrus (gyrus rectus)"
+  },
+  "olfactory_sulcus": {
+   "summary": "On the underside of the frontal lobe; the olfactory tract runs beside it.",
+   "artery": "Anterior cerebral artery"
+  },
+  "transverse_frontopolar_gyrus_and_sulcus": {
+   "summary": "The front tip of the frontal lobe: planning and decisions.",
+   "artery": "Anterior cerebral artery"
+  },
+  "inferior_frontal_sulcus": {
+   "summary": "A groove of the frontal lobe.",
+   "artery": "Middle cerebral artery"
+  },
+  "precentral_sulcus_inferior_part": {
+   "summary": "A groove of the frontal lobe.",
+   "artery": "Middle cerebral artery",
+   "name": "Precentral sulcus, inferior part"
+  },
+  "precentral_sulcus_superior_part": {
+   "summary": "A groove of the frontal lobe.",
+   "artery": "Middle cerebral artery",
+   "name": "Precentral sulcus, superior part"
+  },
+  "superior_frontal_sulcus": {
+   "summary": "A groove of the frontal lobe.",
+   "artery": "Middle cerebral artery"
+  },
+  "central_sulcus": {
+   "summary": "Separates the frontal lobe (motor cortex in front) from the parietal lobe (sensory cortex behind).",
+   "artery": "Middle cerebral artery"
+  },
+  "postcentral_sulcus": {
+   "summary": "A groove of the parietal lobe.",
+   "artery": "Middle cerebral artery"
+  },
+  "intraparietal_sulcus": {
+   "summary": "A groove of the parietal lobe.",
+   "artery": "Middle cerebral artery"
+  },
+  "sulcus_interm_prim_jensen": {
+   "summary": "A groove of the parietal lobe.",
+   "artery": "Middle cerebral artery",
+   "name": "Intermediate sulcus (of Jensen)"
+  },
+  "superior_parietal_lobule": {
+   "summary": "Combines touch, position and vision to guide movement.",
+   "artery": "Middle cerebral artery, anterior cerebral artery"
+  },
+  "supramarginal_gyrus": {
+   "summary": "Part of the inferior parietal lobule: language, and touch and space.",
+   "artery": "Middle cerebral artery",
+   "clinical": "Damage on the non-dominant side can cause neglect of the opposite side."
+  },
+  "angular_gyrus": {
+   "summary": "Part of the inferior parietal lobule: reading, writing and numbers.",
+   "artery": "Middle cerebral artery",
+   "clinical": "Damage on the dominant side can cause Gerstmann syndrome: trouble with writing, sums, naming fingers and telling left from right."
+  },
+  "subparietal_sulcus": {
+   "summary": "A groove on the medial side, below the precuneus.",
+   "artery": "Anterior cerebral artery"
+  },
+  "parieto_occipital_sulcus": {
+   "summary": "Separates the parietal from the occipital lobe on the medial side.",
+   "artery": "Posterior cerebral artery"
+  },
+  "superior_temporal_gyrus_lateral_part": {
+   "summary": "Hearing and language. Its back part on the dominant side is Wernicke's area, for understanding speech.",
+   "artery": "Middle cerebral artery",
+   "clinical": "Damage on the dominant side causes Wernicke's aphasia: fluent speech without meaning.",
+   "name": "Superior temporal gyrus, lateral part"
+  },
+  "transverse_temporal_gyri": {
+   "summary": "Heschl's gyri: the primary auditory cortex.",
+   "artery": "Middle cerebral artery"
+  },
+  "middle_temporal_gyrus": {
+   "summary": "Part of the temporal lobe: word meaning, and recognising what is seen and heard.",
+   "artery": "Middle cerebral artery"
+  },
+  "superior_temporal_sulcus": {
+   "summary": "Part of the temporal lobe: word meaning, and recognising what is seen and heard.",
+   "artery": "Middle cerebral artery"
+  },
+  "inferior_temporal_sulcus": {
+   "summary": "Part of the temporal lobe: word meaning, and recognising what is seen and heard.",
+   "artery": "Middle cerebral artery"
+  },
+  "inferior_temporal_gyrus": {
+   "summary": "Recognition of objects, faces and written words.",
+   "artery": "Posterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can cause failure to recognise faces (prosopagnosia)."
+  },
+  "lateral_occipitotemporal_gyrus": {
+   "summary": "Recognition of objects, faces and written words.",
+   "artery": "Posterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can cause failure to recognise faces (prosopagnosia).",
+   "name": "Fusiform gyrus (lateral occipitotemporal)"
+  },
+  "occipitotemporal_sulcus_lateral_part": {
+   "summary": "Recognition of objects, faces and written words.",
+   "artery": "Posterior cerebral artery, middle cerebral artery",
+   "clinical": "Damage can cause failure to recognise faces (prosopagnosia).",
+   "name": "Lateral occipitotemporal sulcus"
+  },
+  "medial_occipitotemporal_gyrus_parahippocampal": {
+   "summary": "Beside the hippocampus: memory of places and scenes.",
+   "artery": "Posterior cerebral artery",
+   "name": "Parahippocampal gyrus"
+  },
+  "collateral_sulcus": {
+   "summary": "Beside the hippocampus: memory of places and scenes.",
+   "artery": "Posterior cerebral artery"
+  },
+  "posterior_transverse_collateral_sulcus": {
+   "summary": "Beside the hippocampus: memory of places and scenes.",
+   "artery": "Posterior cerebral artery"
+  },
+  "temporal_pole": {
+   "summary": "The front tip of the temporal lobe: linked to emotion and the meaning of words.",
+   "artery": "Middle cerebral artery, posterior cerebral artery"
+  },
+  "hippocampus": {
+   "summary": "Forms new memories.",
+   "artery": "Posterior cerebral artery, anterior choroidal artery",
+   "clinical": "One of the first areas damaged in Alzheimer's disease; very sensitive to lack of oxygen."
+  },
+  "amygdaloid_body": {
+   "summary": "Emotion, especially fear.",
+   "artery": "Anterior choroidal artery, middle cerebral artery",
+   "clinical": "Damage on both sides can cause Klüver-Bucy syndrome.",
+   "name": "Amygdala"
+  },
+  "insula_subcentral_gyrus_and_ant_and_post_sulci": {
+   "summary": "The insula lies hidden in the lateral sulcus: taste, pain and feelings from inside the body. This part also includes the small gyrus below the central sulcus.",
+   "artery": "Middle cerebral artery",
+   "name": "Insula and subcentral gyrus"
+  },
+  "circular_sulcus_of_insula": {
+   "summary": "The insula lies hidden in the lateral sulcus: taste, pain and feelings from inside the body. This part also includes the small gyrus below the central sulcus.",
+   "artery": "Middle cerebral artery"
+  },
+  "cingulate_gyrus_and_sulcus_middle_anterior_part": {
+   "summary": "Part of the limbic system: emotion, attention and motivation.",
+   "artery": "Anterior cerebral artery",
+   "name": "Cingulate gyrus and sulcus, middle-anterior part"
+  },
+  "cingulate_gyrus_and_sulcus_middle_posterior_part": {
+   "summary": "Part of the limbic system: emotion, attention and motivation.",
+   "artery": "Anterior cerebral artery",
+   "name": "Cingulate gyrus and sulcus, middle-posterior part"
+  },
+  "cingulate_sulcus_marginal_part": {
+   "summary": "Part of the limbic system: emotion, attention and motivation.",
+   "artery": "Anterior cerebral artery",
+   "name": "Cingulate sulcus, marginal part"
+  },
+  "cingulate_gyrus_and_sulcus_posterior_dorsal_part": {
+   "summary": "The back of the cingulate gyrus: memory and awareness of oneself.",
+   "artery": "Anterior cerebral artery, posterior cerebral artery",
+   "name": "Cingulate gyrus, posterior-dorsal part"
+  },
+  "cingulate_gyrus_posteroventral_part": {
+   "summary": "The back of the cingulate gyrus: memory and awareness of oneself.",
+   "artery": "Anterior cerebral artery, posterior cerebral artery",
+   "name": "Cingulate gyrus, posterior-ventral part (isthmus)"
+  },
+  "calcarine_sulcus": {
+   "summary": "The primary visual cortex lies along its banks; it sees the opposite half of the visual field.",
+   "artery": "Posterior cerebral artery",
+   "clinical": "A posterior cerebral artery stroke causes loss of the opposite half of vision, often sparing the centre (macular sparing)."
+  },
+  "lingual_gyrus": {
+   "summary": "Below the calcarine sulcus: the upper part of the opposite visual field.",
+   "artery": "Posterior cerebral artery"
+  },
+  "occipital_pole": {
+   "summary": "The back tip of the brain: central (macular) vision.",
+   "artery": "Posterior cerebral artery, middle cerebral artery",
+   "clinical": "Its double blood supply helps explain macular sparing."
+  },
+  "inferior_occipital_gyrus_and_sulcus": {
+   "summary": "Visual association cortex: makes sense of what is seen.",
+   "artery": "Posterior cerebral artery, middle cerebral artery"
+  },
+  "lateral_occipital_gyrus_middle_occipital_gyrus": {
+   "summary": "Visual association cortex: makes sense of what is seen.",
+   "artery": "Posterior cerebral artery, middle cerebral artery",
+   "name": "Middle (lateral) occipital gyrus"
+  },
+  "superior_occipital_gyri": {
+   "summary": "Visual association cortex: makes sense of what is seen.",
+   "artery": "Posterior cerebral artery, middle cerebral artery"
+  },
+  "anterior_occipital_sulcus": {
+   "summary": "Visual association cortex: makes sense of what is seen.",
+   "artery": "Posterior cerebral artery, middle cerebral artery"
+  },
+  "lunate_sulcus": {
+   "summary": "Visual association cortex: makes sense of what is seen.",
+   "artery": "Posterior cerebral artery, middle cerebral artery"
+  },
+  "transverse_occipital_sulcus": {
+   "summary": "Visual association cortex: makes sense of what is seen.",
+   "artery": "Posterior cerebral artery, middle cerebral artery"
+  },
+  "corpus_callosum": {
+   "summary": "The largest bundle of fibres joining the two halves of the brain.",
+   "artery": "Anterior cerebral artery, posterior cerebral artery",
+   "clinical": "It may be cut to treat severe epilepsy."
+  },
+  "anterior_commissure": {
+   "summary": "Fibres joining the two temporal lobes.",
+   "artery": "Anterior cerebral artery"
+  },
+  "posterior_commissure": {
+   "summary": "Fibres crossing behind the midbrain; part of the pupil light reflex.",
+   "artery": "Posterior cerebral artery"
+  },
+  "hippocampal_commissure": {
+   "summary": "Carries fibres from the hippocampus to the hypothalamus: memory.",
+   "artery": "Anterior cerebral artery, posterior cerebral artery"
+  },
+  "fornix": {
+   "summary": "Carries fibres from the hippocampus to the hypothalamus: memory.",
+   "artery": "Anterior cerebral artery, posterior cerebral artery"
+  },
+  "septum_pellucidum": {
+   "summary": "A thin double sheet between the front horns of the two lateral ventricles.",
+   "artery": "Anterior cerebral artery"
+  },
+  "caudate_nucleus": {
+   "summary": "Part of the basal ganglia: planning and control of movement.",
+   "artery": "Lenticulostriate arteries, anterior cerebral artery",
+   "clinical": "It shrinks in Huntington's disease."
+  },
+  "putamen": {
+   "summary": "Part of the basal ganglia: control of learned movement. With the globus pallidus it forms the lentiform nucleus.",
+   "artery": "Lenticulostriate arteries",
+   "clinical": "The commonest site of bleeding caused by high blood pressure."
+  },
+  "globus_pallidus": {
+   "summary": "The main output of the basal ganglia: control of movement.",
+   "artery": "Lenticulostriate arteries, anterior choroidal artery",
+   "clinical": "A target of deep brain stimulation in Parkinson's disease."
+  },
+  "thalamus": {
+   "summary": "The relay station for nearly all sensation on its way to the cortex.",
+   "artery": "Posterior cerebral artery, thalamoperforating arteries",
+   "clinical": "A small stroke here can cause complete loss of sensation on the opposite side."
+  },
+  "hypothalamus": {
+   "summary": "Controls hormones, temperature, hunger, thirst and sleep.",
+   "artery": "Anterior cerebral artery, posterior communicating artery"
+  },
+  "red_nucleus": {
+   "summary": "A motor nucleus of the midbrain.",
+   "artery": "Posterior cerebral artery"
+  },
+  "midbrain": {
+   "summary": "The top of the brainstem: eye movements, and the motor fibres in its peduncles.",
+   "artery": "Posterior cerebral artery, basilar artery",
+   "clinical": "Pressure from a swelling brain (uncal herniation) stretches the oculomotor nerve: a wide, fixed pupil."
+  },
+  "superior_colliculus": {
+   "summary": "Turns the eyes and head towards things seen.",
+   "artery": "Posterior cerebral artery, quadrigeminal artery"
+  },
+  "inferior_colliculus": {
+   "summary": "A relay on the hearing pathway.",
+   "artery": "Superior cerebellar artery, quadrigeminal artery"
+  },
+  "pons": {
+   "summary": "The middle of the brainstem: links the cerebrum and cerebellum; nuclei of cranial nerves V to VIII.",
+   "artery": "Basilar artery, pontine branches",
+   "clinical": "A bleed or a blocked basilar artery can cause locked-in syndrome."
+  },
+  "medulla_oblongata": {
+   "summary": "The bottom of the brainstem: centres for breathing, heart rate and blood pressure.",
+   "artery": "Vertebral artery, anterior spinal artery, posterior inferior cerebellar artery",
+   "clinical": "A blocked posterior inferior cerebellar or vertebral artery causes lateral medullary (Wallenberg) syndrome."
+  },
+  "anterior_quadrangular_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "posterior_quadrangular_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "superior_semilunar_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "wing_of_central_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "central_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "lingula_of_cerebellum": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "folium_of_vermis": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Superior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "inferior_semilunar_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "gracile_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "biventral_lobule": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "tuber_of_vermis": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "pyramis_of_vermis": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "uvula_of_vermis": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "nodule_of_vermis": {
+   "summary": "Part of the cerebellum: balance, posture and smooth, accurate movement.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "tonsil_of_cerebellum": {
+   "summary": "The lowest part of each cerebellar hemisphere, just above the foramen magnum.",
+   "artery": "Posterior inferior cerebellar artery",
+   "clinical": "Raised pressure can push the tonsils through the foramen magnum and stop breathing (tonsillar herniation). This is why a lumbar puncture is avoided when pressure is high."
+  },
+  "peduncle_of_flocculus": {
+   "summary": "Joins the flocculus to the cerebellum: balance and steady gaze.",
+   "artery": "Anterior inferior cerebellar artery",
+   "clinical": "Cerebellar damage causes clumsiness on the SAME side of the body."
+  },
+  "superior_cerebellar_peduncle": {
+   "summary": "The main output of the cerebellum, to the midbrain.",
+   "artery": "Superior cerebellar artery"
+  },
+  "lateral_ventricle": {
+   "summary": "One of the spaces in the brain filled with cerebrospinal fluid.",
+   "clinical": "Blocked flow of the fluid enlarges the ventricles (hydrocephalus)."
+  },
+  "third_ventricle": {
+   "summary": "One of the spaces in the brain filled with cerebrospinal fluid.",
+   "clinical": "Blocked flow of the fluid enlarges the ventricles (hydrocephalus)."
+  },
+  "fourth_ventricle": {
+   "summary": "One of the spaces in the brain filled with cerebrospinal fluid.",
+   "clinical": "Blocked flow of the fluid enlarges the ventricles (hydrocephalus)."
+  },
+  "aqueduct_of_midbrain": {
+   "summary": "The narrow channel from the third to the fourth ventricle.",
+   "clinical": "The commonest place for a blockage that causes hydrocephalus at birth."
+  },
+  "choroid_plexus": {
+   "summary": "Makes cerebrospinal fluid.",
+   "artery": "Anterior choroidal artery, posterior choroidal arteries"
+  },
+  "pineal_gland": {
+   "summary": "Makes melatonin, which sets the sleep-wake rhythm.",
+   "artery": "Posterior choroidal arteries"
+  },
+  "adenohypophysis": {
+   "summary": "The front lobe of the pituitary gland: makes growth hormone, TSH, ACTH, FSH, LH and prolactin.",
+   "artery": "Superior hypophysial artery",
+   "clinical": "A tumour here can press on the optic chiasm: loss of the outer half of vision in both eyes.",
+   "name": "Anterior pituitary (adenohypophysis)"
+  },
+  "neurohypophysis": {
+   "summary": "The back lobe of the pituitary gland: releases ADH and oxytocin made in the hypothalamus.",
+   "artery": "Inferior hypophysial artery",
+   "clinical": "Lack of ADH causes diabetes insipidus.",
+   "name": "Posterior pituitary (neurohypophysis)"
+  },
+  "falx_cerebri": {
+   "summary": "A fold of dura between the two cerebral hemispheres.",
+   "artery": "Middle meningeal artery",
+   "clinical": "A swelling hemisphere can be pushed under it (subfalcine herniation)."
+  },
+  "tentorium_cerebelli": {
+   "summary": "A fold of dura between the cerebrum and the cerebellum.",
+   "artery": "Middle meningeal artery"
+  },
+  "cauda_equina": {
+   "summary": "The bundle of lumbar and sacral nerve roots below the end of the spinal cord (about L1-L2).",
+   "artery": "Lumbar arteries",
+   "clinical": "Pressure on it is an emergency: numbness of the saddle area and loss of bladder or bowel control. Lumbar puncture is done below L2, where the roots float aside."
+  },
+  "superior_rectus_muscle": {
+   "origin": "Common tendinous ring",
+   "insertion": "Top of the sclera",
+   "action": "Turns the eye up, and slightly inwards",
+   "nerve": "Oculomotor nerve (CN III)",
+   "artery": "Muscular branches of the ophthalmic artery"
+  },
+  "inferior_rectus_muscle": {
+   "origin": "Common tendinous ring",
+   "insertion": "Bottom of the sclera",
+   "action": "Turns the eye down, and slightly inwards",
+   "nerve": "Oculomotor nerve (CN III)",
+   "artery": "Muscular branches of the ophthalmic artery",
+   "clinical": "May be trapped in a fracture of the orbital floor: the patient cannot look up."
+  },
+  "medial_rectus_muscle": {
+   "origin": "Common tendinous ring",
+   "insertion": "Medial side of the sclera",
+   "action": "Turns the eye inwards",
+   "nerve": "Oculomotor nerve (CN III)",
+   "artery": "Muscular branches of the ophthalmic artery"
+  },
+  "lateral_rectus_muscle": {
+   "origin": "Common tendinous ring",
+   "insertion": "Lateral side of the sclera",
+   "action": "Turns the eye outwards",
+   "nerve": "Abducens nerve (CN VI)",
+   "artery": "Muscular branches of the ophthalmic artery",
+   "clinical": "Weakness (sixth nerve palsy) turns the eye inwards. It can be a false sign of raised pressure in the head."
+  },
+  "superior_oblique_muscle": {
+   "origin": "Body of the sphenoid",
+   "insertion": "Sclera, after passing through the trochlea",
+   "action": "Turns the eye down when it looks inwards; rolls it inwards",
+   "nerve": "Trochlear nerve (CN IV)",
+   "artery": "Muscular branches of the ophthalmic artery",
+   "clinical": "Weakness gives double vision when going downstairs or reading."
+  },
+  "inferior_oblique_muscle": {
+   "origin": "Front of the orbital floor",
+   "insertion": "Lateral side of the sclera",
+   "action": "Turns the eye up when it looks inwards; rolls it outwards",
+   "nerve": "Oculomotor nerve (CN III)",
+   "artery": "Muscular branches of the ophthalmic artery"
+  },
+  "levator_palpebrae_superioris": {
+   "origin": "Lesser wing of the sphenoid",
+   "insertion": "Upper eyelid",
+   "action": "Lifts the upper eyelid",
+   "nerve": "Oculomotor nerve (CN III)",
+   "artery": "Muscular branches of the ophthalmic artery",
+   "clinical": "Damage to the oculomotor nerve makes the eyelid droop (ptosis)."
+  },
+  "trochlea_of_superior_oblique_muscle": {
+   "summary": "A small loop of fibrocartilage that works as a pulley for the superior oblique muscle."
+  },
+  "cornea": {
+   "summary": "The clear front of the eye. It does most of the focusing of light.",
+   "nerve": "Ophthalmic nerve (CN V1)",
+   "clinical": "It has no blood vessels. Touching it tests the corneal reflex: in by CN V1, out by CN VII."
+  },
+  "sclera": {
+   "summary": "The tough white coat of the eye; the eye muscles attach to it.",
+   "artery": "Short posterior ciliary arteries",
+   "clinical": "Looks yellow in jaundice."
+  },
+  "iris": {
+   "summary": "The coloured ring that controls the size of the pupil.",
+   "nerve": "Oculomotor nerve (CN III)",
+   "artery": "Long posterior ciliary arteries"
+  },
+  "lens": {
+   "summary": "Focuses light on the retina and changes shape for near vision.",
+   "clinical": "A cloudy lens is a cataract."
+  },
+  "retina": {
+   "summary": "The layer that turns light into nerve signals.",
+   "nerve": "Optic nerve (CN II)",
+   "artery": "Central retinal artery, short posterior ciliary arteries",
+   "clinical": "A blocked central retinal artery causes sudden, painless loss of vision. The retina is where small vessels can be seen directly, for example in diabetes and high blood pressure."
+  },
+  "vitreous_body": {
+   "summary": "The clear gel that fills the eye behind the lens."
+  },
+  "lacrimal_gland": {
+   "summary": "Makes tears.",
+   "nerve": "Facial nerve (CN VII)",
+   "artery": "Lacrimal artery"
+  },
+  "lacrimal_sac": {
+   "summary": "Part of the channel that drains tears from the eye into the nose.",
+   "artery": "Angular artery",
+   "clinical": "A blockage causes a watery eye."
+  },
+  "lacrimal_canaliculus": {
+   "summary": "Part of the channel that drains tears from the eye into the nose.",
+   "artery": "Angular artery",
+   "clinical": "A blockage causes a watery eye."
+  },
+  "nasolacrimal_duct": {
+   "summary": "Part of the channel that drains tears from the eye into the nose.",
+   "artery": "Angular artery",
+   "clinical": "A blockage causes a watery eye."
+  },
+  "malleus": {
+   "summary": "One of the three small bones that carry sound from the eardrum to the inner ear.",
+   "artery": "Anterior tympanic artery",
+   "clinical": "Fluid in the middle ear or stiffening of the stapes (otosclerosis) causes conductive hearing loss."
+  },
+  "incus": {
+   "summary": "One of the three small bones that carry sound from the eardrum to the inner ear.",
+   "artery": "Anterior tympanic artery",
+   "clinical": "Fluid in the middle ear or stiffening of the stapes (otosclerosis) causes conductive hearing loss."
+  },
+  "stapes": {
+   "summary": "One of the three small bones that carry sound from the eardrum to the inner ear.",
+   "artery": "Anterior tympanic artery",
+   "clinical": "Fluid in the middle ear or stiffening of the stapes (otosclerosis) causes conductive hearing loss."
+  },
+  "tympanic_membrane": {
+   "summary": "The eardrum: it vibrates with sound and moves the malleus.",
+   "nerve": "Auriculotemporal nerve (CN V3), vagus nerve (CN X)",
+   "artery": "Deep auricular artery, anterior tympanic artery",
+   "clinical": "In otitis media it looks red and bulging."
+  },
+  "chorda_tympani": {
+   "summary": "A branch of the facial nerve: taste from the front two thirds of the tongue, and the salivary glands below the jaw.",
+   "clinical": "It crosses the middle ear, so ear surgery can affect taste."
+  },
+  "olfactory_nerve_i": {
+   "summary": "Smell.",
+   "clinical": "Often torn in a fracture of the front of the skull base: loss of smell."
+  },
+  "optic_nerve_ii": {
+   "summary": "Carries vision from the retina to the optic chiasm.",
+   "artery": "Ophthalmic artery",
+   "clinical": "Damage blinds one eye. Swelling of the optic disc is a sign of raised pressure in the head."
+  },
+  "optic_chiasm": {
+   "summary": "Where the fibres from the inner half of each retina cross.",
+   "artery": "Anterior cerebral artery, superior hypophysial artery",
+   "clinical": "Pressure from a pituitary tumour causes loss of the outer half of vision in both eyes."
+  },
+  "optic_tract": {
+   "summary": "Carries vision of the opposite half of the visual field to the thalamus.",
+   "artery": "Anterior choroidal artery, posterior communicating artery"
+  },
+  "oculomotor_nerve_iii": {
+   "summary": "Moves four of the six eye muscles, lifts the eyelid and narrows the pupil.",
+   "clinical": "Palsy: the eye points down and out, the eyelid droops and the pupil is wide."
+  },
+  "trochlear_nerve_iv": {
+   "summary": "Supplies the superior oblique muscle. The only cranial nerve that leaves the back of the brainstem."
+  },
+  "abducens_nerve_vi": {
+   "summary": "Supplies the lateral rectus muscle."
+  },
+  "kidney": {
+   "summary": "Filters the blood, makes urine, and controls salt, water and blood pressure. The right kidney lies a little lower because of the liver. Only the outside is shown.",
+   "nerve": "Renal plexus (sympathetic T10-L1), vagus nerve",
+   "artery": "Renal artery",
+   "clinical": "Pain is felt in the loin (renal angle)."
+  },
+  "ureter": {
+   "summary": "Carries urine from the kidney to the bladder.",
+   "nerve": "Renal plexus; pelvic splanchnic nerves (S2-S4)",
+   "artery": "Renal artery, testicular artery, common iliac artery, superior vesical artery",
+   "clinical": "Stones lodge at three narrow places: where it leaves the renal pelvis, where it crosses the iliac vessels, and in the bladder wall."
+  },
+  "urinary_bladder": {
+   "summary": "Stores urine.",
+   "nerve": "Pelvic splanchnic nerves (S2-S4) empty it; hypogastric nerves (T11-L2) help hold urine",
+   "artery": "Superior vesical artery, inferior vesical artery",
+   "clinical": "A full bladder rises above the pubis, so it can be drained with a needle there without entering the peritoneum."
+  },
+  "urethra": {
+   "summary": "Carries urine, and in males semen, out of the body.",
+   "nerve": "Pudendal nerve (S2-S4)",
+   "artery": "Internal pudendal artery, inferior vesical artery"
+  },
+  "prostate": {
+   "summary": "Lies below the bladder around the urethra; its fluid is part of semen.",
+   "nerve": "Inferior hypogastric plexus",
+   "artery": "Inferior vesical artery, middle rectal artery",
+   "clinical": "When it enlarges it blocks the flow of urine. It is felt through the front wall of the rectum."
+  },
+  "seminal_gland": {
+   "summary": "Makes most of the fluid of semen.",
+   "nerve": "Inferior hypogastric plexus",
+   "artery": "Inferior vesical artery, middle rectal artery",
+   "name": "Seminal gland (vesicle)"
+  },
+  "ejaculatory_duct": {
+   "summary": "Formed by the ductus deferens and the duct of the seminal gland; opens into the urethra inside the prostate.",
+   "nerve": "Inferior hypogastric plexus",
+   "artery": "Artery to the ductus deferens"
+  },
+  "testis": {
+   "summary": "Makes sperm and testosterone.",
+   "nerve": "Testicular plexus (T10-T11)",
+   "artery": "Testicular artery",
+   "clinical": "Twisting of the cord (torsion) cuts off the blood and must be treated within hours. Its lymph drains to the nodes beside the aorta, not to the groin."
+  },
+  "epididymis": {
+   "summary": "Stores sperm while they mature.",
+   "nerve": "Testicular plexus",
+   "artery": "Testicular artery"
+  },
+  "ductus_deferens": {
+   "summary": "Carries sperm from the epididymis to the ejaculatory duct.",
+   "nerve": "Inferior hypogastric plexus",
+   "artery": "Artery to the ductus deferens",
+   "clinical": "Cut and tied in a vasectomy."
+  },
+  "corpus_cavernosum_of_penis": {
+   "summary": "One of the bodies that fill with blood in an erection.",
+   "nerve": "Pelvic splanchnic nerves (S2-S4); pudendal nerve for sensation",
+   "artery": "Deep artery of penis"
+  },
+  "corpus_spongiosum_of_penis": {
+   "summary": "Surrounds the urethra; its end forms the glans.",
+   "nerve": "Pudendal nerve (S2-S4)",
+   "artery": "Artery of the bulb of the penis, dorsal artery of penis"
+  },
+  "glans_penis": {
+   "summary": "Surrounds the urethra; its end forms the glans.",
+   "nerve": "Pudendal nerve (S2-S4)",
+   "artery": "Artery of the bulb of the penis, dorsal artery of penis"
+  },
+  "thyroid_gland": {
+   "summary": "Makes thyroid hormones (metabolism) and calcitonin.",
+   "nerve": "Cervical sympathetic ganglia",
+   "artery": "Superior thyroid artery, inferior thyroid artery",
+   "clinical": "It moves up on swallowing. The recurrent laryngeal nerve runs behind it and can be damaged in surgery: a hoarse voice."
+  },
+  "superior_parathyroid_gland": {
+   "summary": "Makes parathyroid hormone, which raises blood calcium.",
+   "nerve": "Cervical sympathetic ganglia",
+   "artery": "Inferior thyroid artery",
+   "clinical": "May be removed by accident in thyroid surgery: low calcium causes muscle cramps (tetany)."
+  },
+  "inferior_parathyroid_gland": {
+   "summary": "Makes parathyroid hormone, which raises blood calcium.",
+   "nerve": "Cervical sympathetic ganglia",
+   "artery": "Inferior thyroid artery",
+   "clinical": "May be removed by accident in thyroid surgery: low calcium causes muscle cramps (tetany)."
+  },
+  "suprarenal_gland": {
+   "summary": "The adrenal gland. The cortex makes cortisol, aldosterone and androgens; the medulla makes adrenaline.",
+   "nerve": "Greater splanchnic nerve",
+   "artery": "Inferior phrenic artery, inferior suprarenal artery, abdominal aorta",
+   "clinical": "The left one drains into the left renal vein, the right one straight into the inferior vena cava.",
+   "name": "Suprarenal (adrenal) gland"
+  },
+  "left_lobe_of_thymus": {
+   "summary": "Where T lymphocytes mature. Large in children; it shrinks after puberty.",
+   "nerve": "Vagus nerve",
+   "artery": "Internal thoracic artery, inferior thyroid artery"
+  },
+  "right_lobe_of_thymus": {
+   "summary": "Where T lymphocytes mature. Large in children; it shrinks after puberty.",
+   "nerve": "Vagus nerve",
+   "artery": "Internal thoracic artery, inferior thyroid artery"
+  },
+  "oesophagus": {
+   "summary": "The muscular tube that carries food from the pharynx to the stomach.",
+   "nerve": "Vagus nerves; sympathetic trunk",
+   "artery": "Inferior thyroid artery, oesophageal branches of the thoracic aorta, left gastric artery",
+   "clinical": "Its lower veins join the portal and body circulations, so they swell (varices) and may bleed in liver cirrhosis."
+  },
+  "ileum": {
+   "summary": "The last three fifths of the small intestine after the duodenum. Absorbs vitamin B12 and bile salts. The change from jejunum to ileum is gradual; the border drawn here is approximate.",
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Superior mesenteric artery, ileocolic artery"
+  },
+  "jejunum": {
+   "summary": "The first two fifths of the small intestine after the duodenum. Most nutrients are absorbed here."
+  },
+  "caecum": {
+   "summary": "The pouch at the start of the large intestine, below the opening of the ileum. The appendix hangs from it.",
+   "nerve": "Vagus nerves (parasympathetic); sympathetic fibres through the superior mesenteric plexus",
+   "artery": "Ileocolic artery"
+  },
+  "rectum": {
+   "summary": "The end of the large intestine, in front of the sacrum, from S3 to the pelvic floor.",
+   "nerve": "Pelvic splanchnic nerves (S2-S4); inferior hypogastric plexus",
+   "artery": "Superior rectal artery, middle rectal artery",
+   "clinical": "Examined with a finger to feel for tumours and, in males, the prostate."
+  },
+  "anal_canal": {
+   "summary": "The last 3-4 cm of the digestive tract, held closed by the anal sphincters.",
+   "nerve": "Above the pectinate line: inferior hypogastric plexus. Below: pudendal nerve",
+   "artery": "Superior rectal artery, inferior rectal artery",
+   "clinical": "Below the pectinate line it feels pain, above it does not. So external haemorrhoids hurt and internal ones usually do not."
+  },
+  "sigmoid_colon": {
+   "summary": "The S-shaped last part of the colon, from the pelvic brim to the rectum at S3."
+  },
+  "straight_sinus": {
+   "summary": "Carries blood from the deep parts of the brain to the confluence of the sinuses, along the line where the falx meets the tentorium. Drawn by this project, because the source model has it in the wrong place."
+  },
+  "middle_cerebral_artery_m1_segment": {
+   "name": "Middle cerebral artery (M1)"
+  },
+  "middle_cerebral_artery_m3_segment": {
+   "name": "Middle cerebral artery (M3)"
+  },
+  "insular_branches_of_middle_cerebral_artery_m2_segment": {
+   "name": "Middle cerebral artery (M2, insular branches)"
+  },
+  "proximal_lateral_striate_branches": {
+   "name": "Lenticulostriate arteries, proximal"
+  },
+  "distal_lateral_striate_branches": {
+   "name": "Lenticulostriate arteries, distal"
+  },
+  "anterior_temporal_branch": {
+   "name": "Anterior temporal branch of middle cerebral artery"
+  },
+  "posterior_temporal_branch": {
+   "name": "Posterior temporal branch of middle cerebral artery"
+  },
+  "temporo_occipital_branch": {
+   "name": "Temporo-occipital branch of middle cerebral artery"
+  },
+  "branch_to_angular_gyrus": {
+   "name": "Branch to angular gyrus (middle cerebral artery)"
+  },
+  "postcentral_arterial_branch": {
+   "name": "Postcentral artery"
+  }
+ }
+}

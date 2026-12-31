@@ -7,6 +7,8 @@ import { inferSystem } from '../lib/systems.js';
 import { organTint, jitter } from '../lib/tint.js';
 import { FINGER_BONES, boneId, buildFinger, fingerMatrices } from '../lib/pose.js';
 
+const BRAIN_SURFACE = /gyrus|gyri|sulcus|sulci|lobule|_pole_/; // about 150 overlapping pieces: at normal dimming they add up to a fog
+
 const SELECT_COLOR = '#ffb000';
 const QUIZ_COLOR = '#00c2ff';
 
@@ -48,6 +50,7 @@ function polish(o, id, fancy) {
   }
   m.color.copy(colour);
   o.userData.baseColor = colour;
+  if (/^(cornea|vitreous_body)_/.test(id)) o.userData.baseOpacity = 0.25; // clear in life: the iris and retina show through
   m.roughness = tendon ? 0.6 : spec.rough;
   o.material = m;
 }
@@ -69,12 +72,12 @@ function applyAppearance(s, p) {
         // X-ray: muscles turn see-through so the bones and organs under them show; the selected muscle stays solid
     const fade = !!(p.xray && o.userData.sys === 'Muscular' && !isSelected && !isHighlight && !related && !dim);
           o.userData.dim = dim || fade; // faded structures must not catch the pointer
-    const targetOpacity = dim ? (p.highlightId ? 0.1 : 0.04) : fade ? 0.22 : ghost ? 0.35 : o.userData.baseOpacity ?? 1;
+    const targetOpacity = dim ? (p.highlightId ? 0.1 : BRAIN_SURFACE.test(id) ? 0.01 : 0.04) : fade ? 0.22 : ghost ? 0.35 : o.userData.baseOpacity ?? 1;
     const transparent = dim || fade || ghost || (o.userData.baseOpacity ?? 1) < 1;
     if (mat.opacity !== targetOpacity || mat.transparent !== transparent) {
       mat.opacity = targetOpacity;
       mat.transparent = transparent;
-      mat.depthWrite = !(dim || fade || ghost);
+      mat.depthWrite = !transparent;
       mat.needsUpdate = true;
     }
     if (o.userData.baseColor) mat.color.set(related && related !== 'plain' && !isSelected ? related : o.userData.baseColor);

@@ -20,9 +20,11 @@
     "^intrarenal_",
     "^cochlea_[lr]$",
     "^vestibule_[lr]$",
-    "semicircular_canal"
+    "semicircular_canal",
+    "^vestibulocochlear_nerve",
+    "^cochlear_nerve"
   ],
-  "_excludeNote": "Z-Anatomy says its kidney and inner-ear models are NON-COMMERCIAL (CC BY-NC). These patterns are my best guess from the names. Confirm against Z-Anatomy's attribution list before publishing anything commercial.",
+  "_excludeNote": "Z-Anatomy's inner ear and one of its two kidney references are NON-COMMERCIAL (CC BY-NC, see its licence document). These patterns drop them from raw/body.glb. They do not apply to raw/extra.glb, which has the CC BY 4.0 kidneys from BodyParts3D.",
   "regions": [
     {
       "id": "upper-limb",
@@ -181,47 +183,56 @@
     },
     {
       "id": "trunk-muscles",
-      "label": "Trunk muscles (abdominal wall and back)",
+      "label": "Trunk muscles (abdominal wall, back, pelvic floor)",
       "order": 12,
       "placeholder": false,
       "nodes": [],
       "patterns": [
         "^(rectus_abdominis_muscle|transversus_abdominis_muscle|quadratus_lumborum_muscle|pyramidalis_muscle|multifidus_(lumborum|thoracis|colli)_muscle|spinalis_(thoracis|capitis|colli)_muscle|iliocostalis_(lumborum|thoracis|colli)_muscle|longissimus_(capitis|colli)_muscle|rotatores|interspinales_(lumborum|thoracis|colli)_muscles)_[lr]$",
         "^(external|internal)_abdominal_oblique_muscle_[lr]$",
-        "^linea_alba$"
+        "^linea_alba$",
+        "^(longissimus_thoracis_muscle|semispinalis_(thoracis|colli)_muscle|splenius_colli_muscle|rectus_posterior_(major|minor)_capitis_muscle|obliquus_(superior|inferior)_capitis_muscle|coccygeus_muscle|iliococcygeus_muscle|pubococcygeus_muscle|pubo_analis_muscle|external_anal_sphincter)_[lr]$",
+        "^iliocostalis_colli_muscle$"
       ]
     },
     {
       "id": "brain-cns",
-      "label": "Brain (gyri, nuclei, brainstem, ventricles)",
+      "label": "Brain (lobes, deep nuclei, brainstem, cerebellum)",
       "order": 13,
       "placeholder": false,
       "nodes": [],
       "patterns": [
-        "^(?!.*(artery|vein|nerve|branch|tract|region|node|ligament|fascia|bursa|canal|foramen|fissure|sulcus_of|lobe_of))(.*gyrus.*|.*nucleus_[lr]$|hippocampus_[lr]|amygdala.*|thalamus_[lr]|hypothalamus|insula.*|.*cerebell.*)$",
-        "^(corpus_callosum|midbrain_[lr]|pons_[lr]|medulla_oblongata_[lr]|pineal_gland|lateral_ventricle_[lr]|third_ventricle|fourth_ventricle|cauda_equina)$"
+        "^(?!calcaneal|talar|intertubercular|chiasmatic|carotid|mentolabial|nasolabial|coronary|septum|artery_|branch_)[a-z_]*(gyrus|gyri|sulcus|sulci)[a-z_]*_[lr]$",
+        "^(superior_parietal_lobule|occipital_pole|temporal_pole|hippocampus|amygdaloid_body|thalamus|fornix|putamen|globus_pallidus|caudate_nucleus|choroid_plexus|lateral_ventricle)_[lr]$",
+        "^(sulcus_interm_prim_jensen|medial_occipitotemporal_gyrus_parahippocampal)_[lr]$",
+        "^(corpus_callosum|septum_pellucidum|(anterior|posterior|hippocampal)_commissure|hypothalamus|pineal_gland|adenohypophysis|neurohypophysis|third_ventricle|fourth_ventricle|aqueduct_of_midbrain)$",
+        "^(midbrain|pons|medulla_oblongata|(superior|inferior)_colliculus|red_nucleus)_[lr]$",
+        "^((anterior|posterior)_quadrangular_lobule|biventral_lobule|gracile_lobule|(superior|inferior)_semilunar_lobule|wing_of_central_lobule|peduncle_of_flocculus|tonsil_of_cerebellum|superior_cerebellar_peduncle|tentorium_cerebelli)_[lr]$",
+        "^(central_lobule|lingula_of_cerebellum|(folium|nodule|pyramis|tuber|uvula)_of_vermis|falx_cerebri)$"
       ]
     },
     {
       "id": "cranial-nerves-eye-ear",
-      "label": "Eye, middle ear and their cranial nerves",
+      "label": "Eye, eye muscles and middle ear",
       "order": 14,
       "placeholder": false,
       "nodes": [],
       "patterns": [
-        "^(olfactory_nerve_i|optic_nerve_ii|oculomotor_nerve_iii|trochlear_nerve_iv|abducens_nerve_vi|vestibulocochlear_nerve_viii|optic_chiasm|optic_tract)_[lr]$",
-        "^(cornea|iris|lens|retina)_[lr]$",
+        "^(olfactory_nerve_i|optic_nerve_ii|oculomotor_nerve_iii|trochlear_nerve_iv|abducens_nerve_vi|chorda_tympani|optic_chiasm|optic_tract)_[lr]$",
+        "^(cornea|iris|lens|retina|sclera|vitreous_body)_[lr]$",
+        "^((superior|inferior|medial|lateral)_rectus_muscle|(superior|inferior)_oblique_muscle|trochlea_of_superior_oblique_muscle|levator_palpebrae_superioris|lacrimal_(gland|sac|canaliculus)|nasolacrimal_duct)_[lr]$",
         "^(malleus|incus|stapes|tympanic_membrane)_[lr]$"
       ]
     },
     {
       "id": "urogenital-endocrine",
-      "label": "Bladder, reproductive organs and endocrine glands",
+      "label": "Kidneys, bladder, male reproductive organs, glands",
       "order": 15,
       "placeholder": false,
       "nodes": [],
       "patterns": [
-        "^(urinary_bladder|urethra|prostate|ureter_[lr]|testis_[lr]|epididymis_[lr]|ductus_deferens_[lr]|thyroid_gland|suprarenal_gland_[lr]|thymus)$"
+        "^(urinary_bladder|urethra|prostate|(corpus_cavernosum|corpus_spongiosum|glans)_(of_)?penis|thyroid_gland|(left|right)_lobe_of_thymus)$",
+        "^(kidney|ureter|testis|epididymis|ductus_deferens|ejaculatory_duct|seminal_gland|suprarenal_gland|(superior|inferior)_parathyroid_gland)_[lr]$"
       ]
     },
     {
@@ -247,19 +258,21 @@
       "patterns": [
         "^((common|external|internal)_iliac_artery|(anterior|posterior)_division_of_internal_iliac_artery|(superior|inferior)_gluteal_artery|iliolumbar_artery|iliacus_branch_of_iliolumbar_artery|lumbar_arteries|obturator_artery|femoral_artery|deep_femoral_artery|perforating_femoral_arteries|(lateral|medial)_circumflex_femoral_artery|descending_branch_of_lateral_circumflex_femoral_artery|popliteal_artery|(anterior|posterior)_tibial_artery|fibular_artery|dorsalis_pedis_artery|(medial|lateral)_plantar_artery)_[lr]$",
         "^(femoral_nerve|saphenous_nerve|obturator_nerve|(anterior|posterior)_branch_of_obturator_nerve|sciatic_nerve|tibial_nerve|common_fibular_nerve|deep_fibular_nerve|muscular_branches_of_deep_fibular_nerve|superficial_fibular_nerve|superior_gluteal_nerve|nerve_to_piriformis_muscle|nerve_to_quadratus_femoris_muscle|(medial|lateral)_plantar_nerve|sural_nerve)_[lr]$",
-        "^((common|external|internal)_iliac_vein|iliolumbar_vein|lumbar_veins|(superior|inferior)_gluteal_veins|(deep_)?femoral_vein|popliteal_vein|(lateral|medial)_circumflex_femoral_veins|(anterior_tibial|posterior_tibial|fibular|medial_plantar|lateral_plantar)_veins|(great|small)_saphenous_vein|dorsal_venous_arch_of_foot)_[lr]$|^(left|right)_ascending_lumbar_vein$"
+        "^((common|external|internal)_iliac_vein|iliolumbar_vein|lumbar_veins|(superior|inferior)_gluteal_veins|(deep_)?femoral_vein|popliteal_vein|(lateral|medial)_circumflex_femoral_veins|(anterior_tibial|posterior_tibial|fibular|medial_plantar|lateral_plantar)_veins|(great|small)_saphenous_vein|dorsal_venous_arch_of_foot)_[lr]$|^(left|right)_ascending_lumbar_vein$|^cauda_equina$"
       ]
     },
     {
       "id": "abdominal-vessels",
-      "label": "Abdominal organs: arteries and veins",
+      "label": "Abdomen and pelvis: arteries and veins",
       "order": 18,
       "placeholder": false,
       "liteKeepAll": true,
       "nodes": [],
       "patterns": [
         "^(coeliac_trunk|common_hepatic_artery|proper_hepatic_artery|splenic_artery|(superior|inferior)_mesenteric_artery|(anterior_)?inferior_pancreaticoduodenal_artery|(middle|right|left)_colic_artery|(ascending|descending)_branch_of_left_colic_artery|marginal_artery|ileocolic_artery|(colic|ileal)_branch_of_ileocolic_artery|appendicular_artery|sigmoid_arteries|superior_anorectal_artery|hepatic_portal_vein)$",
-        "^(splenic_vein|(superior|inferior)_mesenteric_vein|(middle|right)_colic_vein|sigmoid_veins|right_gastro_omental_vein|hepatic_veins)$"
+        "^(splenic_vein|(superior|inferior)_mesenteric_vein|(middle|right)_colic_vein|sigmoid_veins|right_gastro_omental_vein|hepatic_veins)$",
+        "^((left|right)_(renal|testicular)_(artery|vein)|median_sacral_artery|deep_dorsal_vein_of_penis)$",
+        "^((anterior|posterior)_branch_of_renal_artery|inferior_suprarenal_artery|internal_pudendal_(artery|vein)|(deep|dorsal)_artery_of_penis|inferior_epigastric_(artery|vein)|superior_epigastric_(artery|veins))_[lr]$"
       ]
     },
     {
@@ -273,6 +286,22 @@
         "^(posterior_intercostal_arteries|(first|second)_posterior_intercostal_artery|supreme_intercostal_artery|subcostal_artery|internal_thoracic_artery|musculophrenic_artery|thoracodorsal_artery|intercostal_nerves|subclavian_nerve)_[lr]$",
         "^(inferior_phrenic_artery|superior_phrenic_arteries)$",
         "^((thoracodorsal_vein|internal_thoracic_veins|musculophrenic_veins)_[lr]|(left|right)_subcostal_vein)$"
+      ]
+    },
+    {
+      "id": "brain-eye-vessels",
+      "label": "Brain and eye: arteries and veins",
+      "order": 20,
+      "placeholder": false,
+      "highRatio": 0.4,
+      "lowRatio": 0.18,
+      "liteRatio": 0.06,
+      "liteKeepAll": true,
+      "nodes": [],
+      "patterns": [
+        "^((anterior|middle|posterior)_cerebral_artery|middle_cerebral_artery_m[13]_segment|insular_branches_of_middle_cerebral_artery_m2_segment|(parietal|temporal)_branches_of_middle_cerebral_artery|artery_of_(pre)?central_sulcus|(anterior|posterior)_temporal_branch|temporo_occipital_branch|branch_to_angular_gyrus|postcentral_arterial_branch|posterior_parietal_artery|prefrontal_artery|lateral_frontobasal_artery|(distal|proximal)_lateral_striate_branches|callosomarginal_artery|frontal_branches_of_callosomarginal_artery|pericallosal_artery|orbitofrontal_branches_of_anterior_cerebral_artery|(lateral|medial)_occipital_artery|parieto_occipital_artery|posterior_communicating_artery|superior_cerebellar_artery|(anterior|posterior)_inferior_cerebellar_artery|(lateral|medial)_pontine_branches_of_basilar_artery|anterior_spinal_artery)_[lr]$",
+        "^(basilar_artery|anterior_communicating_artery|(superior|inferior)_sagittal_sinus|straight_sinus|(anterior|posterior)_intercavernous_sinus|basilar_venous_plexus)$",
+        "^((transverse|sigmoid|cavernous|superior_petrosal|inferior_petrosal)_sinus|(superior|inferior)_ophthalmic_vein|central_retinal_artery|lacrimal_artery|(long|short)_posterior_ciliary_arteries|(anterior|posterior)_ethmoidal_artery)_[lr]$"
       ]
     }
   ]

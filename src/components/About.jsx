@@ -29,6 +29,13 @@ export default function About({ onClose, anyPlaceholder }) {
           Science (DBCLS). Changes were made (split into regions, compressed, renamed).
         </li>
         <li>
+          Kidneys: <strong>BodyParts3D</strong>, © The Database Center for Life Science licensed under <strong>CC Attribution 4.0 International</strong>. Changed: made
+          smaller and moved to fit the model.
+        </li>
+        <li>
+          Drawn or cut by this project, not from the sources: the straight sinus, dashed small branches, and the borders between the parts of the bowel.
+        </li>
+        <li>
           Cranial nerves: adapted in part by Z-Anatomy from <strong>Cranial Nerves and Foramina</strong>, University of Dundee CAHID, <strong>CC BY-SA 4.0</strong>.
         </li>
         <li>Anatomical terminology follows Terminologia Anatomica where available.</li>

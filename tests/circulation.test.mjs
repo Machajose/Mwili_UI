@@ -45,6 +45,14 @@ test('every supplied structure has a complete loop from a ventricle to an atrium
     assert.match(r.back.at(-1)[0], /atrium$/, s.id);
   }
 });
+test('left and right structures have the same supply', () => {
+  const twin = (id) => id.replace(/_l$/, '_r').replace(/^left_/, 'right_');
+  const byId = new Map(structures.map((s) => [s.id, s]));
+  const arteries = (s) => (s.links?.arteries ?? []).slice().sort();
+  const lefts = structures.filter((s) => /_l$/.test(s.id));
+  assert.deepEqual(lefts.filter((s) => !byId.has(twin(s.id))).map((s) => s.id), [], 'no right twin');
+  for (const s of lefts) assert.deepEqual(arteries(byId.get(twin(s.id))), arteries(s).map(twin).sort(), s.id);
+});
 test('every artery and vein in the model is on the map', () => {
   const vessels = [...known].filter((id) => inferSystem(id) === 'Cardiovascular' && !/atrium|ventricle$|leaflet|papillary/.test(id));
   const lost = vessels.filter((id) => {

@@ -32,6 +32,7 @@ export function prettyFromSlug(slug) {
     .replace(/_r$/, ' (right)')
     .replace(/_l$/, ' (left)')
     .replace(/_/g, ' ')
+    .replace(/nerve ([ivx]+)(?= \(|$)/, (m, n) => `nerve (CN ${n.toUpperCase()})`)
     .replace(/^./, (c) => c.toUpperCase());
 }
 
