@@ -91,13 +91,21 @@ function applyAppearance(s, p) {
   });
 }
 
+// how far back the camera must be to show the whole model
+function fitDistance(s, size) {
+  const tan = Math.tan((s.camera.fov * Math.PI) / 360);
+  const maxDim = Math.max(size.x, size.y, size.z, 0.01);
+  // the second value keeps wide models (both arms) inside a narrow phone screen; full window height, because phone sheets open and close
+  const aspect = Math.min(s.camera.aspect, s.renderer.domElement.clientWidth / window.innerHeight);
+  return Math.max((maxDim / 2 / tan) * 1.7, (size.x / 2 / (tan * aspect)) * 1.15 + size.z / 2);
+}
+
 function fit(s) {
   const box = s.box;
   if (!box || box.isEmpty()) return;
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
-  const maxDim = Math.max(size.x, size.y, size.z, 0.01);
-  const dist = (maxDim / 2 / Math.tan((s.camera.fov * Math.PI) / 360)) * 1.7;
+  const dist = fitDistance(s, size);
   s.camera.position.set(center.x, center.y, center.z + dist); // look at the front (anterior) of the patient
   s.camera.near = dist / 100;
   s.camera.far = dist * 30;
@@ -237,8 +245,7 @@ function setView(s, name) {
   if (!d || !s.box || s.box.isEmpty()) return;
   const size = s.box.getSize(new THREE.Vector3());
   const center = s.box.getCenter(new THREE.Vector3());
-  const maxDim = Math.max(size.x, size.y, size.z, 0.01);
-  const dist = (maxDim / 2 / Math.tan((s.camera.fov * Math.PI) / 360)) * 1.7;
+  const dist = fitDistance(s, size);
   const v = new THREE.Vector3(...d).normalize().multiplyScalar(dist);
   s.camera.position.copy(center).add(v);
   s.controls.target.copy(center);
@@ -469,7 +476,7 @@ camera.add(rim);
           {error}
         </div>
       )}
-      {!error && ready && groups.length === 0 && <div className="viewer-empty">Load a region from the left to begin.</div>}
+      {!error && ready && groups.length === 0 && <div className="viewer-empty">Load a region to begin.</div>}
     </div>
   );
 }

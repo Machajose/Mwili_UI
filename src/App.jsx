@@ -11,6 +11,8 @@ import { eligible } from './lib/quiz.js';
 import { LAYERS, inferSystem } from './lib/systems.js';
 import { HAND_COLORS } from './lib/hand.js';
 import MirrorMode from './components/MirrorMode.jsx';
+import BodyMap from './components/BodyMap.jsx';
+import { BODY_PARTS } from './lib/bodyParts.js';
 
 const VIEWS = [
   ['front', 'Front'],
@@ -19,6 +21,20 @@ const VIEWS = [
   ['right', 'Right'],
   ['top', 'Top'],
 ];
+
+const PANEL_TITLES = { layers: 'Layers', view: 'View', tools: 'Tools', structures: 'Find a structure' };
+
+// same breakpoint as the phone block in styles.css
+function usePhone() {
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 900px)').matches);
+  useEffect(() => {
+    const m = window.matchMedia('(max-width: 900px)');
+    const on = () => setPhone(m.matches);
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
+  return phone;
+}
 
 export default function App() {
   const [data, setData] = useState(null); // { regions, structures }
@@ -43,6 +59,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const [xray, setXray] = useState(false); // muscles see-through, so bones and organs under them show
   const [isolateIds, setIsolateIds] = useState(null); // 'show only these' filter from the search box (null = off)
   const [immersive, setImmersive] = useState(false); // full-screen model view with a small control bar
+  const phone = usePhone();
+  const [home, setHome] = useState(true); // phone: the body map is showing
+  const [panel, setPanel] = useState(null); // phone: open sheet: a PANEL_TITLES key or a body part id
+  const [cardMin, setCardMin] = useState(false); // phone: details sheet folded down to its title
   const [immLayers, setImmLayers] = useState(false); // layers popover inside full screen
   const [immDetails, setImmDetails] = useState(false); // details sheet inside full screen
   const [showSupply, setShowSupply] = useState(false); // light up the nerves / arteries linked to the selected structure
@@ -86,7 +106,9 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
       if (!document.fullscreenElement) setImmersive(false);
     };
     const onKey = (e) => {
-      if (e.key === 'Escape') setImmersive(false);
+      if (e.key !== 'Escape') return;
+      setImmersive(false);
+      setPanel(null);
     };
     document.addEventListener('fullscreenchange', onFs);
     window.addEventListener('keydown', onKey);
@@ -270,7 +292,33 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   const selectedRegion = selectedId ? (data?.regions ?? []).find((r) => r.nodes.includes(selectedId)) : null;
   const lowPower = effectiveQuality !== 'high';
   const imm = immersive && tab === 'explore';
-  const sheetOpen = tab === 'explore' && !!selectedId && (!imm || immDetails);
+  const compact = phone && !imm;
+  const atHome = compact && tab === 'explore' && home && !handOpen && !mirrorOpen;
+  const cameraOpen = handOpen || mirrorOpen;
+  const sheetOpen = compact ? !panel && !atHome && (tab !== 'explore' || !!selectedId) : tab === 'explore' && !!selectedId && (!imm || immDetails);
+  const folded = compact && tab === 'explore' && cardMin;
+  const part = BODY_PARTS.find((p) => p.id === panel);
+  const show = (name) => !compact || panel === name;
+  const downloading = Object.values(status).some((s) => s.state === 'loading');
+
+  // phone: once everything asked for on the body map has arrived, go to the model
+  const seenGroups = useRef(0);
+  useEffect(() => {
+    if (groups.length > seenGroups.current && downloading) return;
+    const arrived = groups.length > seenGroups.current;
+    seenGroups.current = groups.length;
+    if (arrived && atHome) {
+      setHome(false);
+      setPanel(null);
+      setResetSignal((n) => n + 1);
+    }
+  }, [groups, downloading, atHome]);
+  useEffect(() => setCardMin(false), [selectedId]);
+
+  function openTab(t) {
+    setTab(t);
+    setPanel(null);
+  }
   const quizFocus = tab === 'quiz' && !!highlightId;
 
   function setQualityPref(q) {
@@ -289,6 +337,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   // full screen: use the browser's own full screen where it exists (not on iPhone), and always the in-page mode
   function enterImmersive() {
     setImmersive(true);
+    setPanel(null);
     setImmLayers(false);
     setImmDetails(false);
     try {
@@ -314,6 +363,8 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
 
   function selectStructure(id) {
     setSelectedId(id);
+    setPanel(null);
+    setCardMin(false);
     setShowSupply(false);
     setImmDetails(false);
   }
@@ -338,8 +389,54 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
   }
   if (!data) return <div className="fatal">Loading atlas…</div>;
 
+  // used by both layouts: around the model on a computer, inside sheets on a phone
+  const viewButtons = (
+    <>
+      {VIEWS.map(([k, label]) => (
+        <button key={k} onClick={() => setViewCmd((v) => ({ name: k, n: v.n + 1 }))} aria-label={`${label} view`}>
+          {label}
+        </button>
+      ))}
+      <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
+        Reset
+      </button>
+      {tab === 'explore' && (
+        <button onClick={imm ? exitImmersive : enterImmersive} aria-label={imm ? 'Exit full screen' : 'Full screen'}>
+          {imm ? 'Exit' : 'Full screen'}
+        </button>
+      )}
+    </>
+  );
+  const toolButtons = (
+    <>
+      {tab === 'explore' && (
+        <button className={handOpen ? 'primary' : ''} onClick={() => { setPanel(null); setMirrorOpen(false); setHandOpen((v) => !v); }} aria-pressed={handOpen}>
+          Live hand
+        </button>
+      )}
+      {tab === 'explore' && (
+  <button className={mirrorOpen ? 'primary' : ''} onClick={() => { setPanel(null); setHandOpen(false); setHandMap(null); setMirrorOpen((v) => !v); }} aria-pressed={mirrorOpen}>
+    Mirror
+  </button>
+)}
+      <button onClick={() => setHiddenIds(new Set())} disabled={hiddenIds.size === 0}>
+        Show all
+      </button>
+      <label className="slice">
+        Slice: hide everything above this level
+        <input type="range" min="0" max="1" step="0.01" value={slice} onChange={(e) => setSlice(Number(e.target.value))} aria-label="Slice level: lower values hide more of the model from the top" />
+      </label>
+    </>
+  );
+  const xrayButton = (
+    <button className={xray ? 'primary small xray' : 'small xray'} onClick={() => setXray((v) => !v)} aria-pressed={xray}>
+      X-ray: see bones through muscles
+    </button>
+  );
+  const sliceNote = <p className="small muted slice-note">The slice only hides parts above a level. It is not real cross-sectional imaging.</p>;
+
   return (
-    <div className={imm ? 'app immersive' : 'app'}>
+    <div className={`app${imm ? ' immersive' : ''}${atHome ? ' home' : ''}`}>
       <header className="topbar">
         <h1 className="brand">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -350,7 +447,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
         </h1>
         <nav aria-label="Sections">
           {['explore', 'quiz', 'about'].map((t) => (
-            <button key={t} className={tab === t ? 'tab active' : 'tab'} aria-pressed={tab === t} onClick={() => setTab(t)}>
+            <button key={t} className={tab === t ? 'tab active' : 'tab'} aria-pressed={tab === t} onClick={() => openTab(t)}>
               {t === 'explore' ? 'Explore' : t === 'quiz' ? 'Quiz' : 'About'}
             </button>
           ))}
@@ -368,11 +465,27 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
         </div>
       )}
 
-      <main className={sheetOpen ? 'layout sheet-open' : 'layout'}>
-        <aside className="side" aria-label="Regions and structures">
-          <h2>Regions</h2>
-          <ul className="regions">
-            {data.regions.map((r) => {
+      <main className={compact && tab === 'about' ? 'layout reading' : 'layout'}>
+        <aside className={compact && panel ? 'side open' : 'side'} aria-label="Regions and structures">
+          {compact && panel && (
+            <div className="sheet-head">
+              <h2>{part ? part.label : PANEL_TITLES[panel]}</h2>
+              <button className="icon" onClick={() => setPanel(null)} aria-label="Close panel" autoFocus>
+                ×
+              </button>
+            </div>
+          )}
+          {compact && panel === 'view' && <div className="row">{viewButtons}</div>}
+          {compact && panel === 'tools' && (
+            <div className="row">
+              {toolButtons}
+              {sliceNote}
+              {xrayButton}
+            </div>
+          )}
+          {!compact && <h2>Regions</h2>}
+          {(!compact || part) && <ul className="regions">
+            {data.regions.filter((r) => !part || part.regions.includes(r.id)).map((r) => {
               const stat = status[r.id] || {};
               const st = stat.state || 'idle';
               const file = pickFile(r, effectiveQuality);
@@ -431,8 +544,8 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
                 </li>
               );
             })}
-          </ul>
-          <label className="small">
+          </ul>}
+          {(!compact || part || panel === 'tools') && <><label className="small">
             Download quality{' '}
             <select value={quality} onChange={(e) => setQualityPref(e.target.value)}>
               <option value="auto">Auto ({QUALITY_LABEL[autoQuality()]})</option>
@@ -441,9 +554,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               <option value="lite">Lightest (smallest, fewer fine structures)</option>
             </select>
           </label>
-          <p className="small muted">Applies to regions you load next. Loaded regions are saved on this device for offline use.</p>
+          <p className="small muted">Applies to regions you load next. Loaded regions are saved on this device for offline use.</p></>}
 
-          <h2>Layers</h2>
+          {!compact && <h2>Layers</h2>}
+          {show('layers') && <>
           <ul className="layers">
             {LAYERS.map((l) => {
               const off = hiddenLayers.has(l.id);
@@ -465,16 +579,16 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               );
             })}
           </ul>
-          <button className={xray ? 'primary small xray' : 'small xray'} onClick={() => setXray((v) => !v)} aria-pressed={xray}>
-            X-ray: see bones through muscles
-          </button>
+          {!compact && xrayButton}
           {hiddenLayers.size > 0 && (
             <button className="link small" onClick={() => setHiddenLayers(new Set())}>
               Show all layers
             </button>
           )}
+          </>}
 
-          <h2>Structures</h2>
+          {!compact && <h2>Structures</h2>}
+          {show('structures') && <>
           <input type="search" placeholder="Search name or system" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search structures" />
           {tab !== 'quiz' && query.trim() && visibleStructures.length > 0 && (
             <button className="small" onClick={() => setIsolateIds(new Set(visibleStructures.map((s) => s.id)))}>
@@ -503,29 +617,16 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               ))}
             </ul>
           )}
+          </>}
         </aside>
 
         <section className="stage">
-          <div className="toolbar">
-            <button onClick={() => setResetSignal((n) => n + 1)}>Reset view</button>
-            {tab === 'explore' && (
-              <button className={handOpen ? 'primary' : ''} onClick={() => { setMirrorOpen(false); setHandOpen((v) => !v); }} aria-pressed={handOpen}>
-                Live hand
-              </button>
-            )}
-            {tab === 'explore' && (
-  <button className={mirrorOpen ? 'primary' : ''} onClick={() => { setHandOpen(false); setHandMap(null); setMirrorOpen((v) => !v); }} aria-pressed={mirrorOpen}>
-    Mirror
-  </button>
-)}
-            <button onClick={() => setHiddenIds(new Set())} disabled={hiddenIds.size === 0}>
-              Show all
-            </button>
-            <label className="slice">
-              Slice: hide everything above this level
-              <input type="range" min="0" max="1" step="0.01" value={slice} onChange={(e) => setSlice(Number(e.target.value))} aria-label="Slice level: lower values hide more of the model from the top" />
-            </label>
-          </div>
+          {!compact && (
+            <div className="toolbar">
+              <button onClick={() => setResetSignal((n) => n + 1)}>Reset view</button>
+              {toolButtons}
+            </div>
+          )}
           <Viewer3D
             groups={groupObjects}
             knownIds={knownIds}
@@ -543,21 +644,33 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             onPick={onPick}
             onHover={setHover}
           />
-          <div className="viewchips" role="group" aria-label="Camera views">
-            {VIEWS.map(([k, label]) => (
-              <button key={k} onClick={() => setViewCmd((v) => ({ name: k, n: v.n + 1 }))} aria-label={`${label} view`}>
-                {label}
-              </button>
-            ))}
-            <button onClick={() => setResetSignal((n) => n + 1)} aria-label="Reset view">
-              Reset
-            </button>
-            {tab === 'explore' && (
-              <button onClick={imm ? exitImmersive : enterImmersive} aria-label={imm ? 'Exit full screen' : 'Full screen'}>
-                {imm ? 'Exit' : 'Full screen'}
-              </button>
-            )}
-          </div>
+          {(!compact || tab === 'quiz') && (
+            <div className="viewchips" role="group" aria-label="Camera views">
+              {viewButtons}
+            </div>
+          )}
+          {atHome && (
+            <BodyMap loading={downloading} hasModel={groups.length > 0} showParts={!panel} onPart={setPanel} onOpenModel={() => { setHome(false); setPanel(null); }} />
+          )}
+          {compact && tab === 'explore' && !atHome && !cameraOpen && (
+            <>
+              <div className="phone-top">
+                <button onClick={() => { setHome(true); setPanel(null); }}>‹ Body</button>
+                <button className="phone-search" onClick={() => setPanel('structures')}>
+                  Search {loadedNodes.size} structures
+                </button>
+              </div>
+              {!panel && (!sheetOpen || folded) && (
+                <div className="phone-rail" role="group" aria-label="Model controls">
+                  {['layers', 'view', 'tools'].map((p) => (
+                    <button key={p} onClick={() => setPanel(p)}>
+                      {PANEL_TITLES[p]}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
           {imm && (
             <div className="imm-bar" role="toolbar" aria-label="Full screen controls">
               <button onClick={exitImmersive}>✕ Exit</button>
@@ -650,10 +763,13 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               {structuresById.get(hover.id)?.name_en || hover.id}
             </div>
           )}
-          <p className="small muted slice-note">The slice only hides parts above a level. It is not real cross-sectional imaging.</p>
+          {!compact && sliceNote}
         </section>
 
-        <aside className={sheetOpen ? 'detail open' : 'detail'} aria-label="Details">
+        <aside className={`detail${sheetOpen ? ' open' : ''}${folded ? ' folded' : ''}`} aria-label="Details">
+          {compact && tab === 'explore' && selectedId && (
+            <button className="grip" onClick={() => setCardMin((v) => !v)} aria-expanded={!cardMin} aria-label={cardMin ? 'Show details' : 'Fold details'} />
+          )}
           {tab === 'explore' && !selectedId && (
             <section className="card">
               <h2>How to use</h2>
@@ -695,13 +811,13 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               onActive={setQuizActive}
             />
           )}
-          {tab === 'about' && <About onClose={() => setTab('explore')} anyPlaceholder={anyPlaceholder} />}
+          {tab === 'about' && <About onClose={() => openTab('explore')} anyPlaceholder={anyPlaceholder} />}
           {quizActive && tab !== 'quiz' && <p className="small muted">A quiz is in progress.</p>}
         </aside>
       </main>
 
       <footer className="footer small">
-        <span>{CONFIG.disclaimer}</span> <button className="link" onClick={() => setTab('about')}>Credits &amp; licences</button>
+        <span>{CONFIG.disclaimer}</span> <button className="link" onClick={() => openTab('about')}>Credits &amp; licences</button>
       </footer>
     </div>
   );
