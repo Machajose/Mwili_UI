@@ -40,7 +40,7 @@ const PARENTS = [
   [/(ascending cervical artery)/, 'inferior_thyroid_artery'],
   [/(superior thyroid artery|lingual artery)/, 'external_carotid_artery'],
   [/(deep circumflex iliac artery)/, 'external_iliac_artery'],
-  [/(dorsal scapular artery)/, 'transverse_cervical_artery'],
+  [/(dorsal scapular artery)/, 'deep_branch_of_transverse_cervical_artery'],
   [/(radial recurrent artery)/, 'radial_artery'],
   [/(anterior interosseous artery)/, 'common_interosseous_artery'],
   [/(cystic artery)/, 'proper_hepatic_artery'],

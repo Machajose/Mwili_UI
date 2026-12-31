@@ -21,7 +21,8 @@ Agreed order. The numbered phases below continue after or alongside these.
    - [ ] Vessels and nerves added: head and neck, lower limb, abdomen, chest wall
 2. [ ] Tendons that fade into muscle, and soft shadows (upper limb first)
 3. [ ] Spotter mode and spaced review
-4. [ ] Kidneys and other missing organs (Human Reference Atlas, CC BY 4.0)
+4. [ ] Kidneys and other missing organs (Human Reference Atlas, CC BY 4.0; it also has renal and cystic vessels,
+       but no limb vessels)
 5. [ ] Swahili names and local examples, once there is a reviewer
 
 ## Phase 1: Remaining regions

@@ -1,6 +1,7 @@
 /**
  * Which vessel the blood comes from and where it goes next, so a supply view can show the whole way
  * from the heart to a structure and back. No imports and no browser APIs, so tests can use it.
+ * Checked against the vessel table of the Human Reference Atlas (HRA-VCCF, CC BY 4.0).
  * Keys and values have no side (_l / _r). '@' in a name means left or right, e.g. '@_subclavian_artery'.
  */
 const table = (rows) => Object.fromEntries(Object.entries(rows).flatMap(([to, froms]) => froms.split(' ').map((f) => [f, to])));
@@ -117,8 +118,7 @@ const INTO = table({
   '@_ascending_lumbar_vein': 'lumbar_veins',
   internal_iliac_vein: 'iliolumbar_vein superior_gluteal_veins inferior_gluteal_veins',
   external_iliac_vein: 'femoral_vein',
-  femoral_vein: 'deep_femoral_vein popliteal_vein great_saphenous_vein',
-  deep_femoral_vein: 'lateral_circumflex_femoral_veins medial_circumflex_femoral_veins',
+  femoral_vein: 'deep_femoral_vein popliteal_vein great_saphenous_vein lateral_circumflex_femoral_veins medial_circumflex_femoral_veins',
   popliteal_vein: 'anterior_tibial_veins posterior_tibial_veins small_saphenous_vein',
   posterior_tibial_veins: 'fibular_veins medial_plantar_veins lateral_plantar_veins',
   great_saphenous_vein: 'dorsal_venous_arch_of_foot',
@@ -282,7 +282,8 @@ export function routeOf(id, arteries, known) {
   const veins = isArtery ? [] : isVein ? [id] : ORGAN_DRAINS[id] ?? [...new Set(feeders.flatMap((a) => veinsOf(a, known)))];
   const back = levels(veins.map((v) => chain(v, nextInto, known))).reverse();
   if (!out.length && !back.length) return null;
-  return { out, back, bridges: [...out, ...back].flat().flatMap((x) => bridgesOf(x, known)) };
+  // feeders and drains are the vessels right next to the structure
+  return { out, back, feeders: isArtery || isVein ? [] : feeders, drains: isArtery || isVein ? [] : veins, bridges: [...out, ...back].flat().flatMap((x) => bridgesOf(x, known)) };
 }
 
 /** Pulmonary arteries carry oxygen-poor blood and pulmonary veins oxygen-rich blood: the opposite of the rest of the body. */

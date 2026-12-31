@@ -166,6 +166,58 @@ function patchMeshes({ unit, shapes }, site) {
   }
   return group;
 }
+
+// ---- small branches: a dashed line from a vessel to the structure it feeds or drains ----
+const TOUCHING = 0.003; // metres: closer than this needs no branch
+const TOO_FAR = 0.06; // a guess over a longer way would mislead
+function samplePoints(obj, max = 700) {
+  const meshes = [];
+  obj.traverse((o) => o.isMesh && meshes.push(o));
+  const step = Math.ceil(meshes.reduce((n, m) => n + m.geometry.attributes.position.count, 0) / max);
+  return meshes.flatMap((m) => {
+    m.updateWorldMatrix(true, false);
+    const pos = m.geometry.attributes.position;
+    return Array.from({ length: Math.ceil(pos.count / step) }, (_, i) => new THREE.Vector3().fromBufferAttribute(pos, i * step).applyMatrix4(m.matrixWorld));
+  });
+}
+function branchMeshes(s, targetId, branches) {
+  const group = new THREE.Group();
+  const target = s.content.getObjectByName(targetId);
+  if (!target) return group;
+  const ends = samplePoints(target);
+  const middle = new THREE.Box3().setFromPoints(ends).getCenter(new THREE.Vector3());
+  for (const { from, color } of branches) {
+    const vessel = s.content.getObjectByName(from);
+    if (!vessel) continue;
+    let best = Infinity;
+    let a, b;
+    for (const p of samplePoints(vessel)) {
+      for (const q of ends) {
+        const d = p.distanceToSquared(q);
+        if (d < best) [best, a, b] = [d, p, q];
+      }
+    }
+    const gap = Math.sqrt(best);
+    if (gap < TOUCHING || gap > TOO_FAR) continue;
+    // run a little into the structure, with a slight bend so it does not look like a pointer line
+    const end = b.clone().lerp(middle, Math.min(0.4, 0.012 / Math.max(b.distanceTo(middle), 0.001)));
+    const bend = a.clone().lerp(b, 0.5).add(new THREE.Vector3(0, gap * 0.15, 0));
+    const curve = new THREE.QuadraticBezierCurve3(a, bend, end);
+    const dashes = Math.max(3, Math.round(curve.getLength() / 0.0085));
+    const mesh = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.0018, (curve.getLength() / dashes) * 0.4, 3, 8), new THREE.MeshBasicMaterial({ color, toneMapped: false }), dashes);
+    const m = new THREE.Matrix4();
+    const turn = new THREE.Quaternion();
+    for (let i = 0; i < dashes; i++) {
+      const t = (i + 0.5) / dashes;
+      turn.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, curve.getTangent(t));
+      mesh.setMatrixAt(i, m.compose(curve.getPoint(t), turn, new THREE.Vector3(1, 1, 1)));
+    }
+    mesh.name = `branch:${from}`;
+    group.add(mesh);
+  }
+  return group;
+}
+
 // ---- live hand: bend the finger bones ----
 function clearPose(s) {
   if (!s.pose) return;
@@ -305,7 +357,7 @@ function setView(s, name) {
   s.requestRender();
 }
 
-export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, poseApi, lowPower, ghost, frame, patches, site, onPick, onHover }) {
+export default function Viewer3D({ groups, knownIds, selectedId, highlightId, hiddenIds, relatedMap, xray, focus, slice, resetSignal, viewCmd, poseApi, lowPower, ghost, frame, patches, site, branches, onPick, onHover }) {
   const mountRef = useRef(null);
   const sRef = useRef(null);
   const propsRef = useRef(null);
@@ -512,6 +564,24 @@ camera.add(rim);
       if (!s.disposed) s.requestRender();
     };
   }, [patches, site, ready]);
+
+  // ---- small branches drawn between the vessels and the structure ----
+  useEffect(() => {
+    const s = sRef.current;
+    if (!s || !ready || !branches?.length || !selectedId) return undefined;
+    const group = branchMeshes(s, selectedId, branches);
+    s.scene.add(group);
+    s.requestRender();
+    return () => {
+      s.scene.remove(group);
+      group.children.forEach((m) => {
+        m.geometry.dispose();
+        m.material.dispose();
+        m.dispose();
+      });
+      if (!s.disposed) s.requestRender();
+    };
+  }, [branches, selectedId, groups, ready]);
 
   // ---- go to one structure (waits until its region has arrived) ----
   const framed = useRef(null);

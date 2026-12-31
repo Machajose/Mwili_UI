@@ -208,6 +208,15 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
     const t = setTimeout(() => setTour(tour < journey.length ? tour + 1 : null), tour < journey.length ? 1000 : 2500);
     return () => clearTimeout(t);
   }, [tour, journey]);
+  // vessels to join to the structure with a drawn branch, because the model has no small branches
+  const branches = useMemo(() => {
+    if (lens !== 'supply' || !route) return null;
+    const upTo = tour ?? Infinity;
+    return [
+      ...(upTo >= route.out.length ? route.feeders : []),
+      ...(upTo > route.out.length + 1 ? route.drains : []),
+    ].map((id) => ({ from: id, color: isOxygenRich(id) ? '#ff4d4d' : '#4f7dff' }));
+  }, [lens, route, tour]);
   const relatedMap = useMemo(() => {
     if (lens === 'attachments' && attachedTo && patches) return new Map([...attachedTo.origin, ...attachedTo.insertion].map((x) => [x.id, 'plain']));
     if (lens !== 'supply') return null;
@@ -440,6 +449,10 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
     },
   };
   const routeStep = (ids) => ids.map((id) => ({ id, name: structuresById.get(id)?.name_en || id, loaded: loadedNodes.has(id), via: selected?.links?.via?.[id], rich: isOxygenRich(id) }));
+  // on a computer or good connection the missing parts come by themselves; on a phone the student sees the size and decides
+  useEffect(() => {
+    if (lens && effectiveQuality === 'high' && lensInfo.bytes > 0 && !lensInfo.loading) lensInfo.onLoad();
+  }, [lens, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
   const selectedLoad = selectedRegion ? status[selectedRegion.id] : null;
 
   function toggleHidden(id) {
@@ -743,6 +756,7 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
             highlightId={tab === 'quiz' ? highlightId : null}
             hiddenIds={effectiveHidden}
             relatedMap={tab === 'quiz' ? null : activeRelated}
+            branches={tab === 'quiz' ? null : branches}
             xray={(xray || handOpen) && tab !== 'quiz'}
             ghost={(lens === 'attachments' && !!patches && tab !== 'quiz') || (lens === 'supply' && /Digestive|Respiratory|Lymphatic/.test(inferSystem(selectedId)))}
             patches={patches}
@@ -870,9 +884,20 @@ const onPose = useCallback((side, curls) => poseApi.current?.apply(side, curls) 
               {lens === 'attachments' && site.insertion.length > 0 && <span><i style={{ background: '#3a86ff' }} />Insertion</span>}
               {lens === 'supply' && route && <span><i style={{ background: '#ff4d4d' }} />Oxygen-rich blood</span>}
               {lens === 'supply' && route && <span><i style={{ background: '#4f7dff' }} />Oxygen-poor blood</span>}
+              {branches?.length > 0 && <span><i className="drawn" />Small branch (drawn, not in the model)</span>}
               {tour === null && lens === 'supply' && connections?.nerves.length > 0 && <span><i style={{ background: '#ffd400' }} />Nerve</span>}
               {tour === null && lens === 'supply' && connections?.supplies.length > 0 && <span><i style={{ background: '#5ad1c0' }} />Supplied</span>}
             </div>
+          )}
+          {tab !== 'quiz' && lens === 'supply' && route && (lensInfo.bytes > 0 || lensInfo.loading) && (
+            <p className="journey" role="status">
+              {lensInfo.loading ? `Loading the rest of the route to the heart… ${lensInfo.percent}%` : 'Part of the route is missing. '}
+              {!lensInfo.loading && (
+                <button className="link" onClick={lensInfo.onLoad}>
+                  Show it all the way to the heart ({formatBytes(lensInfo.bytes)})
+                </button>
+              )}
+            </p>
           )}
           {tour !== null && (
             <p className="journey" role="status">

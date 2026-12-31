@@ -15,6 +15,7 @@ const flat = (steps) => steps.flat();
 test('biceps: the whole way from the heart and back, in order', () => {
   const r = routeOf('long_head_of_biceps_brachii_r', ['brachial_artery_r'], known);
   assert.deepEqual(flat(r.out), ['left_ventricle', 'ascending_aorta', 'aortic_arch', 'brachiocephalic_trunk', 'right_subclavian_artery', 'axillary_artery_r', 'brachial_artery_r']);
+  assert.deepEqual([r.feeders, r.drains], [['brachial_artery_r'], ['brachial_veins_r']]);
   assert.deepEqual(flat(r.back), ['brachial_veins_r', 'axillary_vein_r', 'right_subclavian_vein', 'right_brachiocephalic_vein', 'superior_vena_cava', 'right_atrium']);
 });
 test('left arm leaves the aortic arch directly', () => {

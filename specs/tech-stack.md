@@ -18,9 +18,11 @@
 4. Credit Z-Anatomy and BodyParts3D (CC BY-SA). Do not ship non-commercial (CC BY-NC) parts.
 5. Security headers must be set in vercel.json (Vercel ignores public/_headers).
 6. On a phone the 3D model gets most of the screen; panels slide over it and can be closed.
-7. Say the download size before a student downloads anything.
+7. Say the download size before a student downloads anything. (Exception: in high quality, opening Supply or
+   Attachments fetches the missing parts by itself, so a route is never left half drawn.)
 8. Be honest about gaps. If a small branch is not in the model, light the vessel it comes from and say so
-   ("gives the masseteric artery"). If a marker contradicts the textbooks, leave it out.
+   ("gives the masseteric artery"). A branch the app draws itself is dashed,
+   named as drawn in the legend, and never longer than 6 cm. If a marker contradicts the textbooks, leave it out.
 
 ## Rebuilding models (needs raw/body.glb)
 1. `npm run models:build` for all regions, or add `-- --only id1,id2` to rebuild some and keep the rest

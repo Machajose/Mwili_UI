@@ -6701,10 +6701,10 @@
           "accessory_nerve_xi_l"
         ],
         "arteries": [
-          "transverse_cervical_artery_l"
+          "deep_branch_of_transverse_cervical_artery_l"
         ],
         "via": {
-          "transverse_cervical_artery_l": "dorsal scapular artery"
+          "deep_branch_of_transverse_cervical_artery_l": "dorsal scapular artery"
         }
       }
     },
@@ -6734,10 +6734,10 @@
           "accessory_nerve_xi_r"
         ],
         "arteries": [
-          "transverse_cervical_artery_r"
+          "deep_branch_of_transverse_cervical_artery_r"
         ],
         "via": {
-          "transverse_cervical_artery_r": "dorsal scapular artery"
+          "deep_branch_of_transverse_cervical_artery_r": "dorsal scapular artery"
         }
       }
     },
@@ -6827,8 +6827,12 @@
           "dorsal_scapular_nerve_l"
         ],
         "arteries": [
-          "transverse_cervical_artery_l"
-        ]
+          "transverse_cervical_artery_l",
+          "deep_branch_of_transverse_cervical_artery_l"
+        ],
+        "via": {
+          "deep_branch_of_transverse_cervical_artery_l": "dorsal scapular artery"
+        }
       }
     },
     {
@@ -6857,8 +6861,12 @@
           "dorsal_scapular_nerve_r"
         ],
         "arteries": [
-          "transverse_cervical_artery_r"
-        ]
+          "transverse_cervical_artery_r",
+          "deep_branch_of_transverse_cervical_artery_r"
+        ],
+        "via": {
+          "deep_branch_of_transverse_cervical_artery_r": "dorsal scapular artery"
+        }
       }
     },
     {
@@ -6947,10 +6955,10 @@
           "dorsal_scapular_nerve_l"
         ],
         "arteries": [
-          "transverse_cervical_artery_l"
+          "deep_branch_of_transverse_cervical_artery_l"
         ],
         "via": {
-          "transverse_cervical_artery_l": "dorsal scapular artery"
+          "deep_branch_of_transverse_cervical_artery_l": "dorsal scapular artery"
         }
       }
     },
@@ -6980,10 +6988,10 @@
           "dorsal_scapular_nerve_r"
         ],
         "arteries": [
-          "transverse_cervical_artery_r"
+          "deep_branch_of_transverse_cervical_artery_r"
         ],
         "via": {
-          "transverse_cervical_artery_r": "dorsal scapular artery"
+          "deep_branch_of_transverse_cervical_artery_r": "dorsal scapular artery"
         }
       }
     },
@@ -7013,10 +7021,10 @@
           "dorsal_scapular_nerve_l"
         ],
         "arteries": [
-          "transverse_cervical_artery_l"
+          "deep_branch_of_transverse_cervical_artery_l"
         ],
         "via": {
-          "transverse_cervical_artery_l": "dorsal scapular artery"
+          "deep_branch_of_transverse_cervical_artery_l": "dorsal scapular artery"
         }
       }
     },
@@ -7046,10 +7054,10 @@
           "dorsal_scapular_nerve_r"
         ],
         "arteries": [
-          "transverse_cervical_artery_r"
+          "deep_branch_of_transverse_cervical_artery_r"
         ],
         "via": {
-          "transverse_cervical_artery_r": "dorsal scapular artery"
+          "deep_branch_of_transverse_cervical_artery_r": "dorsal scapular artery"
         }
       }
     },
