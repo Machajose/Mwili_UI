@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node tools/setup-hand.mjs && node tools/validate-content.mjs && vite build",
-    "build:release": "node tools/setup-hand.mjs && node tools/validate-content.mjs --release && vite build",
+    "build:release": "node tools/setup-hand.mjs && node tools/validate-content.mjs --release && node tools/validate-glb.mjs && vite build",
     "preview": "vite preview",
     "setup:demo": "node tools/make-sample-models.mjs && node tools/build-models.mjs --input raw/placeholder-body.glb --map data-src/region-map.json && node tools/make-structures-skeleton.mjs",
     "models:sample": "node tools/make-sample-models.mjs",
@@ -20,19 +20,21 @@
     "content:validate": "node tools/validate-content.mjs",
     "content:validate:release": "node tools/validate-content.mjs --release",
     "test": "node --test",
-    "setup:hand": "node tools/setup-hand.mjs"
+    "setup:hand": "node tools/setup-hand.mjs",
+    "models:check": "node tools/validate-glb.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.187.0",
-    "@mediapipe/tasks-vision": "^1.3.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
     "@vitejs/plugin-react": "^6.3.1",
+    "gltf-validator": "^2.0.0-dev.3.10",
     "meshoptimizer": "^1.3.0",
     "vite": "^8.4.1"
   }

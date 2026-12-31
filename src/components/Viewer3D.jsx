@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { boundingBoxOf, structureIdFromObject } from '../lib/atlas.js';
 import { inferSystem } from '../lib/systems.js';
+import { organTint, jitter } from '../lib/tint.js';
 import { FINGER_BONES, boneId, buildFinger, fingerMatrices } from '../lib/pose.js';
 
 const SELECT_COLOR = '#ffb000';
@@ -24,20 +25,30 @@ const SURFACE = {
   Digestive: { rough: 0.45, coat: 0.4, coatRough: 0.35 },
   Lymphatic: { rough: 0.5, coat: 0.25, coatRough: 0.45 },
 };
+
 function polish(o, id, fancy) {
   o.userData.polished = true;
   const old = o.material;
   if (!old || !old.isMeshStandardMaterial) return;
-  const spec = SURFACE[o.userData.sys ?? inferSystem(id)] || { rough: 0.55, coat: 0 };
-  if (fancy && spec.coat > 0 && !old.isMeshPhysicalMaterial) {
-    o.material = new THREE.MeshPhysicalMaterial({
-      color: old.color, map: old.map, side: old.side, vertexColors: old.vertexColors, flatShading: old.flatShading,
-      roughness: spec.rough, metalness: 0, clearcoat: spec.coat, clearcoatRoughness: spec.coatRough,
+  const sys = o.userData.sys ?? inferSystem(id);
+  const spec = SURFACE[sys] || { rough: 0.55, coat: 0 };
+  const named = organTint(id);
+  const colour = named ? jitter(named, id, 0.03) : sys === 'Skeletal' ? jitter('#d9cdb0', id, 0.04) : sys === 'Muscular' ? jitter('#' + old.color.getHexString(), id, 0.05) : old.color.clone();
+  const tendon = named === '#e6dcc6';
+  const coat = tendon ? 0.1 : spec.coat;
+  let m;
+  if (fancy && coat > 0) {
+    m = new THREE.MeshPhysicalMaterial({
+      map: old.map, side: old.side, vertexColors: old.vertexColors, flatShading: old.flatShading,
+      metalness: 0, clearcoat: coat, clearcoatRoughness: spec.coatRough ?? 0.5,
     });
   } else {
-    old.roughness = spec.rough;
-    old.metalness = 0;
+    m = old.clone();
+    m.metalness = 0;
   }
+  m.color.copy(colour);
+  m.roughness = tendon ? 0.6 : spec.rough;
+  o.material = m;
 }
 
 function applyAppearance(s, p) {
