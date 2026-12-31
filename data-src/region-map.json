@@ -201,7 +201,7 @@
   "placeholder": false,
   "nodes": [],
   "patterns": [
-    "^(urinary_bladder|urethra|prostate|ureter_[lr]|testis_[lr]|epididymis_[lr]|ductus_deferens_[lr]|thyroid_gland|pineal_gland|suprarenal_gland_[lr]|thymus)$"
+    "^(urinary_bladder|urethra|prostate|ureter_[lr]|testis_[lr]|epididymis_[lr]|ductus_deferens_[lr]|thyroid_gland|suprarenal_gland_[lr]|thymus)$"
   ]
 }
   ]

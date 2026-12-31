@@ -33,9 +33,9 @@ export function autoQuality() {
   if (c?.saveData) return 'lite';
   if (c?.effectiveType === 'slow-2g' || c?.effectiveType === '2g') return 'lite';
   if (c?.effectiveType === '3g') return 'low';
-  // Safari/Firefox do not expose connection info: treat small touch screens (phones) as Data saver by default.
+  // Phones default to Data saver even on 4G, to protect mobile data and memory.
   try {
-    if (!c && window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 900) return 'low';
+    if (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 900) return 'low';
   } catch {
     /* ignore */
   }

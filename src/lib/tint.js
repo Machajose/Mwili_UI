@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 
 const RULES = [
+  [/pulmonary_(artery|vein|trunk)/, null], // keep the model's colours: these arteries carry deoxygenated blood, these veins oxygenated
   [/tooth|teeth|enamel/, '#f2efe6'],
   [/tendon|aponeurosis|retinaculum|ligament|fascia|raphe|linea_alba/, '#e6dcc6'],
   [/cartilage/, '#d4dde0'],
@@ -14,8 +15,9 @@ const RULES = [
   [/duoden|jejun|ileum|small_intestine/, '#e0a08a'],
   [/colon|caecum|cecum|rectum|large_intestine|sigmoid|appendix/, '#cf8c74'],
   [/oesophag|esophag/, '#d68a80'],
+  [/^(lateral|third|fourth)_ventricle/, '#d8b4a6'], // brain ventricles: before the heart rule
   [/heart|ventricle|atrium|atrial|myocardi|auricle_of_heart/, '#a8323a'],
-  [/lung|pulmon/, '#e3a5a0'],
+  [/lung/, '#e3a5a0'],
   [/trachea|bronch|larynx/, '#e8c9c0'],
   [/bladder/, '#d9a090'],
   [/thyroid|suprarenal|thymus|pineal/, '#b0524a'],

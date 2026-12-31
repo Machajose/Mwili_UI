@@ -17,7 +17,7 @@ Small phases. Tick a box only after seeing it work on your own build.
 
 ## Phase 2: System layers
 - [ ] Add Urinary, Reproductive, Endocrine, Sensory
-- [ ] Add natural tissue colours (written, not in the repo yet)
+- [ ] Add natural tissue colours (in the repo, check on your own build)
 
 ## Phase 3: Structure details
 - [ ] Muscles (drafts written)

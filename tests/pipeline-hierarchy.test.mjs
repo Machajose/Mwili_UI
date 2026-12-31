@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { getBounds } from '@gltf-transform/functions';
@@ -89,6 +89,8 @@ test('--rotate fixes orientation (180 deg about Y mirrors x)', async () => {
 });
 
 test('inspect tool runs on a GLB and lists nodes', () => {
-  const out = execFileSync('node', ['tools/inspect-glb.mjs', 'raw/placeholder-body.glb'], { encoding: 'utf8' });
+  // run in a temp folder: the tool writes raw/node-names.txt and must not overwrite the real list
+  const cwd = mkdtempSync(join(tmpdir(), 'inspect-'));
+  const out = execFileSync('node', [resolve('tools/inspect-glb.mjs'), resolve('raw/placeholder-body.glb')], { encoding: 'utf8', cwd });
   assert.match(out, /Mesh nodes: 16/);
 });

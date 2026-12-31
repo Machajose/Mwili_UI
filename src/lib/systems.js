@@ -10,14 +10,15 @@ export const TINT_BY_SYSTEM = true;
 export function inferSystem(id) {
   const n = String(id || '').toLowerCase();
   if (!n) return '';
+  if (/^(lateral|third|fourth)_ventricle(_|$)/.test(n)) return 'Nervous'; // brain, not heart: must come before the heart rule
   if (/(^|_)(vein|veins|venous|artery|arteries)(_|$)|palmar_arch|atrium|ventricle|leaflet|papillary_muscle|coronary_sinus|aorta|aortic_arch|vena_cava|pulmonary_trunk|brachiocephalic_trunk|azygos/.test(n)) return 'Cardiovascular';
   if (/(^|_)(trachea|pleura|epiglottis)(_|$)|bronchus|bronchi|lobe_of_(left|right)_lung|^(cricoid|thyroid)_cartilage$|^arytenoid_cartilage_[lr]$/.test(n)) return 'Respiratory';
   if (/^(stomach|duodenum|jejunum|ileum|caecum|vermiform_appendix|ascending_colon|transverse_colon|descending_colon|sigmoid_colon|rectum|anal_canal|oesophagus|liver|gallbladder|pancreas|bile_duct|pancreatic_duct|accessory_pancreatic_duct)$|hepatic_duct|cystic_duct/.test(n)) return 'Digestive';
   if (/^spleen$/.test(n)) return 'Lymphatic';
-  if (/nerve|plexus/.test(n)) return 'Nervous';
-  if (/^(clavicle|scapula|humerus|radius|ulna|hip_bone|femur|patella|tibia|fibula|calcaneus|talus)_[lr]$|_bone_[lr]$|sesamoid_bones|^(sacrum|coccyx|atlas|axis)$|^intervertebral_disc|phalanx|metacarpal|metatarsal|_rib_[lr]$|^(manubrium_of_sternum|body_of_sternum|xiphoid_process)$|^costal_cartilage_of_|^vertebra_[ctls]\d+$/.test(n)) return 'Skeletal';
+  if (/nerve|plexus|gyrus|(^|_)nucleus_[lr]$|^(hippocampus|amygdala|insula)|thalamus|cerebell|^(corpus_callosum|cauda_equina)$|^(midbrain|pons|medulla_oblongata|optic_chiasm|optic_tract)_[lr]$/.test(n)) return 'Nervous';
+  if (/^(clavicle|scapula|humerus|radius|ulna|hip_bone|femur|patella|tibia|fibula|calcaneus|talus)_[lr]$|_bone_[lr]$|sesamoid_bones|^(sacrum|coccyx|atlas|axis)$|^intervertebral_disc|phalanx|metacarpal|metatarsal|_rib_[lr]$|^(manubrium_of_sternum|body_of_sternum|xiphoid_process)$|^costal_cartilage_of_|^vertebra_[ctls]\d+$|^(mandible|vomer|(sphenoid|ethmoid|frontal|occipital|hyoid)_bone)$|^maxilla_[lr]$/.test(n)) return 'Skeletal';
   if (
-    /muscle|brachii|brachialis|brachioradialis|supinator|pronator|flexor|extensor|abductor|adductor|opponens|lumbrical|interossei|palmaris|levator|rhomboid|latissimus|pectoralis|trapezius|subclavius|serratus|teres|spinatus|subscapularis|deltoid|anconeus|coracobrachialis|indicis|diaphragm/.test(n)
+    /muscle|brachii|brachialis|brachioradialis|supinator|pronator|flexor|extensor|abductor|adductor|opponens|lumbrical|interossei|palmaris|levator|rhomboid|latissimus|pectoralis|trapezius|subclavius|serratus|teres|spinatus|subscapularis|deltoid|anconeus|coracobrachialis|indicis|diaphragm|gastrocnemius|biceps_femoris|psoas|calcaneal_tendon|masseter|platysma|corrugator|depressor|orbicularis|rotatores|linea_alba/.test(n)
   )
     return 'Muscular';
   return '';

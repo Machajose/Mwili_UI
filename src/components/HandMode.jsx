@@ -275,10 +275,10 @@ moveRef.current = moveBones;
                 </div>
               )}
               <label className="small hand-iso">
-                <label className="small hand-iso">
-  <input type="checkbox" checked={moveBones} onChange={(e) => setMoveBones(e.target.checked)} /> Move the 3D finger bones with mine
-</label>
-{poseMsg && <p className="hand-note">{poseMsg}</p>}
+                <input type="checkbox" checked={moveBones} onChange={(e) => setMoveBones(e.target.checked)} /> Move the 3D finger bones with mine
+              </label>
+              {poseMsg && <p className="hand-note">{poseMsg}</p>}
+              <label className="small hand-iso">
                 <input type="checkbox" checked={isolate} onChange={(e) => onIsolate(e.target.checked)} /> Fade everything else
               </label>
             </>
