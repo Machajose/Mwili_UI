@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: Phase 1 regions
+## 2026-12-31: Phase 1 regions
 - New regions: trunk muscles, brain, eye and middle ear, kidneys with bladder, male reproductive organs and glands,
   and the arteries and veins of the brain and eye. 483 new structures (1,628 in all), with draft notes.
 - Supply and "Follow the blood" work for all of them, from the heart and back.
